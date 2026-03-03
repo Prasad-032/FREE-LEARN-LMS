@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+.venv/
+venv/
+ENV/
+
+# Database
+*.db
+
+# Credentials and sensitive files
+credentials.json
+backend/credentials.json
+frontend/js/firebase-config.js
+.env
+.env.local
+
+# Uploads
+uploads/
+backend/uploads/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

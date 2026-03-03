@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Viewer - FreeLearn LMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #1a1a1a;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: #2a2a2a;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 100;
+        }
+
+        .course-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-btn {
+            background: #3a3a3a;
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #4a4a4a;
+        }
+
+        .course-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .course-platform {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .progress-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #3a3a3a;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        .progress-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: conic-gradient(#4318FF 0%, #4318FF var(--progress), #3a3a3a var(--progress));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .progress-text {
+            font-size: 14px;
+        }
+
+        .lesson-counter {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .action-btn {
+            background: #4318FF;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-btn:hover {
+            background: #3311cc;
+            transform: translateY(-2px);
+        }
+
+        .action-btn.secondary {
+            background: #3a3a3a;
+        }
+
+        .action-btn.secondary:hover {
+            background: #4a4a4a;
+        }
+
+        /* Main Content */
+        .content-wrapper {
+            display: flex;
+            height: calc(100vh - 64px);
+        }
+
+        /* Video/Content Area */
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #000;
+        }
+
+        .iframe-container {
+            flex: 1;
+            position: relative;
+            background: #000;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #3a3a3a;
+            border-top-color: #4318FF;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Focus Mode Controls */
+        .focus-controls {
+            background: #2a2a2a;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .timer {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #4318FF;
+        }
+
+        .timer-icon {
+            font-size: 28px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 350px;
+            background: #2a2a2a;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid #3a3a3a;
+            transition: transform 0.3s;
+        }
+
+        .sidebar.hidden {
+            transform: translateX(100%);
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .sidebar-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-subtitle {
+            font-size: 13px;
+            color: #888;
+        }
+
+        .sidebar-tabs {
+            display: flex;
+            padding: 0 20px;
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .sidebar-tab {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            color: #888;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .sidebar-tab.active {
+            color: #4318FF;
+            border-bottom-color: #4318FF;
+        }
+
+        .sidebar-tab:hover {
+            color: #4318FF;
+        }
+
+        .tab-content {
+            display: none;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .chapters-area {
+            padding: 20px;
+        }
+
+        .chapter-item {
+            background: #3a3a3a;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chapter-item:hover {
+            background: #4a4a4a;
+            transform: translateX(4px);
+        }
+
+        .chapter-item.active {
+            background: #4318FF;
+        }
+
+        .chapter-time {
+            font-size: 12px;
+            font-weight: 700;
+            color: #4318FF;
+            min-width: 50px;
+        }
+
+        .chapter-item.active .chapter-time {
+            color: white;
+        }
+
+        .chapter-title {
+            font-size: 14px;
+            font-weight: 500;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .chapter-title-input {
+            width: 100%;
+            background: #2a2a2a;
+            border: 1px solid #4318FF;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+        }
+
+        .chapter-title-input:focus {
+            outline: none;
+            border-color: #4318FF;
+            box-shadow: 0 0 0 2px rgba(67, 24, 255, 0.2);
+        }
+
+        .chapter-edit-btn {
+            background: none;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 4px;
+            transition: color 0.3s;
+            display: none;
+        }
+
+        .chapter-item:hover .chapter-edit-btn {
+            display: block;
+        }
+
+        .chapter-edit-btn:hover {
+            color: #4318FF;
+        }
+
+        .add-chapter-btn {
+            width: 100%;
+            background: #3a3a3a;
+            border: 2px dashed #4a4a4a;
+            color: #888;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .add-chapter-btn:hover {
+            background: #4a4a4a;
+            border-color: #4318FF;
+            color: #4318FF;
+        }
+
+        .chapter-checkbox {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #4318FF;
+        }
+
+        .chapter-item.completed {
+            opacity: 0.7;
+        }
+
+        .chapter-item.completed .chapter-title {
+            text-decoration: line-through;
+        }
+
+        .no-chapters {
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        .notes-area {
+            padding: 20px;
+        }
+
+        .note-input {
+            width: 100%;
+            min-height: 120px;
+            background: #3a3a3a;
+            border: 2px solid #4a4a4a;
+            border-radius: 8px;
+            padding: 12px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            resize: vertical;
+        }
+
+        .note-input:focus {
+            outline: none;
+            border-color: #4318FF;
+        }
+
+        .save-note-btn {
+            width: 100%;
+            margin-top: 12px;
+            background: #4318FF;
+            border: none;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .saved-notes {
+            margin-top: 20px;
+        }
+
+        .note-item {
+            background: #3a3a3a;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .note-time {
+            color: #888;
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
+        /* Toggle Sidebar Button */
+        .toggle-sidebar {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #4318FF;
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            box-shadow: 0 4px 12px rgba(67, 24, 255, 0.4);
+            z-index: 99;
+            transition: all 0.3s;
+        }
+
+        .toggle-sidebar:hover {
+            transform: scale(1.1);
+        }
+
+        /* Completion Popup */
+        .completion-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .completion-popup.active {
+            display: flex;
+        }
+
+        .completion-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 24px;
+            padding: 60px 80px;
+            text-align: center;
+            max-width: 600px;
+            animation: popupSlideIn 0.5s ease-out;
+        }
+
+        @keyframes popupSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .completion-icon {
+            font-size: 80px;
+            margin-bottom: 24px;
+            animation: bounce 1s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .completion-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: white;
+        }
+
+        .completion-message {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .completion-stats {
+            display: flex;
+            gap: 32px;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .completion-stat {
+            text-align: center;
+        }
+
+        .completion-stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .completion-stat-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .completion-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .completion-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .completion-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .completion-btn.secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .completion-btn.secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                right: 0;
+                top: 64px;
+                height: calc(100vh - 64px);
+                z-index: 98;
+            }
+
+            .completion-content {
+                padding: 40px 30px;
+                margin: 20px;
+            }
+
+            .completion-title {
+                font-size: 28px;
+            }
+
+            .completion-stats {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="course-info">
+            <button class="back-btn" onclick="goBack()">
+                <span>←</span> Back to Dashboard
+            </button>
+            <div>
+                <div class="course-title" id="courseTitle">Loading...</div>
+                <div class="course-platform" id="coursePlatform"></div>
+            </div>
+        </div>
+        <div class="controls">
+            <div class="progress-info">
+                <div class="progress-circle" id="progressCircle" style="--progress: 0%">
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div>
+                    <div class="progress-text">Progress</div>
+                    <div class="lesson-counter" id="lessonCounter">0 of 0 lessons</div>
+                </div>
+            </div>
+            <button class="action-btn secondary" onclick="markComplete()">
+                <span>✓</span> Mark Complete
+            </button>
+            <button class="action-btn" onclick="toggleFullscreen()">
+                <span>⛶</span> Fullscreen
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="iframe-container">
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p style="margin-top: 16px; color: #888;">Loading course content...</p>
+                </div>
+                <iframe id="courseFrame" style="display: none;"></iframe>
+            </div>
+            <div class="focus-controls">
+                <div class="timer">
+                    <span class="timer-icon">⏱️</span>
+                    <span id="timer">00:00:00</span>
+                </div>
+                <div style="color: #888; font-size: 14px;">
+                    Stay focused! You're doing great 🎯
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">Course Resources</div>
+                <div class="sidebar-subtitle">Chapters & Notes</div>
+            </div>
+            <div class="sidebar-tabs">
+                <button class="sidebar-tab active" onclick="switchTab('chapters')">📑 Chapters</button>
+                <button class="sidebar-tab" onclick="switchTab('notes')">📝 Notes</button>
+            </div>
+            <div class="tab-content active" id="chaptersTab">
+                <div class="chapters-area" id="chaptersArea">
+                    <div class="no-chapters">
+                        <p>📺 Loading chapters...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-content" id="notesTab">
+                <div class="notes-area">
+                    <textarea class="note-input" id="noteInput" placeholder="Write your notes here..."></textarea>
+                    <button class="save-note-btn" onclick="saveNote()">Save Note</button>
+                    <div class="saved-notes" id="savedNotes"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toggle Sidebar Button -->
+    <button class="toggle-sidebar" onclick="toggleSidebar()">📝</button>
+
+    <!-- Completion Popup -->
+    <div class="completion-popup" id="completionPopup">
+        <div class="completion-content">
+            <div class="completion-icon">🎉</div>
+            <h2 class="completion-title">Lesson Complete!</h2>
+            <p class="completion-message">
+                Great job! You've completed another lesson. Keep up the momentum!
+            </p>
+            <div class="completion-stats">
+                <div class="completion-stat">
+                    <div class="completion-stat-value" id="popupStudyTime">00:00</div>
+                    <div class="completion-stat-label">Study Time</div>
+                </div>
+                <div class="completion-stat">
+                    <div class="completion-stat-value" id="popupProgress">0%</div>
+                    <div class="completion-stat-label">Course Progress</div>
+                </div>
+            </div>
+            <div class="completion-actions">
+                <button class="completion-btn" onclick="markCompleteAndContinue()">
+                    ✓ Mark Complete & Continue
+                </button>
+                <button class="completion-btn secondary" onclick="closeCompletionPopup()">
+                    Review Again
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load YouTube IFrame API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    <script>
+        // Get course ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const courseId = urlParams.get('id');
+        let courseData = null;
+        let timerSeconds = 0;
+        let timerInterval = null;
+        let youtubePlayer = null;
+        let videoCompletionShown = false;
+        let currentVideoId = null;
+        let videoChapters = [];
+
+        // Load course data
+        function loadCourse() {
+            const userId = localStorage.getItem('user_id');
+            
+            fetch(`http://127.0.0.1:5000/courses/list/${userId}`)
+                .then(res => res.json())
+                .then(courses => {
+                    courseData = courses.find(c => c.id == courseId);
+                    if (courseData) {
+                        // Sync localStorage with database progress
+                        syncChapterProgress();
+                        displayCourse();
+                        loadNotes();
+                        startTimer();
+                    } else {
+                        alert('Course not found');
+                        goBack();
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading course:', error);
+                    alert('Error loading course');
+                });
+        }
+
+        function syncChapterProgress() {
+            // Get completed chapters from localStorage
+            const completedChapters = JSON.parse(localStorage.getItem(`completed_chapters_${courseId}`) || '[]');
+            
+            // If localStorage has different count than database, sync them
+            if (completedChapters.length !== courseData.completed_lessons) {
+                // If database has more progress, update localStorage
+                if (courseData.completed_lessons > completedChapters.length) {
+                    const newCompleted = [];
+                    for (let i = 0; i < courseData.completed_lessons; i++) {
+                        newCompleted.push(i);
+                    }
+                    localStorage.setItem(`completed_chapters_${courseId}`, JSON.stringify(newCompleted));
+                }
+                // If localStorage has more progress, update database
+                else {
+                    updateCourseProgress(completedChapters.length);
+                }
+            }
+        }
+
+        function displayCourse() {
+            document.getElementById('courseTitle').textContent = courseData.title;
+            document.getElementById('coursePlatform').textContent = courseData.platform;
+            
+            const progress = (courseData.completed_lessons / courseData.total_lessons * 100).toFixed(0);
+            document.getElementById('progressPercent').textContent = progress + '%';
+            document.getElementById('progressCircle').style.setProperty('--progress', progress + '%');
+            document.getElementById('lessonCounter').textContent = 
+                `${courseData.completed_lessons} of ${courseData.total_lessons} lessons`;
+
+            // Try to load course in iframe
+            const iframe = document.getElementById('courseFrame');
+            const loading = document.getElementById('loading');
+            
+            // Check if URL can be embedded
+            const url = courseData.link;
+            
+            // YouTube videos - convert to embed format with distraction-free parameters
+            if (url.includes('youtube.com/watch')) {
+                const videoId = url.split('v=')[1]?.split('&')[0];
+                if (videoId) {
+                    currentVideoId = videoId;
+                    // Use YouTube IFrame API for better control
+                    iframe.src = `https://www.youtube.com/embed/${videoId}?enablejsapi=1&rel=0&modestbranding=1&fs=1&iv_load_policy=3&disablekb=0&controls=1&showinfo=0&cc_load_policy=0&autoplay=0`;
+                    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+                    iframe.setAttribute('allowfullscreen', 'true');
+                    
+                    iframe.onload = function() {
+                        loading.style.display = 'none';
+                        iframe.style.display = 'block';
+                        initYouTubeAPI(videoId);
+                        fetchYouTubeChapters(videoId);
+                    };
+                    return;
+                }
+            } else if (url.includes('youtu.be/')) {
+                const videoId = url.split('youtu.be/')[1]?.split('?')[0];
+                if (videoId) {
+                    currentVideoId = videoId;
+                    iframe.src = `https://www.youtube.com/embed/${videoId}?enablejsapi=1&rel=0&modestbranding=1&fs=1&iv_load_policy=3&disablekb=0&controls=1&showinfo=0&cc_load_policy=0&autoplay=0`;
+                    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+                    iframe.setAttribute('allowfullscreen', 'true');
+                    
+                    iframe.onload = function() {
+                        loading.style.display = 'none';
+                        iframe.style.display = 'block';
+                        initYouTubeAPI(videoId);
+                        fetchYouTubeChapters(videoId);
+                    };
+                    return;
+                }
+            }
+            
+            // For other sites, check if they can be embedded
+            // Most learning platforms block iframe embedding
+            const blockedDomains = ['coursera.org', 'udemy.com', 'edx.org', 'linkedin.com/learning', 
+                                   'pluralsight.com', 'skillshare.com', 'udacity.com', 'khanacademy.org'];
+            
+            const isBlocked = blockedDomains.some(domain => url.includes(domain));
+            
+            if (isBlocked) {
+                // Show fallback immediately for known blocked sites
+                showFallbackView();
+                return;
+            }
+            
+            // Try loading the URL with better error detection
+            iframe.src = url;
+            
+            let loadTimeout = setTimeout(() => {
+                // Check if iframe actually loaded content
+                try {
+                    const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                    if (!iframeDoc || iframeDoc.body.innerHTML === '') {
+                        showFallbackView();
+                    } else {
+                        loading.style.display = 'none';
+                        iframe.style.display = 'block';
+                    }
+                } catch (e) {
+                    // Cross-origin error means content loaded but we can't access it
+                    // This is actually good - it means the iframe is working
+                    loading.style.display = 'none';
+                    iframe.style.display = 'block';
+                    // Load generic chapters for non-YouTube content
+                    showNoChapters();
+                }
+            }, 3000);
+            
+            iframe.onload = function() {
+                clearTimeout(loadTimeout);
+                try {
+                    // Try to access iframe content
+                    const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                    if (iframeDoc && iframeDoc.body && iframeDoc.body.innerHTML !== '') {
+                        loading.style.display = 'none';
+                        iframe.style.display = 'block';
+                        // Load generic chapters for non-YouTube content
+                        showNoChapters();
+                    } else {
+                        showFallbackView();
+                    }
+                } catch (e) {
+                    // Cross-origin - content is loaded
+                    loading.style.display = 'none';
+                    iframe.style.display = 'block';
+                    // Load generic chapters for non-YouTube content
+                    showNoChapters();
+                }
+            };
+            
+            iframe.onerror = function() {
+                clearTimeout(loadTimeout);
+                showFallbackView();
+            };
+        }
+
+        function showFallbackView() {
+            const loading = document.getElementById('loading');
+            const iframe = document.getElementById('courseFrame');
+            
+            loading.innerHTML = `
+                <div style="text-align: center; max-width: 600px; padding: 20px;">
+                    <div style="font-size: 64px; margin-bottom: 20px;">🔒</div>
+                    <h2 style="margin-bottom: 16px; font-size: 24px; color: white;">Content Cannot Be Embedded</h2>
+                    <p style="color: #888; margin-bottom: 24px; line-height: 1.6; font-size: 15px;">
+                        This platform (${courseData.platform}) blocks iframe embedding for security. 
+                        Open it in a new window to continue your learning journey.
+                    </p>
+                    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                        <button onclick="openInPopup()" style="background: #4318FF; color: white; border: none; padding: 14px 32px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 16px; transition: all 0.3s;">
+                            🚀 Open in Window
+                        </button>
+                        <button onclick="openInNewTab()" style="background: #3a3a3a; color: white; border: none; padding: 14px 32px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 16px; transition: all 0.3s;">
+                            🔗 Open in New Tab
+                        </button>
+                        <button onclick="goBack()" style="background: #2a2a2a; color: white; border: none; padding: 14px 32px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 16px; transition: all 0.3s;">
+                            ← Back
+                        </button>
+                    </div>
+                    <p style="color: #666; margin-top: 24px; font-size: 13px;">
+                        💡 Tip: Your study timer and notes will still work while you learn!
+                    </p>
+                </div>
+            `;
+            iframe.style.display = 'none';
+            
+            // Start timer automatically since user is here to learn
+            if (!timerInterval) {
+                startTimer();
+            }
+            
+            // Load generic chapters for non-embeddable content
+            showNoChapters();
+        }
+
+        function openInPopup() {
+            if (courseData) {
+                // Open in a popup window with optimal size
+                const width = 1200;
+                const height = 800;
+                const left = (screen.width - width) / 2;
+                const top = (screen.height - height) / 2;
+                
+                window.open(
+                    courseData.link, 
+                    'CourseWindow',
+                    `width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`
+                );
+                
+                // Start timer
+                if (!timerInterval) {
+                    startTimer();
+                }
+            }
+        }
+
+        function openInNewTab() {
+            if (courseData) {
+                window.open(courseData.link, '_blank');
+                // Start timer
+                if (!timerInterval) {
+                    startTimer();
+                }
+            }
+        }
+
+        function goBack() {
+            window.location.href = 'dashboard.html';
+        }
+
+        function markComplete() {
+            if (!courseData) return;
+
+            const newCompleted = Math.min(courseData.completed_lessons + 1, courseData.total_lessons);
+            
+            // Update localStorage checkboxes
+            const completedChapters = JSON.parse(localStorage.getItem(`completed_chapters_${courseId}`) || '[]');
+            if (!completedChapters.includes(newCompleted - 1)) {
+                completedChapters.push(newCompleted - 1);
+                localStorage.setItem(`completed_chapters_${courseId}`, JSON.stringify(completedChapters));
+            }
+            
+            fetch('http://127.0.0.1:5000/courses/update-progress', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    course_id: courseData.id,
+                    completed_lessons: newCompleted
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                courseData.completed_lessons = newCompleted;
+                displayCourse();
+                displayChapters(); // Refresh chapter checkboxes
+                alert('Lesson marked as complete! 🎉');
+            })
+            .catch(error => {
+                console.error('Error updating progress:', error);
+            });
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('hidden');
+        }
+
+        // Timer
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timerSeconds++;
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const hours = Math.floor(timerSeconds / 3600);
+            const minutes = Math.floor((timerSeconds % 3600) / 60);
+            const seconds = timerSeconds % 60;
+            
+            document.getElementById('timer').textContent = 
+                `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        // Notes
+        function saveNote() {
+            const noteText = document.getElementById('noteInput').value.trim();
+            if (!noteText) return;
+
+            const notes = JSON.parse(localStorage.getItem(`notes_${courseId}`) || '[]');
+            notes.push({
+                text: noteText,
+                timestamp: new Date().toLocaleString()
+            });
+            localStorage.setItem(`notes_${courseId}`, JSON.stringify(notes));
+            
+            document.getElementById('noteInput').value = '';
+            loadNotes();
+        }
+
+        function loadNotes() {
+            const notes = JSON.parse(localStorage.getItem(`notes_${courseId}`) || '[]');
+            const container = document.getElementById('savedNotes');
+            
+            if (notes.length === 0) {
+                container.innerHTML = '<p style="color: #888; font-size: 13px; text-align: center; margin-top: 20px;">No notes yet</p>';
+                return;
+            }
+
+            container.innerHTML = notes.reverse().map(note => `
+                <div class="note-item">
+                    ${note.text}
+                    <div class="note-time">${note.timestamp}</div>
+                </div>
+            `).join('');
+        }
+
+        // Load course on page load
+        loadCourse();
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+        });
+
+        // YouTube IFrame API Integration
+        let ytApiReady = false;
+        
+        // This function is called by YouTube API when ready
+        function onYouTubeIframeAPIReady() {
+            ytApiReady = true;
+        }
+
+        function initYouTubeAPI(videoId) {
+            // Wait for API to be ready
+            const checkAPI = setInterval(() => {
+                if (typeof YT !== 'undefined' && YT.Player) {
+                    clearInterval(checkAPI);
+                    
+                    // Create player instance
+                    youtubePlayer = new YT.Player('courseFrame', {
+                        events: {
+                            'onStateChange': onPlayerStateChange
+                        }
+                    });
+                }
+            }, 100);
+        }
+
+        function onPlayerStateChange(event) {
+            // YT.PlayerState.ENDED = 0
+            if (event.data === 0 && !videoCompletionShown) {
+                videoCompletionShown = true;
+                showCompletionPopup();
+            }
+            // YT.PlayerState.PLAYING = 1
+            else if (event.data === 1) {
+                // Start timer when video plays
+                if (!timerInterval) {
+                    startTimer();
+                }
+                // Update active chapter based on current time
+                updateActiveChapter();
+            }
+        }
+
+        // Fetch YouTube chapters using noembed.com (no API key needed)
+        function fetchYouTubeChapters(videoId) {
+            // Try to get chapters from YouTube's oembed endpoint
+            fetch(`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${videoId}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.description) {
+                        parseChaptersFromDescription(data.description);
+                    } else {
+                        showNoChapters();
+                    }
+                })
+                .catch(error => {
+                    console.log('Could not fetch video info:', error);
+                    // Fallback: Try to parse from video page
+                    fetchChaptersFromVideoPage(videoId);
+                });
+        }
+
+        function fetchChaptersFromVideoPage(videoId) {
+            // Alternative: Use YouTube's public API without key (limited)
+            fetch(`https://www.youtube.com/watch?v=${videoId}`)
+                .then(res => res.text())
+                .then(html => {
+                    // Try to extract description from page HTML
+                    const descMatch = html.match(/"description":\{"simpleText":"([^"]+)"\}/);
+                    if (descMatch && descMatch[1]) {
+                        const description = descMatch[1].replace(/\\n/g, '\n');
+                        parseChaptersFromDescription(description);
+                    } else {
+                        showNoChapters();
+                    }
+                })
+                .catch(error => {
+                    console.log('Could not parse chapters:', error);
+                    showNoChapters();
+                });
+        }
+
+        function parseChaptersFromDescription(description) {
+            // Regex to match timestamps: 0:00, 1:23, 12:34:56
+            const timestampRegex = /(\d{1,2}:)?(\d{1,2}):(\d{2})\s+(.+?)(?=\n|$)/g;
+            const chapters = [];
+            let match;
+
+            while ((match = timestampRegex.exec(description)) !== null) {
+                const hours = match[1] ? parseInt(match[1].replace(':', '')) : 0;
+                const minutes = parseInt(match[2]);
+                const seconds = parseInt(match[3]);
+                const title = match[4].trim();
+                
+                const totalSeconds = hours * 3600 + minutes * 60 + seconds;
+                
+                chapters.push({
+                    time: totalSeconds,
+                    timeString: match[0].split(/\s+/)[0],
+                    title: title
+                });
+            }
+
+            if (chapters.length > 0) {
+                videoChapters = chapters;
+                displayChapters();
+            } else {
+                showNoChapters();
+            }
+        }
+
+        function displayChapters() {
+            const chaptersArea = document.getElementById('chaptersArea');
+            
+            if (videoChapters.length === 0) {
+                showNoChapters();
+                return;
+            }
+
+            // Load completed chapters from localStorage
+            const completedChapters = JSON.parse(localStorage.getItem(`completed_chapters_${courseId}`) || '[]');
+            // Load custom chapter names from localStorage
+            const customNames = JSON.parse(localStorage.getItem(`chapter_names_${courseId}`) || '{}');
+
+            let chaptersHTML = videoChapters.map((chapter, index) => {
+                const isCompleted = completedChapters.includes(index);
+                const completedClass = isCompleted ? 'completed' : '';
+                const customName = customNames[index] || `Chapter ${index + 1}: ${chapter.title}`;
+                
+                return `
+                    <div class="chapter-item ${completedClass}" data-time="${chapter.time}" data-index="${index}">
+                        <input type="checkbox" 
+                               class="chapter-checkbox" 
+                               ${isCompleted ? 'checked' : ''} 
+                               onclick="event.stopPropagation(); toggleChapterComplete(${index})"
+                               title="Mark as complete">
+                        <div class="chapter-time">${chapter.timeString}</div>
+                        <div class="chapter-title" onclick="seekToChapter(${chapter.time})" id="chapter-title-${index}">
+                            ${customName}
+                        </div>
+                        <button class="chapter-edit-btn" onclick="event.stopPropagation(); editChapterName(${index})" title="Edit name">
+                            ✏️
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            // Add "Add Chapter" button
+            chaptersHTML += `
+                <button class="add-chapter-btn" onclick="addNewChapter()">
+                    <span>➕</span> Add Chapter
+                </button>
+            `;
+
+            chaptersArea.innerHTML = chaptersHTML;
+        }
+
+        function editChapterName(chapterIndex) {
+            const titleElement = document.getElementById(`chapter-title-${chapterIndex}`);
+            if (!titleElement) return;
+            
+            const currentName = titleElement.textContent.trim();
+            
+            // Replace with input
+            titleElement.innerHTML = `
+                <input type="text" 
+                       class="chapter-title-input" 
+                       value="${currentName}" 
+                       id="chapter-input-${chapterIndex}"
+                       onblur="saveChapterName(${chapterIndex})"
+                       onkeypress="if(event.key === 'Enter') saveChapterName(${chapterIndex})">
+            `;
+            
+            // Focus and select the input
+            const input = document.getElementById(`chapter-input-${chapterIndex}`);
+            if (input) {
+                input.focus();
+                input.select();
+            }
+        }
+
+        function saveChapterName(chapterIndex) {
+            const input = document.getElementById(`chapter-input-${chapterIndex}`);
+            if (!input) return;
+            
+            const newName = input.value.trim();
+            if (!newName) return;
+            
+            // Save to localStorage
+            const customNames = JSON.parse(localStorage.getItem(`chapter_names_${courseId}`) || '{}');
+            customNames[chapterIndex] = newName;
+            localStorage.setItem(`chapter_names_${courseId}`, JSON.stringify(customNames));
+            
+            // Refresh display
+            displayChapters();
+        }
+
+        function addNewChapter() {
+            if (!courseData) return;
+
+            // Increase total lessons count
+            const newTotalLessons = courseData.total_lessons + 1;
+
+            // Update in database
+            fetch('http://127.0.0.1:5000/courses/update-progress', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    course_id: courseData.id,
+                    completed_lessons: courseData.completed_lessons,
+                    total_lessons: newTotalLessons
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                // Update local course data
+                courseData.total_lessons = newTotalLessons;
+                
+                // Update progress display
+                const progress = (courseData.completed_lessons / courseData.total_lessons * 100).toFixed(0);
+                document.getElementById('progressPercent').textContent = progress + '%';
+                document.getElementById('progressCircle').style.setProperty('--progress', progress + '%');
+                document.getElementById('lessonCounter').textContent = 
+                    `${courseData.completed_lessons} of ${courseData.total_lessons} lessons`;
+                
+                // Refresh chapters display
+                if (videoChapters.length === 0) {
+                    showNoChapters();
+                } else {
+                    // Add new chapter to videoChapters array
+                    const newIndex = videoChapters.length;
+                    videoChapters.push({
+                        time: 0,
+                        timeString: '0:00',
+                        title: `Lesson ${newIndex + 1}`
+                    });
+                    displayChapters();
+                }
+                
+                console.log('New chapter added. Total lessons:', newTotalLessons);
+            })
+            .catch(error => {
+                console.error('Error adding chapter:', error);
+                alert('Error adding chapter. Please try again.');
+            });
+        }
+
+        function toggleChapterComplete(chapterIndex) {
+            const completedChapters = JSON.parse(localStorage.getItem(`completed_chapters_${courseId}`) || '[]');
+            const index = completedChapters.indexOf(chapterIndex);
+            
+            if (index > -1) {
+                // Remove from completed
+                completedChapters.splice(index, 1);
+            } else {
+                // Add to completed
+                completedChapters.push(chapterIndex);
+            }
+            
+            localStorage.setItem(`completed_chapters_${courseId}`, JSON.stringify(completedChapters));
+            
+            // Update course progress in database
+            updateCourseProgress(completedChapters.length);
+            
+            // Update UI
+            displayChapters();
+        }
+
+        function updateCourseProgress(completedCount) {
+            if (!courseData) return;
+
+            fetch('http://127.0.0.1:5000/courses/update-progress', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    course_id: courseData.id,
+                    completed_lessons: completedCount
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                // Update local course data
+                courseData.completed_lessons = completedCount;
+                
+                // Update progress display
+                const progress = (courseData.completed_lessons / courseData.total_lessons * 100).toFixed(0);
+                document.getElementById('progressPercent').textContent = progress + '%';
+                document.getElementById('progressCircle').style.setProperty('--progress', progress + '%');
+                document.getElementById('lessonCounter').textContent = 
+                    `${courseData.completed_lessons} of ${courseData.total_lessons} lessons`;
+                
+                // Update status
+                if (completedCount === courseData.total_lessons) {
+                    courseData.status = 'Completed';
+                    // Show completion popup
+                    showCompletionPopup();
+                } else if (completedCount > 0) {
+                    courseData.status = 'In Progress';
+                }
+                
+                console.log('Progress updated:', completedCount, '/', courseData.total_lessons);
+            })
+            .catch(error => {
+                console.error('Error updating progress:', error);
+            });
+        }
+
+        function showNoChapters() {
+            const chaptersArea = document.getElementById('chaptersArea');
+            
+            // Always create generic chapters based on total lessons for ANY course type
+            if (courseData && courseData.total_lessons > 0) {
+                const completedChapters = JSON.parse(localStorage.getItem(`completed_chapters_${courseId}`) || '[]');
+                const customNames = JSON.parse(localStorage.getItem(`chapter_names_${courseId}`) || '{}');
+                
+                const genericChapters = [];
+                for (let i = 0; i < courseData.total_lessons; i++) {
+                    genericChapters.push({
+                        index: i,
+                        title: customNames[i] || `Lesson ${i + 1}`,
+                        isCompleted: completedChapters.includes(i)
+                    });
+                }
+                
+                let chaptersHTML = genericChapters.map(chapter => {
+                    const completedClass = chapter.isCompleted ? 'completed' : '';
+                    return `
+                        <div class="chapter-item ${completedClass}" data-index="${chapter.index}">
+                            <input type="checkbox" 
+                                   class="chapter-checkbox" 
+                                   ${chapter.isCompleted ? 'checked' : ''} 
+                                   onclick="event.stopPropagation(); toggleChapterComplete(${chapter.index})"
+                                   title="Mark as complete">
+                            <div class="chapter-title" id="chapter-title-${chapter.index}">
+                                Chapter ${chapter.index + 1}: ${chapter.title}
+                            </div>
+                            <button class="chapter-edit-btn" onclick="event.stopPropagation(); editChapterName(${chapter.index})" title="Edit name">
+                                ✏️
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+
+                // Add "Add Chapter" button
+                chaptersHTML += `
+                    <button class="add-chapter-btn" onclick="addNewChapter()">
+                        <span>➕</span> Add Chapter
+                    </button>
+                `;
+
+                chaptersArea.innerHTML = chaptersHTML;
+            } else {
+                // Fallback only if no course data at all
+                chaptersArea.innerHTML = `
+                    <div class="no-chapters">
+                        <p style="font-size: 40px; margin-bottom: 12px;">📚</p>
+                        <p>No lessons available</p>
+                        <p style="margin-top: 8px; font-size: 12px;">Add lessons to this course to track progress</p>
+                    </div>
+                    <button class="add-chapter-btn" onclick="addNewChapter()">
+                        <span>➕</span> Add Chapter
+                    </button>
+                `;
+            }
+        }
+
+        function seekToChapter(timeInSeconds) {
+            if (youtubePlayer && youtubePlayer.seekTo) {
+                youtubePlayer.seekTo(timeInSeconds, true);
+                youtubePlayer.playVideo();
+            }
+        }
+
+        function updateActiveChapter() {
+            if (!youtubePlayer || videoChapters.length === 0) return;
+
+            const currentTime = youtubePlayer.getCurrentTime();
+            
+            // Find the current chapter
+            let activeChapterIndex = 0;
+            for (let i = videoChapters.length - 1; i >= 0; i--) {
+                if (currentTime >= videoChapters[i].time) {
+                    activeChapterIndex = i;
+                    break;
+                }
+            }
+
+            // Update UI
+            document.querySelectorAll('.chapter-item').forEach((item, index) => {
+                if (index === activeChapterIndex) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        // Update active chapter periodically
+        setInterval(() => {
+            if (youtubePlayer && videoChapters.length > 0) {
+                updateActiveChapter();
+            }
+        }, 1000);
+
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.sidebar-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            if (tabName === 'chapters') {
+                document.getElementById('chaptersTab').classList.add('active');
+            } else if (tabName === 'notes') {
+                document.getElementById('notesTab').classList.add('active');
+            }
+        }
+
+        function showCompletionPopup() {
+            const popup = document.getElementById('completionPopup');
+            
+            // Update stats in popup
+            const hours = Math.floor(timerSeconds / 3600);
+            const minutes = Math.floor((timerSeconds % 3600) / 60);
+            const timeText = hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`;
+            document.getElementById('popupStudyTime').textContent = timeText;
+            
+            const progress = (courseData.completed_lessons / courseData.total_lessons * 100).toFixed(0);
+            document.getElementById('popupProgress').textContent = progress + '%';
+            
+            popup.classList.add('active');
+            
+            // Pause timer while popup is shown
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function closeCompletionPopup() {
+            const popup = document.getElementById('completionPopup');
+            popup.classList.remove('active');
+            videoCompletionShown = false;
+            
+            // Resume timer
+            if (!timerInterval) {
+                startTimer();
+            }
+            
+            // Replay video if it's YouTube
+            if (youtubePlayer && youtubePlayer.seekTo) {
+                youtubePlayer.seekTo(0);
+            }
+        }
+
+        function markCompleteAndContinue() {
+            if (!courseData) return;
+
+            const newCompleted = Math.min(courseData.completed_lessons + 1, courseData.total_lessons);
+            
+            fetch('http://127.0.0.1:5000/courses/update-progress', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    course_id: courseData.id,
+                    completed_lessons: newCompleted
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                courseData.completed_lessons = newCompleted;
+                
+                // Check if course is fully completed
+                if (newCompleted === courseData.total_lessons) {
+                    // Show final completion message
+                    document.querySelector('.completion-title').textContent = '🏆 Course Completed!';
+                    document.querySelector('.completion-message').textContent = 
+                        'Congratulations! You\'ve completed the entire course. Time to celebrate your achievement!';
+                    document.querySelector('.completion-actions').innerHTML = `
+                        <button class="completion-btn" onclick="goBack()">
+                            🎓 Back to Dashboard
+                        </button>
+                    `;
+                } else {
+                    // Go back to dashboard to select next lesson
+                    goBack();
+                }
+            })
+            .catch(error => {
+                console.error('Error updating progress:', error);
+                alert('Error updating progress. Please try again.');
+            });
+        }
+    </script>
+</body>
+</html>

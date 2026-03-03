@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin Dashboard - FreeLearn LMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8f9fa;
+            color: #1a1a1a;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            color: white;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .admin-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: #8f9bba;
+            margin-bottom: 40px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .stat-label {
+            color: #8f9bba;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .stat-change {
+            font-size: 13px;
+            color: #00c853;
+            margin-top: 8px;
+        }
+
+        /* Section */
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .search-box {
+            padding: 10px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 14px;
+            width: 300px;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Table */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table thead {
+            background: #f8f9fa;
+        }
+
+        .table th {
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 600;
+            color: #8f9bba;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .table td {
+            padding: 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .user-email {
+            font-size: 13px;
+            color: #8f9bba;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+
+        .status-disabled {
+            background: #ffebee;
+            color: #f44336;
+        }
+
+        .action-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 8px;
+        }
+
+        .btn-view {
+            background: #e3f2fd;
+            color: #2196f3;
+        }
+
+        .btn-view:hover {
+            background: #2196f3;
+            color: white;
+        }
+
+        .btn-disable {
+            background: #ffebee;
+            color: #f44336;
+        }
+
+        .btn-disable:hover {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-enable {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+
+        .btn-enable:hover {
+            background: #4caf50;
+            color: white;
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #8f9bba;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px;
+            color: #8f9bba;
+        }
+
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon">🛡️</div>
+            <div>
+                <div>FreeLearn LMS</div>
+                <div class="admin-badge">Super Admin Panel</div>
+            </div>
+        </div>
+        <div class="user-section">
+            <span id="adminName">Admin</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="page-title">Dashboard Overview</h1>
+        <p class="page-subtitle">Monitor and manage your learning platform</p>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-label">Total Users</span>
+                    <div class="stat-icon" style="background: #e8e3ff; color: #667eea;">👥</div>
+                </div>
+                <div class="stat-value" id="totalUsers">0</div>
+                <div class="stat-change">All registered users</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-label">Active Users</span>
+                    <div class="stat-icon" style="background: #e8f5e9; color: #4caf50;">✅</div>
+                </div>
+                <div class="stat-value" id="activeUsers">0</div>
+                <div class="stat-change">Users with courses</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-label">Total Courses</span>
+                    <div class="stat-icon" style="background: #fff3e0; color: #ff9800;">📚</div>
+                </div>
+                <div class="stat-value" id="totalCourses">0</div>
+                <div class="stat-change">Across all users</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-label">Total Chapters</span>
+                    <div class="stat-icon" style="background: #e3f2fd; color: #2196f3;">📖</div>
+                </div>
+                <div class="stat-value" id="totalChapters">0</div>
+                <div class="stat-change">Learning content</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-label">Certificates</span>
+                    <div class="stat-icon" style="background: #f3e5f5; color: #9c27b0;">🎓</div>
+                </div>
+                <div class="stat-value" id="totalCertificates">0</div>
+                <div class="stat-change">Uploaded by users</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-label">Disabled Users</span>
+                    <div class="stat-icon" style="background: #ffebee; color: #f44336;">🚫</div>
+                </div>
+                <div class="stat-value" id="disabledUsers">0</div>
+                <div class="stat-change">Inactive accounts</div>
+            </div>
+        </div>
+
+        <!-- User Management Section -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">User Management</h2>
+                <input type="text" class="search-box" id="searchUsers" placeholder="Search users by name or email..." onkeyup="filterUsers()">
+            </div>
+
+            <div id="usersTableContainer">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading users...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if admin is logged in
+        const adminId = localStorage.getItem('user_id');
+        const adminRole = localStorage.getItem('user_role');
+        const adminName = localStorage.getItem('user_name');
+
+        if (!adminId || adminRole !== 'super_admin') {
+            alert('Unauthorized access. Please login as admin.');
+            window.location.href = 'index.html';
+        }
+
+        // Set admin name
+        if (adminName) {
+            document.getElementById('adminName').textContent = adminName;
+        }
+
+        // Load dashboard data
+        async function loadDashboard() {
+            await loadStats();
+            await loadUsers();
+        }
+
+        // Load statistics
+        async function loadStats() {
+            try {
+                console.log('Loading stats with admin_id:', adminId);
+                
+                const response = await fetch(`http://127.0.0.1:5000/admin/stats?admin_id=${adminId}`, {
+                    headers: {
+                        'X-User-ID': adminId
+                    }
+                });
+
+                console.log('Stats response status:', response.status);
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error('Stats response error:', errorText);
+                    throw new Error(`Failed to load stats: ${response.status}`);
+                }
+
+                const data = await response.json();
+                console.log('Stats data received:', data);
+                
+                document.getElementById('totalUsers').textContent = data.total_users;
+                document.getElementById('activeUsers').textContent = data.active_users;
+                document.getElementById('totalCourses').textContent = data.total_courses;
+                document.getElementById('totalChapters').textContent = data.total_chapters;
+                document.getElementById('totalCertificates').textContent = data.total_certificates;
+                document.getElementById('disabledUsers').textContent = data.disabled_users;
+
+            } catch (error) {
+                console.error('Error loading stats:', error);
+                // Show error but don't block the page
+                alert('Error loading statistics. Check console for details.');
+            }
+        }
+
+        // Load users
+        async function loadUsers() {
+            try {
+                console.log('Loading users with admin_id:', adminId);
+                
+                const response = await fetch(`http://127.0.0.1:5000/admin/users?admin_id=${adminId}`, {
+                    headers: {
+                        'X-User-ID': adminId
+                    }
+                });
+
+                console.log('Users response status:', response.status);
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error('Users response error:', errorText);
+                    throw new Error(`Failed to load users: ${response.status}`);
+                }
+
+                const data = await response.json();
+                console.log('Users data received:', data);
+                displayUsers(data.users);
+
+            } catch (error) {
+                console.error('Error loading users:', error);
+                document.getElementById('usersTableContainer').innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">❌</div>
+                        <h3>Error Loading Users</h3>
+                        <p>${error.message}</p>
+                        <p style="font-size: 14px; margin-top: 10px;">Please check the browser console for details.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Display users in table
+        function displayUsers(users) {
+            const container = document.getElementById('usersTableContainer');
+
+            if (users.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">👥</div>
+                        <h3>No Users Yet</h3>
+                        <p>No users have registered on the platform.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let tableHTML = `
+                <table class="table" id="usersTable">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Courses</th>
+                            <th>Certificates</th>
+                            <th>Joined</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            users.forEach(user => {
+                const initial = user.name.charAt(0).toUpperCase();
+                const joinDate = new Date(user.created_at).toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric' 
+                });
+
+                tableHTML += `
+                    <tr data-user-name="${user.name.toLowerCase()}" data-user-email="${user.email.toLowerCase()}">
+                        <td>
+                            <div class="user-info">
+                                <div class="user-avatar">${initial}</div>
+                                <div class="user-details">
+                                    <span class="user-name">${user.name}</span>
+                                    <span class="user-email">${user.email}</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>${user.courses_count}</td>
+                        <td>${user.certificates_count}</td>
+                        <td>${joinDate}</td>
+                        <td>
+                            <span class="status-badge status-${user.status}">${user.status.toUpperCase()}</span>
+                        </td>
+                        <td>
+                            <button class="action-btn btn-view" onclick="viewUser(${user.id})">View</button>
+                            ${user.status === 'active' ? 
+                                `<button class="action-btn btn-disable" onclick="disableUser(${user.id})">Disable</button>` :
+                                `<button class="action-btn btn-enable" onclick="enableUser(${user.id})">Enable</button>`
+                            }
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += `
+                    </tbody>
+                </table>
+            `;
+
+            container.innerHTML = tableHTML;
+        }
+
+        // Filter users
+        function filterUsers() {
+            const searchTerm = document.getElementById('searchUsers').value.toLowerCase();
+            const rows = document.querySelectorAll('#usersTable tbody tr');
+
+            rows.forEach(row => {
+                const name = row.getAttribute('data-user-name');
+                const email = row.getAttribute('data-user-email');
+
+                if (name.includes(searchTerm) || email.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        // View user details
+        function viewUser(userId) {
+            alert(`View user details functionality will open a modal with user's courses and certificates.\nUser ID: ${userId}`);
+            // TODO: Implement user details modal
+        }
+
+        // Disable user
+        function disableUser(userId) {
+            if (confirm('Are you sure you want to disable this user? They will not be able to login.')) {
+                alert('User disable functionality will be implemented in next update.');
+                // TODO: Implement disable user API call
+            }
+        }
+
+        // Enable user
+        function enableUser(userId) {
+            if (confirm('Are you sure you want to enable this user?')) {
+                alert('User enable functionality will be implemented in next update.');
+                // TODO: Implement enable user API call
+            }
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.clear();
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Load dashboard on page load
+        loadDashboard();
+    </script>
+</body>
+</html>
