@@ -91,6 +91,139 @@
             cursor: pointer;
         }
 
+        /* Notification Bell */
+        .notif-wrapper {
+            position: relative;
+        }
+
+        .notif-bell {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 8px;
+            transition: background 0.2s;
+            position: relative;
+        }
+
+        .notif-bell:hover {
+            background: #f0f0f0;
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 8px;
+            height: 8px;
+            background: #f44336;
+            border-radius: 50%;
+        }
+
+        .notif-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 320px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .notif-dropdown.open {
+            display: block;
+        }
+
+        .notif-header {
+            padding: 16px 20px;
+            font-weight: 700;
+            font-size: 15px;
+            color: #1a1a1a;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notif-clear {
+            font-size: 12px;
+            color: #4318FF;
+            cursor: pointer;
+            font-weight: 500;
+            background: none;
+            border: none;
+        }
+
+        .notif-clear:hover {
+            text-decoration: underline;
+        }
+
+        .notif-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .notif-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 20px;
+            border-bottom: 1px solid #f8f9fa;
+            transition: background 0.2s;
+        }
+
+        .notif-item:hover {
+            background: #f8f9fa;
+        }
+
+        .notif-item:last-child {
+            border-bottom: none;
+        }
+
+        .notif-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .notif-text {
+            flex: 1;
+        }
+
+        .notif-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 3px;
+        }
+
+        .notif-desc {
+            font-size: 12px;
+            color: #8f9bba;
+        }
+
+        .notif-time {
+            font-size: 11px;
+            color: #b0b8d0;
+            white-space: nowrap;
+        }
+
+        .notif-empty {
+            padding: 40px 20px;
+            text-align: center;
+            color: #8f9bba;
+            font-size: 14px;
+        }
+
         /* Secondary Navigation */
         .secondary-nav {
             background: white;
@@ -332,6 +465,7 @@
             box-shadow: 0 2px 8px rgba(0,0,0,0.04);
             transition: all 0.3s;
             cursor: pointer;
+            position: relative;
         }
 
         .journey-card:hover {
@@ -1477,6 +1611,36 @@
             border-color: #fcc;
             transform: translateY(-2px);
         }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+                text-align: center;
+            }
+            .nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .continue-card {
+                flex-direction: column;
+                padding: 20px;
+            }
+            .course-thumbnail {
+                width: 100%;
+                height: 200px;
+            }
+            .stats-grid, .journey-grid, .analytics-stats {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 20px;
+            }
+            .date-selectors {
+                flex-direction: column;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1504,8 +1668,24 @@
             </a>
         </div>
         <div class="user-section">
-            <span>🔔</span>
-            <div class="user-avatar" id="userAvatar">U</div>
+            <!-- Notification Bell -->
+            <div class="notif-wrapper">
+                <button class="notif-bell" id="notifBell" onclick="toggleNotifications(event)">
+                    🔔
+                    <span class="notif-badge" id="notifBadge"></span>
+                </button>
+                <div class="notif-dropdown" id="notifDropdown">
+                    <div class="notif-header">
+                        Notifications
+                        <button class="notif-clear" onclick="clearNotifications()">Clear all</button>
+                    </div>
+                    <div class="notif-list" id="notifList">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+            <!-- Avatar → Settings -->
+            <div class="user-avatar" id="userAvatar" onclick="switchMainTab('settings', event)" title="Go to Settings">U</div>
         </div>
     </div>
 
@@ -1909,21 +2089,21 @@
                         <p class="settings-card-subtitle">Learn more about FreeLearn LMS</p>
                     </div>
                     <div class="settings-links">
-                        <a href="#" class="settings-link">
+                        <a href="documentation.html" class="settings-link">
                             <span class="settings-link-icon">📖</span>
                             <div>
                                 <div class="settings-link-title">Documentation</div>
                                 <div class="settings-link-desc">Learn how to use FreeLearn</div>
                             </div>
                         </a>
-                        <a href="#" class="settings-link">
+                        <a href="support.html" class="settings-link">
                             <span class="settings-link-icon">💬</span>
                             <div>
                                 <div class="settings-link-title">Support</div>
                                 <div class="settings-link-desc">Get help from our team</div>
                             </div>
                         </a>
-                        <a href="#" class="settings-link">
+                        <a href="about.html" class="settings-link">
                             <span class="settings-link-icon">ℹ️</span>
                             <div>
                                 <div class="settings-link-title">About FreeLearn</div>
@@ -2047,6 +2227,9 @@
     <!-- Load Chart.js for analytics -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 
+    <!-- API Config -->
+    <script src="js/config.js"></script>
+
     <script>
         // Get user info from localStorage
         const userId = localStorage.getItem('user_id');
@@ -2067,7 +2250,7 @@
         function loadCourses() {
             console.log('Loading courses for user:', userId);
 
-            fetch(`http://127.0.0.1:5000/courses/list/${userId}`)
+            fetch(`${API_BASE_URL}/courses/list/${userId}`)
                 .then(res => {
                     console.log('Response status:', res.status);
                     return res.json();
@@ -2103,7 +2286,15 @@
                     <div class="continue-card">
                         <div class="course-thumbnail"></div>
                         <div class="course-info">
-                            <h3 class="course-title">${latestCourse.title}</h3>
+                            <div style="display: flex; justify-content: space-between; align-items: start;">
+                                <h3 class="course-title">${latestCourse.title}</h3>
+                                <button onclick="event.stopPropagation(); deleteCourse(${latestCourse.id}, '${latestCourse.title.replace(/'/g, "\\'")}')" 
+                                        style="background: rgba(244, 67, 54, 0.1); border: none; color: #f44336; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px; transition: all 0.3s;"
+                                        onmouseover="this.style.background='rgba(244, 67, 54, 0.2)'"
+                                        onmouseout="this.style.background='rgba(244, 67, 54, 0.1)'">
+                                    🗑️ Delete
+                                </button>
+                            </div>
                             <p class="course-description">Master advanced concepts and build real-world projects on ${latestCourse.platform}.</p>
                             <div class="progress-section">
                                 <div class="progress-header">
@@ -2130,6 +2321,14 @@
                 
                 return `
                     <div class="journey-card" onclick="openCourseViewer(${course.id})">
+                        <div style="position: absolute; top: 12px; right: 12px; z-index: 10;">
+                            <button onclick="event.stopPropagation(); deleteCourse(${course.id}, '${course.title.replace(/'/g, "\\'")}');" 
+                                    style="background: rgba(244, 67, 54, 0.1); border: none; color: #f44336; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: all 0.3s;"
+                                    onmouseover="this.style.background='rgba(244, 67, 54, 0.2)'"
+                                    onmouseout="this.style.background='rgba(244, 67, 54, 0.1)'">
+                                🗑️
+                            </button>
+                        </div>
                         <div class="journey-icon" style="background: ${color};">${icon}</div>
                         <div class="journey-title">${course.title.substring(0, 20)}${course.title.length > 20 ? '...' : ''}</div>
                         <div class="journey-subtitle">${course.platform}</div>
@@ -2139,7 +2338,7 @@
                     </div>
                 `;
             }).join('') + `
-                <div class="journey-card explore" onclick="openAddCourseModal()">
+                <div class="journey-card explore" onclick="switchMainTab('courses', event)">
                     <div class="journey-icon" style="background: rgba(255,255,255,0.2); color: white;">🚀</div>
                     <div class="journey-title">Explore All</div>
                     <div class="journey-subtitle">50+ New Modules</div>
@@ -2192,7 +2391,7 @@
 
             console.log('Adding course:', courseData);
 
-            fetch('http://127.0.0.1:5000/courses/add', {
+            fetch(`${API_BASE_URL}/courses/add`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -2222,8 +2421,134 @@
             window.location.href = `course-viewer.html?id=${courseId}`;
         }
 
+        // Delete course
+        function deleteCourse(courseId, courseTitle) {
+            if (confirm(`Are you sure you want to delete "${courseTitle}"? This action cannot be undone.`)) {
+                fetch(`${API_BASE_URL}/courses/delete/${courseId}`, {
+                    method: 'DELETE'
+                })
+                .then(res => {
+                    if (!res.ok) {
+                        throw new Error(`HTTP error! status: ${res.status}`);
+                    }
+                    return res.json();
+                })
+                .then(data => {
+                    console.log('Course deleted:', data);
+                    // Reload courses to update the display
+                    loadCourses();
+                    // Also reload the courses section if it's active
+                    const coursesSection = document.getElementById('coursesSection');
+                    if (coursesSection && coursesSection.classList.contains('active')) {
+                        fetch(`${API_BASE_URL}/courses/list/${userId}`)
+                            .then(res => res.json())
+                            .then(courses => displayAllCourses(courses))
+                            .catch(error => console.error('Error reloading courses:', error));
+                    }
+                })
+                .catch(error => {
+                    console.error('Error deleting course:', error);
+                    alert('Error deleting course. Please try again.');
+                });
+            }
+        }
+
         // Load courses on page load
         loadCourses();
+
+        // ── Notification System ──────────────────────────────────────────
+
+        // Default notifications shown to new users
+        const defaultNotifications = [
+            { icon: '📚', bg: '#e8e3ff', title: 'Welcome to FreeLearn!', desc: 'Start by adding your first course.', time: 'Just now' },
+            { icon: '🎯', bg: '#fff3e0', title: 'Set a learning goal', desc: 'Track your progress with daily goals.', time: '2m ago' },
+            { icon: '🏆', bg: '#e6f7f0', title: 'Earn your first certificate', desc: 'Complete a course to get certified.', time: '5m ago' }
+        ];
+
+        function getNotifications() {
+            const stored = localStorage.getItem('notifications');
+            return stored ? JSON.parse(stored) : defaultNotifications;
+        }
+
+        function saveNotifications(list) {
+            localStorage.setItem('notifications', JSON.stringify(list));
+        }
+
+        function renderNotifications() {
+            const list = getNotifications();
+            const container = document.getElementById('notifList');
+            const badge = document.getElementById('notifBadge');
+
+            badge.style.display = list.length > 0 ? 'block' : 'none';
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="notif-empty">🔕<br>No notifications</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(n => `
+                <div class="notif-item">
+                    <div class="notif-icon" style="background: ${n.bg};">${n.icon}</div>
+                    <div class="notif-text">
+                        <div class="notif-title">${n.title}</div>
+                        <div class="notif-desc">${n.desc}</div>
+                    </div>
+                    <div class="notif-time">${n.time}</div>
+                </div>
+            `).join('');
+        }
+
+        function toggleNotifications(event) {
+            event.stopPropagation();
+            const dropdown = document.getElementById('notifDropdown');
+            dropdown.classList.toggle('open');
+            if (dropdown.classList.contains('open')) {
+                renderNotifications();
+            }
+        }
+
+        function clearNotifications() {
+            saveNotifications([]);
+            renderNotifications();
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const wrapper = document.getElementById('notifBell');
+            const dropdown = document.getElementById('notifDropdown');
+            if (dropdown && !dropdown.contains(e.target) && e.target !== wrapper) {
+                dropdown.classList.remove('open');
+            }
+        });
+
+        // Add a notification (call this from anywhere to push a new notification)
+        function pushNotification(icon, bg, title, desc) {
+            const list = getNotifications();
+            list.unshift({ icon, bg, title, desc, time: 'Just now' });
+            saveNotifications(list.slice(0, 10)); // keep max 10
+            renderNotifications();
+        }
+
+        // Init badge on load
+        renderNotifications();
+
+        // Check if we should open Settings tab (from support page)
+        const openTab = localStorage.getItem('openTab');
+        if (openTab === 'settings') {
+            localStorage.removeItem('openTab'); // Clear the flag
+            // Wait a bit for the page to load, then switch to Settings
+            setTimeout(() => {
+                // Update nav items manually
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                    if (item.textContent.includes('Settings')) {
+                        item.classList.add('active');
+                    }
+                });
+                // Switch to settings tab
+                switchMainTab('settings', null);
+            }, 200);
+        }
 
         // Date navigation variables
         let currentYear = 2026;
@@ -2597,7 +2922,7 @@
             const userId = localStorage.getItem('user_id');
             if (!userId) return;
 
-            fetch(`http://127.0.0.1:5000/courses/list/${userId}`)
+            fetch(`${API_BASE_URL}/courses/list/${userId}`)
                 .then(res => res.json())
                 .then(courses => {
                     const incomplete = courses.filter(c => c.status !== 'Completed');
@@ -2660,7 +2985,7 @@
             const userId = localStorage.getItem('user_id');
             if (!userId) return;
 
-            fetch(`http://127.0.0.1:5000/courses/list/${userId}`)
+            fetch(`${API_BASE_URL}/courses/list/${userId}`)
                 .then(res => res.json())
                 .then(courses => {
                     displayAllCourses(courses);
@@ -2742,6 +3067,9 @@
                             <button class="course-action-btn primary" onclick="event.stopPropagation(); openCourseViewer(${course.id})">
                                 ${progress > 0 ? 'Continue' : 'Start'} Learning
                             </button>
+                            <button class="course-action-btn secondary" onclick="event.stopPropagation(); deleteCourse(${course.id}, '${course.title.replace(/'/g, "\\'")}')">
+                                🗑️ Delete
+                            </button>
                         </div>
                     </div>
                 `;
@@ -2756,7 +3084,7 @@
             console.log('Loading certificates for user:', userId);
             if (!userId) return;
 
-            fetch(`http://127.0.0.1:5000/certificates/list/${userId}`)
+            fetch(`${API_BASE_URL}/certificates/list/${userId}`)
                 .then(res => {
                     console.log('Certificates response status:', res.status);
                     return res.json();
@@ -2855,7 +3183,7 @@
             formData.append('domain', domain);
             formData.append('file', file);
 
-            fetch('http://127.0.0.1:5000/certificates/add', {
+            fetch(`${API_BASE_URL}/certificates/add`, {
                 method: 'POST',
                 body: formData
             })
@@ -2891,7 +3219,7 @@
             
             // Load PDF in iframe using download endpoint
             const iframe = document.getElementById('certificatePreviewFrame');
-            iframe.src = `http://127.0.0.1:5000/certificates/download/${id}`;
+            iframe.src = `${API_BASE_URL}/certificates/download/${id}`;
             
             console.log('Opening certificate modal with PDF:', iframe.src);
             document.getElementById('viewCertificateModal').classList.add('active');
@@ -2906,7 +3234,7 @@
             if (!currentCertificateId) return;
             
             // Add download=true parameter to force download instead of inline view
-            window.open(`http://127.0.0.1:5000/certificates/download/${currentCertificateId}?download=true`, '_blank');
+            window.open(`${API_BASE_URL}/certificates/download/${currentCertificateId}?download=true`, '_blank');
         }
 
         function deleteCertificate() {
@@ -2916,7 +3244,7 @@
                 return;
             }
 
-            fetch(`http://127.0.0.1:5000/certificates/delete/${currentCertificateId}`, {
+            fetch(`${API_BASE_URL}/certificates/delete/${currentCertificateId}`, {
                 method: 'DELETE'
             })
             .then(res => res.json())

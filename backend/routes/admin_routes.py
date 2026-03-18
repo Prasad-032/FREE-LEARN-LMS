@@ -3,288 +3,225 @@ Admin Routes - Super Admin Management APIs
 All routes require admin role verification
 """
 from flask import Blueprint, request, jsonify
-import sys
-import os
-from datetime import datetime
+import sys, os, traceback
 from functools import wraps
-import traceback
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from models import get_db_connection
+from turso_models import execute
 
 admin_bp = Blueprint("admin", __name__)
 
-# Admin authentication decorator
+
+def row_to_dict(columns, row):
+    return dict(zip([c.name for c in columns], row))
+
+
+def rows_to_list(result):
+    return [row_to_dict(result.columns, row) for row in result.rows]
+
+
+# ── Auth decorator ────────────────────────────────────────────────────────────
 def admin_required(f):
     @wraps(f)
-    def decorated_function(*args, **kwargs):
-        # Get user_id from request (could be from headers, session, etc.)
+    def decorated(*args, **kwargs):
         user_id = request.headers.get('X-User-ID') or request.args.get('admin_id')
-        
         if not user_id:
             return jsonify({"error": "Unauthorized - No user ID provided"}), 401
-        
-        # Special case for hardcoded super_admin
-        if user_id == 'super_admin':
-            return f(*args, **kwargs)
-        
-        # Verify user is admin in database
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        cursor.execute("SELECT role FROM users WHERE id = ? OR email = ?", (user_id, user_id))
-        user = cursor.fetchone()
-        conn.close()
-        
-        if not user or user['role'] != 'admin':
-            return jsonify({"error": "Forbidden - Admin access required"}), 403
-        
-        return f(*args, **kwargs)
-    return decorated_function
 
-# Admin Login
+        result = execute("SELECT role FROM users WHERE id = ? OR email = ?", [user_id, user_id])
+        if not result.rows:
+            return jsonify({"error": "Forbidden - Admin access required"}), 403
+
+        role = result.rows[0][0]
+        if role not in ('admin', 'super_admin'):
+            return jsonify({"error": "Forbidden - Admin access required"}), 403
+
+        return f(*args, **kwargs)
+    return decorated
+
+
+# ── Admin Login ───────────────────────────────────────────────────────────────
 @admin_bp.route("/login", methods=["POST"])
 def admin_login():
-    data = request.json
-    email = data.get("email")
+    data     = request.json
+    email    = data.get("email")
     password = data.get("password")
-    
+
     if not email or not password:
         return jsonify({"error": "Email and password required"}), 400
-    
-    conn = get_db_connection()
-    cursor = conn.cursor()
-    
-    cursor.execute("""
-        SELECT id, name, email, role 
-        FROM users 
-        WHERE email = ? AND password = ? AND role = 'admin'
-    """, (email, password))
-    
-    admin = cursor.fetchone()
-    conn.close()
-    
-    if admin:
-        return jsonify({
-            "success": True,
-            "admin_id": admin['id'],
-            "name": admin['name'],
-            "email": admin['email'],
-            "role": admin['role']
-        }), 200
-    else:
+
+    result = execute(
+        "SELECT id, name, email, role FROM users WHERE email = ? AND password = ? AND role IN ('admin', 'super_admin')",
+        [email, password]
+    )
+
+    if not result.rows:
         return jsonify({"error": "Invalid admin credentials"}), 401
 
-# Get Platform Statistics
+    admin = row_to_dict(result.columns, result.rows[0])
+    return jsonify({
+        "success":  True,
+        "admin_id": admin['id'],
+        "name":     admin['name'],
+        "email":    admin['email'],
+        "role":     admin['role']
+    }), 200
+
+
+# ── Stats ─────────────────────────────────────────────────────────────────────
 @admin_bp.route("/stats", methods=["GET"])
 @admin_required
 def get_stats():
     try:
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        
-        # Total users
-        cursor.execute("SELECT COUNT(*) as count FROM users WHERE role = 'user'")
-        total_users = cursor.fetchone()['count']
-        
-        # Active users (users with at least one course)
-        # Need to handle both INTEGER and TEXT user_id types
-        cursor.execute("""
-            SELECT COUNT(DISTINCT 
-                CASE 
-                    WHEN CAST(user_id AS TEXT) IN (SELECT CAST(id AS TEXT) FROM users WHERE role = 'user')
-                    THEN user_id 
-                END
-            ) as count 
-            FROM courses
-        """)
-        active_users_result = cursor.fetchone()['count']
-        active_users = active_users_result if active_users_result else 0
-        
-        # Total courses
-        cursor.execute("SELECT COUNT(*) as count FROM courses")
-        total_courses = cursor.fetchone()['count']
-        
-        # Total chapters (sum of total_lessons from all courses)
-        cursor.execute("SELECT SUM(total_lessons) as count FROM courses")
-        total_chapters = cursor.fetchone()['count'] or 0
-        
-        # Total certificates
-        cursor.execute("SELECT COUNT(*) as count FROM certificates")
-        total_certificates = cursor.fetchone()['count']
-        
-        # Disabled users (we'll add a status field later, for now return 0)
-        disabled_users = 0
-        
-        conn.close()
-        
+        total_users        = execute("SELECT COUNT(*) FROM users WHERE role = 'user'").rows[0][0]
+        active_users_res   = execute("SELECT COUNT(DISTINCT user_id) FROM courses").rows[0][0]
+        total_courses      = execute("SELECT COUNT(*) FROM courses").rows[0][0]
+        total_chapters_res = execute("SELECT SUM(total_lessons) FROM courses").rows[0][0]
+        total_certificates = execute("SELECT COUNT(*) FROM certificates").rows[0][0]
+
         return jsonify({
-            "total_users": total_users,
-            "active_users": active_users,
-            "disabled_users": disabled_users,
-            "total_courses": total_courses,
-            "total_chapters": total_chapters,
+            "total_users":        total_users,
+            "active_users":       active_users_res or 0,
+            "disabled_users":     0,
+            "total_courses":      total_courses,
+            "total_chapters":     total_chapters_res or 0,
             "total_certificates": total_certificates
         }), 200
-        
-    except Exception as e:
-        print(f"Error in get_stats: {str(e)}")
-        print(traceback.format_exc())
-        return jsonify({"error": f"Internal server error: {str(e)}"}), 500
 
-# Get All Users
+    except Exception as e:
+        print(traceback.format_exc())
+        return jsonify({"error": str(e)}), 500
+
+
+# ── All Users ─────────────────────────────────────────────────────────────────
 @admin_bp.route("/users", methods=["GET"])
 @admin_required
 def get_all_users():
     try:
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        
-        # First, get all users with role='user'
-        cursor.execute("""
-            SELECT 
-                u.id,
-                u.name,
-                u.email,
-                u.created_at,
-                u.role
-            FROM users u
-            WHERE u.role = 'user'
-            ORDER BY u.created_at DESC
-        """)
-        
+        result = execute(
+            "SELECT id, name, email, created_at, role FROM users WHERE role = 'user' ORDER BY created_at DESC"
+        )
         users = []
-        for row in cursor.fetchall():
-            user_id = str(row['id'])  # Convert to string for comparison
-            
-            # Count courses for this user (user_id is TEXT in courses table)
-            cursor.execute("""
-                SELECT COUNT(*) as count 
-                FROM courses 
-                WHERE user_id = ? OR user_id = ?
-            """, (user_id, row['id']))
-            courses_count = cursor.fetchone()['count']
-            
-            # Count certificates for this user (user_id is TEXT in certificates table)
-            cursor.execute("""
-                SELECT COUNT(*) as count 
-                FROM certificates 
-                WHERE user_id = ? OR user_id = ?
-            """, (user_id, row['id']))
-            certificates_count = cursor.fetchone()['count']
-            
-            users.append({
-                "id": row['id'],
-                "name": row['name'],
-                "email": row['email'],
-                "created_at": row['created_at'],
-                "courses_count": courses_count,
-                "certificates_count": certificates_count,
-                "status": "active"  # Default for now
-            })
-        
-        conn.close()
-        
-        return jsonify({"users": users}), 200
-        
-    except Exception as e:
-        print(f"Error in get_all_users: {str(e)}")
-        print(traceback.format_exc())
-        return jsonify({"error": f"Internal server error: {str(e)}"}), 500
+        for row in result.rows:
+            user = row_to_dict(result.columns, row)
+            uid  = str(user['id'])
 
-# Get User Details
+            courses_count = execute(
+                "SELECT COUNT(*) FROM courses WHERE user_id = ?", [uid]
+            ).rows[0][0]
+
+            certs_count = execute(
+                "SELECT COUNT(*) FROM certificates WHERE user_id = ?", [uid]
+            ).rows[0][0]
+
+            users.append({
+                **user,
+                "courses_count":      courses_count,
+                "certificates_count": certs_count,
+                "status":             "active"
+            })
+
+        return jsonify({"users": users}), 200
+
+    except Exception as e:
+        print(traceback.format_exc())
+        return jsonify({"error": str(e)}), 500
+
+
+# ── User Details ──────────────────────────────────────────────────────────────
 @admin_bp.route("/users/<user_id>", methods=["GET"])
 @admin_required
 def get_user_details(user_id):
-    conn = get_db_connection()
-    cursor = conn.cursor()
-    
-    # User info
-    cursor.execute("""
-        SELECT id, name, email, created_at, role
-        FROM users
-        WHERE id = ?
-    """, (user_id,))
-    user = cursor.fetchone()
-    
-    if not user:
-        conn.close()
-        return jsonify({"error": "User not found"}), 404
-    
-    # Convert user_id to string for comparison with TEXT fields
-    user_id_str = str(user_id)
-    
-    # User's courses (user_id is TEXT in courses table)
-    cursor.execute("""
-        SELECT id, title, platform, status, completed_lessons, total_lessons, created_at
-        FROM courses
-        WHERE user_id = ? OR user_id = ?
-        ORDER BY created_at DESC
-    """, (user_id_str, user_id))
-    courses = [dict(row) for row in cursor.fetchall()]
-    
-    # User's certificates (user_id is TEXT in certificates table)
-    cursor.execute("""
-        SELECT id, name, domain, uploaded_at
-        FROM certificates
-        WHERE user_id = ? OR user_id = ?
-        ORDER BY uploaded_at DESC
-    """, (user_id_str, user_id))
-    certificates = [dict(row) for row in cursor.fetchall()]
-    
-    conn.close()
-    
-    return jsonify({
-        "user": dict(user),
-        "courses": courses,
-        "certificates": certificates
-    }), 200
+    try:
+        result = execute(
+            "SELECT id, name, email, created_at, role FROM users WHERE id = ?", [user_id]
+        )
+        if not result.rows:
+            return jsonify({"error": f"User not found with id: {user_id}"}), 404
 
-# Disable User (Future implementation)
+        user     = row_to_dict(result.columns, result.rows[0])
+        uid      = str(user['id'])
+
+        # Courses
+        c_result = execute(
+            "SELECT id, title, platform, status, completed_lessons, total_lessons, link, created_at FROM courses WHERE user_id = ? ORDER BY created_at DESC",
+            [uid]
+        )
+        courses = rows_to_list(c_result)
+
+        total_courses      = len(courses)
+        completed_courses  = sum(1 for c in courses if c['status'] == 'Completed')
+        in_progress        = sum(1 for c in courses if c['status'] == 'In Progress')
+        total_lessons      = sum(c['total_lessons'] or 0 for c in courses)
+        completed_lessons  = sum(c['completed_lessons'] or 0 for c in courses)
+
+        # Certificates
+        cert_result  = execute(
+            "SELECT id, name, domain, file_path, uploaded_at FROM certificates WHERE user_id = ? ORDER BY uploaded_at DESC",
+            [uid]
+        )
+        certificates = rows_to_list(cert_result)
+
+        # Streak (graceful)
+        try:
+            s_result       = execute("SELECT current_streak FROM streaks WHERE user_id = ?", [user_id])
+            current_streak = s_result.rows[0][0] if s_result.rows else 0
+        except Exception:
+            current_streak = 0
+
+        completion_rate = round(completed_lessons / total_lessons * 100, 1) if total_lessons > 0 else 0.0
+
+        return jsonify({
+            "user":         user,
+            "courses":      courses,
+            "certificates": certificates,
+            "statistics": {
+                "total_courses":      total_courses,
+                "completed_courses":  completed_courses,
+                "in_progress_courses": in_progress,
+                "total_lessons":      total_lessons,
+                "completed_lessons":  completed_lessons,
+                "total_certificates": len(certificates),
+                "total_study_time":   0,
+                "study_days":         0,
+                "current_streak":     current_streak,
+                "notes_count":        0,
+                "completion_rate":    completion_rate
+            }
+        }), 200
+
+    except Exception as e:
+        print(traceback.format_exc())
+        return jsonify({"error": str(e)}), 500
+
+
+# ── Disable / Enable (stub) ───────────────────────────────────────────────────
 @admin_bp.route("/users/<user_id>/disable", methods=["POST"])
 @admin_required
 def disable_user(user_id):
-    # This will be implemented when we add status field to users table
-    return jsonify({
-        "message": "User disable functionality will be implemented in next update",
-        "user_id": user_id
-    }), 200
+    return jsonify({"message": "Disable feature coming soon", "user_id": user_id}), 200
 
-# Enable User (Future implementation)
 @admin_bp.route("/users/<user_id>/enable", methods=["POST"])
 @admin_required
 def enable_user(user_id):
-    # This will be implemented when we add status field to users table
-    return jsonify({
-        "message": "User enable functionality will be implemented in next update",
-        "user_id": user_id
-    }), 200
+    return jsonify({"message": "Enable feature coming soon", "user_id": user_id}), 200
 
-# Get All Courses (Admin View)
+
+# ── All Courses (admin view) ──────────────────────────────────────────────────
 @admin_bp.route("/courses", methods=["GET"])
 @admin_required
 def get_all_courses():
-    conn = get_db_connection()
-    cursor = conn.cursor()
-    
-    cursor.execute("""
-        SELECT 
-            c.id,
-            c.title,
-            c.platform,
-            c.link,
-            c.status,
-            c.total_lessons,
-            c.completed_lessons,
-            c.created_at,
-            u.name as user_name,
-            u.email as user_email
-        FROM courses c
-        JOIN users u ON c.user_id = u.id
-        ORDER BY c.created_at DESC
-        LIMIT 100
-    """)
-    
-    courses = [dict(row) for row in cursor.fetchall()]
-    conn.close()
-    
-    return jsonify({"courses": courses}), 200
+    try:
+        result = execute("""
+            SELECT c.id, c.title, c.platform, c.link, c.status,
+                   c.total_lessons, c.completed_lessons, c.created_at,
+                   u.name as user_name, u.email as user_email
+            FROM courses c
+            JOIN users u ON CAST(c.user_id AS INTEGER) = u.id
+            ORDER BY c.created_at DESC
+            LIMIT 100
+        """)
+        return jsonify({"courses": rows_to_list(result)}), 200
+    except Exception as e:
+        print(traceback.format_exc())
+        return jsonify({"error": str(e)}), 500

@@ -121,3 +121,24 @@ def update_progress():
     conn.close()
 
     return jsonify({"message":"Progress updated successfully"}), 200
+
+
+@sqlite_course_bp.route("/delete/<int:course_id>", methods=["DELETE"])
+def delete_course(course_id):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    # Check if course exists
+    cursor.execute("SELECT * FROM courses WHERE id = ?", (course_id,))
+    course = cursor.fetchone()
+
+    if not course:
+        conn.close()
+        return jsonify({"message": "Course not found"}), 404
+
+    # Delete the course
+    cursor.execute("DELETE FROM courses WHERE id = ?", (course_id,))
+    conn.commit()
+    conn.close()
+
+    return jsonify({"message": "Course deleted successfully"}), 200

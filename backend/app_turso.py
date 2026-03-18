@@ -1,0 +1,40 @@
+from flask import Flask, send_from_directory
+from flask_cors import CORS
+import sys, os
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from turso_models import create_tables
+from routes.turso_auth_routes import turso_auth_bp
+from routes.turso_course_routes import turso_course_bp
+from routes.turso_certificate_routes import turso_certificate_bp
+from routes.admin_routes import admin_bp
+
+FRONTEND_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'frontend')
+
+app = Flask(__name__, static_folder=FRONTEND_DIR, static_url_path='')
+CORS(app)
+
+app.register_blueprint(turso_auth_bp,        url_prefix="/auth")
+app.register_blueprint(turso_course_bp,      url_prefix="/courses")
+app.register_blueprint(turso_certificate_bp, url_prefix="/certificates")
+app.register_blueprint(admin_bp,             url_prefix="/admin")
+
+@app.route("/")
+def home():
+    return send_from_directory(FRONTEND_DIR, 'index.html')
+
+@app.route("/<path:path>")
+def serve_frontend(path):
+    file_path = os.path.join(FRONTEND_DIR, path)
+    if os.path.exists(file_path):
+        return send_from_directory(FRONTEND_DIR, path)
+    return send_from_directory(FRONTEND_DIR, 'index.html')
+
+if __name__ == "__main__":
+    print("Connecting to Turso database...")
+    create_tables()
+    print("Starting Flask server...")
+    port  = int(os.environ.get("PORT", 5000))
+    debug = os.environ.get("FLASK_ENV") != "production"
+    app.run(host="0.0.0.0", port=port, debug=debug)

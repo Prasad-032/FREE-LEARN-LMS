@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - FreeLearn LMS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: #f7fafc;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            color: #2d3748;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            margin-bottom: 30px;
+        }
+
+        .back-btn:hover {
+            background: #f7fafc;
+            border-color: #cbd5e0;
+            transform: translateX(-4px);
+        }
+
+        .about-card {
+            background: white;
+            border-radius: 16px;
+            padding: 60px 80px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 2px solid #1a202c;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 30px;
+        }
+
+        .section-content {
+            font-size: 16px;
+            color: #2d3748;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .section-content p {
+            margin-bottom: 16px;
+        }
+
+        .team-section {
+            margin-top: 40px;
+        }
+
+        .form-section {
+            background: #f7fafc;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .form-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            font-size: 15px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .form-list li {
+            font-size: 15px;
+            color: #2d3748;
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .form-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+        }
+
+        .project-title-value {
+            font-size: 15px;
+            color: #2d3748;
+            padding-left: 20px;
+        }
+
+        .acknowledgement-section {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 40px;
+        }
+
+        .acknowledgement-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 16px;
+        }
+
+        .acknowledgement-text {
+            font-size: 16px;
+            color: #2d3748;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .about-card {
+                padding: 40px 30px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="dashboard.html#settings" class="back-btn" onclick="goToSettings(event)">
+            <span>←</span> Back to Settings
+        </a>
+
+        <!-- About This Project -->
+        <div class="about-card">
+            <h2 class="section-title">About This Project</h2>
+            <div class="section-content">
+                <p><strong>FreeLearn LMS</strong> is a Personal Free-Course Learning Management System designed to help learners organize, track, and manage their learning journey from free online courses available across various platforms.</p>
+                
+                <p>In today's digital age, countless free educational resources are scattered across the internet—from YouTube tutorials to MOOCs on platforms like Coursera, edX, and Khan Academy. While these resources are valuable, managing and tracking progress across multiple platforms can be challenging.</p>
+                
+                <p><strong>FreeLearn LMS</strong> solves this problem by providing a centralized hub where learners can:</p>
+                <ul style="margin-left: 20px; margin-top: 12px;">
+                    <li>Add courses from any online platform using external links</li>
+                    <li>Track learning progress manually by marking lessons as completed</li>
+                    <li>Monitor study time and maintain learning streaks</li>
+                    <li>Take and save notes for each course</li>
+                    <li>Upload and manage course completion certificates</li>
+                    <li>Visualize learning progress with analytics and charts</li>
+                </ul>
+                
+                <p style="margin-top: 16px;">This project emphasizes <strong>privacy</strong> and <strong>user control</strong>. Unlike automated tracking systems, FreeLearn allows users to manually track their progress, ensuring no data scraping or platform dependency. Your learning data stays with you.</p>
+                
+                <p><strong>Built with:</strong> Python Flask (Backend), SQLite (Database), HTML/CSS/JavaScript (Frontend)</p>
+            </div>
+        </div>
+
+        <!-- About the Team -->
+        <div class="about-card">
+            <h2 class="section-title">About the Team</h2>
+            <div class="section-content">
+                <p>FreeLearn LMS was developed as a collaborative project by a dedicated team of students passionate about making education accessible and organized for everyone.</p>
+                
+                <p>Our team believes in the power of free education and the importance of having tools that help learners stay organized and motivated throughout their learning journey. This project represents our commitment to creating practical solutions that address real-world challenges faced by self-learners.</p>
+                
+                <p>Through continuous learning, teamwork, and disciplined execution, we've built a platform that we hope will benefit learners worldwide.</p>
+            </div>
+        </div>
+
+        <!-- What We Built Together -->
+        <div class="about-card">
+            <h2 class="section-title">What We Built Together</h2>
+            <div class="section-content">
+                <p>This Learning Management System includes the following features:</p>
+                
+                <ul style="margin-left: 20px; margin-top: 12px; line-height: 1.8;">
+                    <li><strong>User Authentication:</strong> Secure signup and login system</li>
+                    <li><strong>Course Management:</strong> Add, edit, and delete courses from any platform</li>
+                    <li><strong>Progress Tracking:</strong> Manual progress tracking with visual indicators</li>
+                    <li><strong>Course Viewer:</strong> Integrated viewer with chapter management and note-taking</li>
+                    <li><strong>Analytics Dashboard:</strong> Visual charts showing learning progress and streaks</li>
+                    <li><strong>Study Timer:</strong> Automatic time tracking during learning sessions</li>
+                    <li><strong>Certificate Management:</strong> Upload and store course completion certificates</li>
+                    <li><strong>Notes System:</strong> Take and save notes for each course</li>
+                    <li><strong>Learning Streaks:</strong> Track daily learning consistency</li>
+                    <li><strong>Responsive Design:</strong> Works seamlessly on desktop and mobile devices</li>
+                </ul>
+                
+                <p style="margin-top: 16px;">Each feature was carefully designed with the user experience in mind, ensuring that the platform is intuitive, efficient, and helpful for learners at all levels.</p>
+            </div>
+        </div>
+
+        <!-- Team & Mentor Details -->
+        <div class="about-card">
+            <h2 class="section-title">Team & Mentor Details</h2>
+            
+            <div class="form-section">
+                <h3 class="form-title">Project Contributors Form</h3>
+                
+                <div class="form-group">
+                    <div class="form-label">Team Members (5):</div>
+                    <ul class="form-list">
+                        <li>Team Member 1: _______________________</li>
+                        <li>Team Member 2: _______________________</li>
+                        <li>Team Member 3: _______________________</li>
+                        <li>Team Member 4: _______________________</li>
+                        <li>Team Member 5: _______________________</li>
+                    </ul>
+                </div>
+                
+                <div class="form-group">
+                    <div class="form-label">Mentor Name:</div>
+                    <ul class="form-list">
+                        <li>Mentor: _______________________________</li>
+                    </ul>
+                </div>
+                
+                <div class="form-group">
+                    <div class="form-label">Project Title:</div>
+                    <div class="project-title-value">• Personal Free-Course Learning Management System (LMS)</div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="form-label">Institution / Program (Optional):</div>
+                    <div class="project-title-value">• _______________________________</div>
+                </div>
+            </div>
+
+            <div class="acknowledgement-section">
+                <h3 class="acknowledgement-title">Acknowledgement</h3>
+                <p class="acknowledgement-text">
+                    We sincerely thank our mentor for their guidance and encouragement throughout this project. 
+                    This LMS stands as a result of teamwork, continuous learning, and disciplined execution.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goToSettings(event) {
+            event.preventDefault();
+            // Store that we want to open Settings tab
+            localStorage.setItem('openTab', 'settings');
+            // Navigate to dashboard
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</body>
+</html>

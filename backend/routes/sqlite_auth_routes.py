@@ -58,7 +58,8 @@ def login():
         return jsonify({
             "message":"Login successful",
             "user_id": user["id"],
-            "name": user["name"]
+            "name": user["name"],
+            "role": user["role"]
         }), 200
 
     return jsonify({"message": "Invalid credentials"}), 401

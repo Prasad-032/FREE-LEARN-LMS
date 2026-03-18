@@ -74,11 +74,7 @@ echo - Backend running in separate window
 echo - Frontend running in separate window
 echo - Close those windows to stop the servers
 echo.
-echo If you see Firebase errors:
-echo 1. Make sure you're accessing via http://localhost:8000
-echo 2. Add 'localhost' to Firebase authorized domains
-echo 3. Check TROUBLESHOOTING.md for more help
-echo.
-echo Test Firebase: http://localhost:8000/test-firebase.html
+echo Need help? Check TROUBLESHOOTING.md
+echo Want Google Sign-In? See SETUP_FIREBASE_FRESH.md
 echo.
 pause

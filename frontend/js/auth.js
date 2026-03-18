@@ -2,7 +2,7 @@ function login() {
     const email = document.getElementById("email").value;
     const password = document.getElementById("password").value;
 
-    fetch("http://127.0.0.1:5000/auth/login",{
+    fetch(`${API_BASE_URL}/auth/login`,{
         method: "POST",
         headers: {
             "Content-Type": "application/json"

@@ -7,19 +7,19 @@ __pycache__/
 venv/
 ENV/
 
-# Database
-*.db
+# Database (SQLite - commit to repo for deployment persistence)
+# *.db  ← uncomment this line if you want to exclude the DB from git
 
 # Credentials and sensitive files
 credentials.json
 backend/credentials.json
-frontend/js/firebase-config.js
 .env
 .env.local
 
-# Uploads
+# Uploads (user-generated content, not for repo)
 uploads/
-backend/uploads/
+backend/uploads/*
+!backend/uploads/certificates/.gitkeep
 
 # IDE
 .vscode/
@@ -28,3 +28,42 @@ backend/uploads/
 # OS
 .DS_Store
 Thumbs.db
+
+# Windows batch helpers (local dev only)
+*.bat
+
+# Local dev / migration notes (not needed for deployment)
+ADMIN_DASHBOARD_IMPROVEMENTS.md
+ADMIN_REFRESH_LOGOUT_ADDED.md
+CERTIFICATES_FEATURE.md
+CLIENT_LAPTOP_SETUP.md
+COURSE_DELETE_FEATURE.md
+DARK_MODE_ADDED.md
+DATABASE_SWITCHER_GUIDE.md
+DOCUMENTATION_PAGE_CREATED.md
+FIREBASE_REMOVED_SUMMARY.md
+IMPROVEMENTS_COMPLETE.md
+LOGIN_ISSUE_FIXED.md
+MIGRATE_TO_ORACLE_GUIDE.md
+MONGODB_CONFIG_ALTERNATIVE.md
+MONGODB_MIGRATION_GUIDE.md
+MONGODB_REMOTE_SETUP_GUIDE.md
+MYSQL_MIGRATION_COMPLETE_GUIDE.md
+PROJECT_STATUS.md
+SERVER_LAPTOP_SETUP.md
+SETUP_FIREBASE_FRESH.md
+SETUP_MYSQL_INSTRUCTIONS.md
+START_APP.bat
+START_HERE.md
+START_MYSQL_SERVER.bat
+START_NGROK.bat
+START_SERVERS.md
+SUPER_ADMIN_MODULE.md
+SUPPORT_PAGE_CREATED.md
+SWITCH_TO_MYSQL.bat
+SWITCH_TO_SQLITE.bat
+TROUBLESHOOTING.md
+WIFI_DATABASE_SETUP_GUIDE.md
+design.md
+install_mysql.bat
+test_mysql_connection.py

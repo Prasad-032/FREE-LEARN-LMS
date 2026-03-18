@@ -724,6 +724,9 @@
     <!-- Load YouTube IFrame API -->
     <script src="https://www.youtube.com/iframe_api"></script>
 
+    <!-- API Config -->
+    <script src="js/config.js"></script>
+
     <script>
         // Get course ID from URL
         const urlParams = new URLSearchParams(window.location.search);
@@ -740,7 +743,7 @@
         function loadCourse() {
             const userId = localStorage.getItem('user_id');
             
-            fetch(`http://127.0.0.1:5000/courses/list/${userId}`)
+            fetch(`${API_BASE_URL}/courses/list/${userId}`)
                 .then(res => res.json())
                 .then(courses => {
                     courseData = courses.find(c => c.id == courseId);
@@ -792,6 +795,9 @@
             document.getElementById('lessonCounter').textContent = 
                 `${courseData.completed_lessons} of ${courseData.total_lessons} lessons`;
 
+            // IMMEDIATELY show generic chapters to avoid loading delay
+            showNoChapters();
+
             // Try to load course in iframe
             const iframe = document.getElementById('courseFrame');
             const loading = document.getElementById('loading');
@@ -813,6 +819,7 @@
                         loading.style.display = 'none';
                         iframe.style.display = 'block';
                         initYouTubeAPI(videoId);
+                        // Fetch YouTube chapters in background (non-blocking)
                         fetchYouTubeChapters(videoId);
                     };
                     return;
@@ -829,6 +836,7 @@
                         loading.style.display = 'none';
                         iframe.style.display = 'block';
                         initYouTubeAPI(videoId);
+                        // Fetch YouTube chapters in background (non-blocking)
                         fetchYouTubeChapters(videoId);
                     };
                     return;
@@ -838,7 +846,10 @@
             // For other sites, check if they can be embedded
             // Most learning platforms block iframe embedding
             const blockedDomains = ['coursera.org', 'udemy.com', 'edx.org', 'linkedin.com/learning', 
-                                   'pluralsight.com', 'skillshare.com', 'udacity.com', 'khanacademy.org'];
+                                   'pluralsight.com', 'skillshare.com', 'udacity.com', 'khanacademy.org',
+                                   'geeksforgeeks.org', 'w3schools.com', 'freecodecamp.org', 'leetcode.com',
+                                   'hackerrank.com', 'codecademy.com', 'brilliant.org', 'datacamp.com',
+                                   'tutorialspoint.com', 'javatpoint.com', 'stackoverflow.com'];
             
             const isBlocked = blockedDomains.some(domain => url.includes(domain));
             
@@ -866,8 +877,6 @@
                     // This is actually good - it means the iframe is working
                     loading.style.display = 'none';
                     iframe.style.display = 'block';
-                    // Load generic chapters for non-YouTube content
-                    showNoChapters();
                 }
             }, 3000);
             
@@ -879,8 +888,6 @@
                     if (iframeDoc && iframeDoc.body && iframeDoc.body.innerHTML !== '') {
                         loading.style.display = 'none';
                         iframe.style.display = 'block';
-                        // Load generic chapters for non-YouTube content
-                        showNoChapters();
                     } else {
                         showFallbackView();
                     }
@@ -888,8 +895,6 @@
                     // Cross-origin - content is loaded
                     loading.style.display = 'none';
                     iframe.style.display = 'block';
-                    // Load generic chapters for non-YouTube content
-                    showNoChapters();
                 }
             };
             
@@ -985,7 +990,7 @@
                 localStorage.setItem(`completed_chapters_${courseId}`, JSON.stringify(completedChapters));
             }
             
-            fetch('http://127.0.0.1:5000/courses/update-progress', {
+            fetch(`${API_BASE_URL}/courses/update-progress`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -1281,7 +1286,7 @@
             const newTotalLessons = courseData.total_lessons + 1;
 
             // Update in database
-            fetch('http://127.0.0.1:5000/courses/update-progress', {
+            fetch(`${API_BASE_URL}/courses/update-progress`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -1350,7 +1355,7 @@
         function updateCourseProgress(completedCount) {
             if (!courseData) return;
 
-            fetch('http://127.0.0.1:5000/courses/update-progress', {
+            fetch(`${API_BASE_URL}/courses/update-progress`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -1546,7 +1551,7 @@
 
             const newCompleted = Math.min(courseData.completed_lessons + 1, courseData.total_lessons);
             
-            fetch('http://127.0.0.1:5000/courses/update-progress', {
+            fetch(`${API_BASE_URL}/courses/update-progress`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

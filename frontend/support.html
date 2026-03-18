@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support & Help - FreeLearn LMS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: #f7fafc;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            color: #2d3748;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            margin-bottom: 30px;
+        }
+
+        .back-btn:hover {
+            background: #f7fafc;
+            border-color: #cbd5e0;
+            transform: translateX(-4px);
+        }
+
+        .support-card {
+            background: white;
+            border-radius: 16px;
+            padding: 60px 80px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .support-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .faq-section {
+            margin-bottom: 50px;
+        }
+
+        .faq-item {
+            margin-bottom: 32px;
+        }
+
+        .faq-question {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .faq-answer {
+            font-size: 16px;
+            color: #4a5568;
+            line-height: 1.6;
+            padding-left: 20px;
+        }
+
+        .help-desk-section {
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .help-desk-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+        }
+
+        .help-desk-form {
+            display: flex;
+            gap: 12px;
+            align-items: stretch;
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #2d3748;
+            outline: none;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .email-input:focus {
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+        }
+
+        .email-input::placeholder {
+            color: #a0aec0;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #FFA500 0%, #FF8C00 100%);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(255, 165, 0, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 165, 0, 0.4);
+        }
+
+        .send-btn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .support-card {
+                padding: 40px 30px;
+            }
+
+            .support-title {
+                font-size: 24px;
+            }
+
+            .faq-question {
+                font-size: 15px;
+            }
+
+            .faq-answer {
+                font-size: 14px;
+            }
+
+            .help-desk-form {
+                flex-direction: column;
+            }
+
+            .send-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="dashboard.html#settings" class="back-btn" onclick="goToSettings(event)">
+            <span>←</span> Back to Settings
+        </a>
+
+        <div class="support-card">
+            <h1 class="support-title">FAQs – Support & Help</h1>
+
+            <div class="faq-section">
+                <div class="faq-item">
+                    <div class="faq-question">1. What is this LMS for?</div>
+                    <div class="faq-answer">It helps you organize and track learning from free online courses using external links.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">2. Does this platform provide courses?</div>
+                    <div class="faq-answer">No. It only stores course links and tracks your learning.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">3. How is progress tracked?</div>
+                    <div class="faq-answer">Progress is tracked manually by marking lessons as completed.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">4. Why is progress manual?</div>
+                    <div class="faq-answer">To protect privacy and avoid scraping or platform dependency.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">5. What counts as a learning day?</div>
+                    <div class="faq-answer">Logging learning time or completing at least one lesson.</div>
+                </div>
+            </div>
+
+            <div class="help-desk-section">
+                <h2 class="help-desk-title">HELP DESK</h2>
+                
+                <div class="help-desk-form">
+                    <input type="email" 
+                           class="email-input" 
+                           id="supportEmail" 
+                           placeholder="Enter your mail">
+                    <button class="send-btn" onclick="sendSupportEmail()">SEND</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goToSettings(event) {
+            event.preventDefault();
+            // Store that we want to open Settings tab
+            localStorage.setItem('openTab', 'settings');
+            // Navigate to dashboard
+            window.location.href = 'dashboard.html';
+        }
+
+        function sendSupportEmail() {
+            const email = document.getElementById('supportEmail').value.trim();
+            
+            if (!email) {
+                alert('Please enter your email address');
+                return;
+            }
+            
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            // Here you can send the email to your backend
+            // For now, we'll just show a success message
+            alert(`Thank you! We'll contact you at ${email} soon.`);
+            document.getElementById('supportEmail').value = '';
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('supportEmail').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                sendSupportEmail();
+            }
+        });
+    </script>
+</body>
+</html>

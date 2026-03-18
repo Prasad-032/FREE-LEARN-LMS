@@ -4,7 +4,7 @@ document.getElementById("welcome").innerText =
   "Welcome! Your User ID is " + userId;
 
 function loadCourses() {
-  fetch(`http://127.0.0.1:5000/courses/list/${userId}`)
+  fetch(`${API_BASE_URL}/courses/list/${userId}`)
     .then(res => {
         if (!res.ok) {
             throw new Error(`HTTP error! status: ${res.status}`);

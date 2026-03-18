@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, send_from_directory
 from flask_cors import CORS
 import sys
 import os
@@ -13,7 +13,9 @@ from routes.sqlite_certificate_routes import sqlite_certificate_bp
 from routes.admin_routes import admin_bp
 
 
-app = Flask(__name__)
+FRONTEND_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'frontend')
+
+app = Flask(__name__, static_folder=FRONTEND_DIR, static_url_path='')
 
 CORS(app)
 
@@ -24,10 +26,19 @@ app.register_blueprint(admin_bp, url_prefix="/admin")
 
 @app.route("/")
 def home():
-    return "FreeLearn LMS Backend is running with SQLite!"
+    return send_from_directory(FRONTEND_DIR, 'index.html')
+
+@app.route("/<path:path>")
+def serve_frontend(path):
+    file_path = os.path.join(FRONTEND_DIR, path)
+    if os.path.exists(file_path):
+        return send_from_directory(FRONTEND_DIR, path)
+    return send_from_directory(FRONTEND_DIR, 'index.html')
 
 if __name__ == "__main__":
     print("Initializing SQLite database...")
     create_tables()
     print("Starting Flask server...")
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    debug = os.environ.get("FLASK_ENV") != "production"
+    app.run(host="0.0.0.0", port=port, debug=debug)
