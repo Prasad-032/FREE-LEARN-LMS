@@ -7,7 +7,7 @@ from datetime import datetime
 turso_course_bp = Blueprint("turso_courses", __name__)
 
 def row_to_dict(columns, row):
-    return dict(zip([c.name for c in columns], row))
+    return dict(zip(columns, row))
 
 
 @turso_course_bp.route("/add", methods=["POST"])

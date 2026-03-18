@@ -44,8 +44,7 @@ def login():
         return jsonify({"message": "Invalid credentials"}), 401
 
     row = result.rows[0]
-    # Map columns: id, name, email, password, role, created_at
-    cols = [c.name for c in result.columns]
+    cols = list(result.columns)
     user = dict(zip(cols, row))
 
     if not check_password_hash(user["password"], password):

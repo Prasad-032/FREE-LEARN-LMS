@@ -13,7 +13,7 @@ admin_bp = Blueprint("admin", __name__)
 
 
 def row_to_dict(columns, row):
-    return dict(zip([c.name for c in columns], row))
+    return dict(zip(columns, row))
 
 
 def rows_to_list(result):
