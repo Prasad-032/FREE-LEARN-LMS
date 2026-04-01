@@ -2293,12 +2293,51 @@
     <div class="modal" id="viewCertificateModal">
         <div class="modal-content certificate-modal-content">
             <div class="modal-header">
-                <h3 class="modal-title">Certificate Details</h3>
+                <h3 class="modal-title">🏆 Certificate Preview</h3>
                 <button class="close-btn" onclick="closeViewCertificateModal()">×</button>
             </div>
-            <div class="certificate-preview" id="certificatePreviewContainer">
-                <iframe id="certificatePreviewFrame" style="width: 100%; height: 100%; border: none; border-radius: 12px;"></iframe>
+
+            <!-- PDF Preview Area -->
+            <div id="certPreviewArea" style="
+                width:100%;background:#1a1a2e;border-radius:14px;
+                min-height:380px;display:flex;align-items:center;
+                justify-content:center;overflow:hidden;position:relative;margin-bottom:20px">
+
+                <!-- Loading state -->
+                <div id="certPreviewLoading" style="text-align:center;color:#8f9bba">
+                    <div style="font-size:36px;margin-bottom:10px">📄</div>
+                    <div style="font-size:14px">Loading preview...</div>
+                </div>
+
+                <!-- Canvas where PDF renders -->
+                <canvas id="certCanvas" style="
+                    display:none;max-width:100%;border-radius:10px;
+                    box-shadow:0 8px 32px rgba(0,0,0,.4)"></canvas>
+
+                <!-- Error state -->
+                <div id="certPreviewError" style="display:none;text-align:center;color:#8f9bba;padding:32px">
+                    <div style="font-size:48px;margin-bottom:12px">📋</div>
+                    <div style="font-size:15px;font-weight:600;color:#fff;margin-bottom:8px">Preview not available</div>
+                    <div style="font-size:13px">Download the certificate to view it.</div>
+                </div>
+
+                <!-- Page nav (multi-page PDFs) -->
+                <div id="certPageNav" style="
+                    display:none;position:absolute;bottom:12px;left:50%;
+                    transform:translateX(-50%);background:rgba(0,0,0,.6);
+                    border-radius:20px;padding:6px 16px;display:flex;
+                    align-items:center;gap:12px">
+                    <button onclick="certChangePage(-1)" style="
+                        background:none;border:none;color:#fff;font-size:18px;
+                        cursor:pointer;padding:0 4px">‹</button>
+                    <span id="certPageInfo" style="color:#fff;font-size:13px;font-weight:600">1 / 1</span>
+                    <button onclick="certChangePage(1)" style="
+                        background:none;border:none;color:#fff;font-size:18px;
+                        cursor:pointer;padding:0 4px">›</button>
+                </div>
             </div>
+
+            <!-- Details -->
             <div class="certificate-details">
                 <div class="certificate-detail-row">
                     <span class="certificate-detail-label">Certificate Name</span>
@@ -2313,6 +2352,7 @@
                     <span class="certificate-detail-value" id="viewCertDate">-</span>
                 </div>
             </div>
+
             <div class="certificate-actions">
                 <button class="certificate-btn primary" onclick="downloadCertificate()">
                     <span>⬇️</span> Download
@@ -3326,29 +3366,105 @@
         }
 
         function viewCertificate(id, name, domain, uploadedAt, filePath) {
-            console.log('Opening certificate:', { id, name, domain, uploadedAt, filePath });
             currentCertificateId = id;
-            
-            const date = new Date(uploadedAt).toLocaleDateString('en-US', { 
-                year: 'numeric', 
-                month: 'long', 
-                day: 'numeric' 
+
+            const date = new Date(uploadedAt).toLocaleDateString('en-US', {
+                year: 'numeric', month: 'long', day: 'numeric'
             });
-            
-            document.getElementById('viewCertName').textContent = name;
+            document.getElementById('viewCertName').textContent  = name;
             document.getElementById('viewCertDomain').textContent = domain;
-            document.getElementById('viewCertDate').textContent = date;
-            
-            // Load PDF in iframe using download endpoint
-            const iframe = document.getElementById('certificatePreviewFrame');
-            iframe.src = `${API_BASE_URL}/certificates/download/${id}`;
-            
-            console.log('Opening certificate modal with PDF:', iframe.src);
+            document.getElementById('viewCertDate').textContent  = date;
+
+            // Reset preview state
+            document.getElementById('certCanvas').style.display        = 'none';
+            document.getElementById('certPreviewError').style.display  = 'none';
+            document.getElementById('certPageNav').style.display       = 'none';
+            document.getElementById('certPreviewLoading').style.display = 'flex';
+
             document.getElementById('viewCertificateModal').classList.add('active');
+
+            // Fetch PDF bytes from backend and render with PDF.js
+            fetch(`${API_BASE_URL}/certificates/download/${id}`)
+                .then(res => {
+                    if (!res.ok) throw new Error('fetch failed');
+                    return res.arrayBuffer();
+                })
+                .then(buf => renderPDF(buf))
+                .catch(() => {
+                    document.getElementById('certPreviewLoading').style.display = 'none';
+                    document.getElementById('certPreviewError').style.display   = 'flex';
+                });
+        }
+
+        // ── PDF.js renderer ───────────────────────────────────────────────
+        let _pdfDoc      = null;
+        let _pdfPage     = 1;
+        let _pdfTotal    = 1;
+
+        function renderPDF(arrayBuffer) {
+            if (!window.pdfjsLib) {
+                // PDF.js not loaded yet — show error
+                document.getElementById('certPreviewLoading').style.display = 'none';
+                document.getElementById('certPreviewError').style.display   = 'flex';
+                return;
+            }
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+                'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+            pdfjsLib.getDocument({ data: arrayBuffer }).promise
+                .then(pdf => {
+                    _pdfDoc   = pdf;
+                    _pdfTotal = pdf.numPages;
+                    _pdfPage  = 1;
+                    renderPage(_pdfPage);
+                })
+                .catch(() => {
+                    document.getElementById('certPreviewLoading').style.display = 'none';
+                    document.getElementById('certPreviewError').style.display   = 'flex';
+                });
+        }
+
+        function renderPage(pageNum) {
+            _pdfDoc.getPage(pageNum).then(page => {
+                const container = document.getElementById('certPreviewArea');
+                const scale     = Math.min(container.clientWidth / page.getViewport({ scale: 1 }).width, 1.6);
+                const viewport  = page.getViewport({ scale });
+                const canvas    = document.getElementById('certCanvas');
+                const ctx       = canvas.getContext('2d');
+
+                canvas.width  = viewport.width;
+                canvas.height = viewport.height;
+
+                page.render({ canvasContext: ctx, viewport }).promise.then(() => {
+                    document.getElementById('certPreviewLoading').style.display = 'none';
+                    canvas.style.display = 'block';
+
+                    // Show page nav only for multi-page PDFs
+                    if (_pdfTotal > 1) {
+                        document.getElementById('certPageNav').style.display = 'flex';
+                        document.getElementById('certPageInfo').textContent  =
+                            `${pageNum} / ${_pdfTotal}`;
+                    }
+                });
+            });
+        }
+
+        function certChangePage(delta) {
+            const next = _pdfPage + delta;
+            if (next < 1 || next > _pdfTotal) return;
+            _pdfPage = next;
+            renderPage(_pdfPage);
         }
 
         function closeViewCertificateModal() {
             document.getElementById('viewCertificateModal').classList.remove('active');
+            // Clear canvas so old PDF doesn't flash on next open
+            const canvas = document.getElementById('certCanvas');
+            canvas.style.display = 'none';
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            _pdfDoc  = null;
+            _pdfPage = 1;
             currentCertificateId = null;
         }
 
@@ -3543,7 +3659,10 @@
         });
     </script>
 
-<!-- ── Leave LMS Confirmation Modal ── -->
+    <!-- PDF.js for certificate preview -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <!-- Leave LMS Confirmation Modal -->
 <div id="leaveModal" style="
     display:none;position:fixed;inset:0;z-index:9999;
     background:rgba(0,0,0,.55);backdrop-filter:blur(4px);
