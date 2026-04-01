@@ -92,6 +92,7 @@ def create_tables():
             name TEXT NOT NULL,
             domain TEXT NOT NULL,
             file_path TEXT NOT NULL,
+            file_data TEXT,
             uploaded_at TEXT,
             FOREIGN KEY (user_id) REFERENCES users (id)
         )""",
