@@ -292,30 +292,39 @@
 
         .stat-card {
             background: white;
-            padding: 24px;
+            padding: 28px 24px;
             border-radius: 16px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1.5px solid transparent;
+            transition: all 0.25s ease;
+            cursor: default;
+        }
+
+        .stat-card:hover {
+            border-color: #e8e3ff;
+            box-shadow: 0 8px 24px rgba(67,24,255,0.08);
+            transform: translateY(-3px);
         }
 
         .stat-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
 
         .stat-label {
             color: #8f9bba;
-            font-size: 12px;
-            font-weight: 600;
+            font-size: 11px;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.7px;
         }
 
         .stat-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -323,9 +332,10 @@
         }
 
         .stat-value {
-            font-size: 32px;
-            font-weight: 700;
-            color: #1a1a1a;
+            font-size: 34px;
+            font-weight: 800;
+            color: #111827;
+            letter-spacing: -0.5px;
         }
 
         /* Section Headers */
@@ -350,37 +360,51 @@
             border-radius: 10px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: all 0.2s ease;
             display: flex;
             align-items: center;
             gap: 8px;
+            font-size: 14px;
+            letter-spacing: 0.2px;
         }
 
         .add-course-btn:hover {
             background: #3311cc;
             transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(67, 24, 255, 0.3);
+            box-shadow: 0 8px 20px rgba(67, 24, 255, 0.35);
+        }
+
+        .add-course-btn:active {
+            transform: translateY(0);
+            box-shadow: none;
         }
 
         /* Continue Learning Card */
         .continue-card {
             background: white;
-            border-radius: 16px;
+            border-radius: 20px;
             padding: 32px;
             margin-bottom: 40px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
             display: flex;
             gap: 32px;
             align-items: center;
+            border: 1.5px solid #f0f0f0;
+            transition: box-shadow 0.25s ease;
+        }
+
+        .continue-card:hover {
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
         }
 
         .course-thumbnail {
-            width: 300px;
-            height: 180px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            width: 280px;
+            height: 170px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%);
             position: relative;
             overflow: hidden;
+            flex-shrink: 0;
         }
 
         .course-thumbnail::before {
@@ -437,16 +461,16 @@
         .progress-bar {
             width: 100%;
             height: 8px;
-            background: #f4f7fe;
+            background: #f0f0f0;
             border-radius: 4px;
             overflow: hidden;
         }
 
         .progress-fill {
             height: 100%;
-            background: #4318FF;
+            background: linear-gradient(90deg, #4318FF, #7c3aed);
             border-radius: 4px;
-            transition: width 0.3s;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .continue-btn {
@@ -456,13 +480,20 @@
             padding: 12px 32px;
             border-radius: 10px;
             font-weight: 600;
+            font-size: 14px;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: all 0.2s ease;
+            letter-spacing: 0.2px;
         }
 
         .continue-btn:hover {
             background: #3311cc;
             transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(67,24,255,0.3);
+        }
+
+        .continue-btn:active {
+            transform: translateY(0);
         }
 
         /* Journey Cards */
@@ -478,14 +509,16 @@
             border-radius: 16px;
             padding: 24px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-            transition: all 0.3s;
+            transition: all 0.22s ease;
             cursor: pointer;
             position: relative;
+            border: 1.5px solid transparent;
         }
 
         .journey-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+            border-color: #e8e3ff;
         }
 
         .journey-card.explore {
@@ -625,28 +658,31 @@
         /* Empty State */
         .empty-state {
             background: white;
-            border-radius: 16px;
-            padding: 60px;
+            border-radius: 20px;
+            padding: 72px 60px;
             text-align: center;
             box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 2px dashed #e9ecef;
         }
 
         .empty-icon {
-            font-size: 64px;
+            font-size: 56px;
             margin-bottom: 20px;
-            opacity: 0.3;
+            opacity: 0.4;
         }
 
         .empty-title {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 700;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             color: #1a1a1a;
         }
 
         .empty-text {
             color: #8f9bba;
-            margin-bottom: 24px;
+            margin-bottom: 28px;
+            font-size: 15px;
+            line-height: 1.6;
         }
 
         /* Modal */
@@ -710,16 +746,23 @@
 
         .form-input {
             width: 100%;
-            padding: 12px 16px;
+            padding: 13px 16px;
             border: 2px solid #e9ecef;
             border-radius: 10px;
             font-size: 14px;
-            transition: border-color 0.3s;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            outline: none;
+            color: #111827;
         }
 
         .form-input:focus {
-            outline: none;
             border-color: #4318FF;
+            box-shadow: 0 0 0 4px rgba(67,24,255,0.08);
+        }
+
+        .form-input::placeholder {
+            color: #b0b8d0;
         }
 
         .submit-btn {
@@ -729,15 +772,22 @@
             border: none;
             padding: 14px;
             border-radius: 10px;
-            font-weight: 600;
-            font-size: 16px;
+            font-weight: 700;
+            font-size: 15px;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: all 0.2s ease;
+            letter-spacing: 0.2px;
         }
 
         .submit-btn:hover {
             background: #3311cc;
             transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(67,24,255,0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+            box-shadow: none;
         }
 
         /* Learning Analytics Section */
@@ -2524,10 +2574,49 @@
 
         function updateStats(courses) {
             const totalCourses = courses.length;
-            const incomplete = courses.filter(c => c.status !== 'Completed').length;
-            
-            document.getElementById('totalHrs').textContent = (totalCourses * 2.5).toFixed(1);
+            const incomplete   = courses.filter(c => c.status !== 'Completed').length;
             document.getElementById('incomplete').textContent = incomplete;
+
+            // Real streak + total hours from backend
+            fetch(`${API_BASE_URL}/streaks/${userId}`)
+                .then(r => r.json())
+                .then(data => {
+                    const streak   = data.current_streak || 0;
+                    const totalHrs = data.total_hours    || 0;
+
+                    // Home tab stat cards
+                    document.getElementById('streak').textContent   =
+                        streak + (streak === 1 ? ' Day' : ' Days');
+                    document.getElementById('totalHrs').textContent = totalHrs;
+
+                    // Analytics / streak tab
+                    const streakLabel = streak + (streak === 1 ? ' Day' : ' Days');
+                    ['analyticsStreak','streakDays','incompleteStreak'].forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el) el.textContent = streakLabel;
+                    });
+                    ['streakTotalHours'].forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el) el.textContent = totalHrs + ' hrs';
+                    });
+                    const incHrs = document.getElementById('incompleteHours');
+                    if (incHrs) incHrs.textContent = totalHrs;
+                })
+                .catch(() => {});
+
+            // Today's time from activity feed
+            fetch(`${API_BASE_URL}/activity/today/${userId}`)
+                .then(r => r.json())
+                .then(data => {
+                    const mins = data.today_minutes || 0;
+                    const label = mins >= 60
+                        ? `${Math.floor(mins/60)}h ${mins%60}m`
+                        : `${mins} min`;
+                    document.getElementById('timeToday').textContent = mins > 0 ? label : '0 Hr';
+                    const el = document.getElementById('incompleteTodayTime');
+                    if (el) el.textContent = mins > 0 ? label : '0h 0m';
+                })
+                .catch(() => {});
         }
 
         // Modal functions
@@ -3661,6 +3750,202 @@
 
     <!-- PDF.js for certificate preview -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<style>
+/* ── Scroll-reveal animations ── */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ── Skeleton loading ── */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+    border-radius: 8px;
+}
+@keyframes shimmer {
+    0%   { background-position: 200% 0 }
+    100% { background-position: -200% 0 }
+}
+.skeleton-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.skeleton-line {
+    height: 12px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+}
+.skeleton-title { height: 20px; width: 60%; margin-bottom: 14px; }
+.skeleton-bar   { height: 8px;  width: 100%; border-radius: 4px; }
+
+/* ── Toast notification ── */
+.toast-container {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 9998;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+.toast-msg {
+    background: #111827;
+    color: #fff;
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: toastIn 0.3s ease;
+    pointer-events: auto;
+}
+.toast-msg.success { background: #10b981; }
+.toast-msg.error   { background: #ef4444; }
+.toast-msg.info    { background: #4318FF; }
+@keyframes toastIn {
+    from { opacity:0; transform: translateY(16px) scale(0.95); }
+    to   { opacity:1; transform: translateY(0) scale(1); }
+}
+
+/* ── Header improvement ── */
+.header {
+    background: white;
+    padding: 14px 40px;
+    width: 100%;
+    max-width: 100vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 0 #e9ecef;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+/* ── Nav active underline animation ── */
+.nav-item {
+    position: relative;
+    padding-bottom: 2px;
+}
+.nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #4318FF;
+    border-radius: 2px;
+    transition: width 0.2s ease;
+}
+.nav-item.active::after,
+.nav-item:hover::after {
+    width: 100%;
+}
+
+/* ── Section title improvement ── */
+.section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.2px;
+}
+
+/* ── Container breathing room ── */
+.container {
+    max-width: 1300px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 44px 40px;
+}
+
+/* ── Stats grid spacing ── */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 44px;
+}
+</style>
+
+<script>
+// ── Scroll reveal ──────────────────────────────────────────────────────────
+(function() {
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                io.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    function attachReveal() {
+        document.querySelectorAll('.stat-card, .continue-card, .journey-card, .activity-entry, .activity-day-group')
+            .forEach(el => {
+                if (!el.classList.contains('reveal')) {
+                    el.classList.add('reveal');
+                    io.observe(el);
+                }
+            });
+    }
+
+    // Run on load and after dynamic content renders
+    window.addEventListener('load', attachReveal);
+    const _orig = window.MutationObserver;
+    const mo = new MutationObserver(attachReveal);
+    mo.observe(document.body, { childList: true, subtree: true });
+})();
+
+// ── Toast helper (replaces alert() calls) ─────────────────────────────────
+function showToast(msg, type = 'info', duration = 3000) {
+    let container = document.getElementById('toastContainer');
+    if (!container) {
+        container = document.createElement('div');
+        container.id = 'toastContainer';
+        container.className = 'toast-container';
+        document.body.appendChild(container);
+    }
+    const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+    const t = document.createElement('div');
+    t.className = `toast-msg ${type}`;
+    t.innerHTML = `<span>${icons[type] || 'ℹ️'}</span> ${msg}`;
+    container.appendChild(t);
+    setTimeout(() => {
+        t.style.opacity = '0';
+        t.style.transform = 'translateY(8px)';
+        t.style.transition = 'all 0.3s ease';
+        setTimeout(() => t.remove(), 300);
+    }, duration);
+}
+
+// ── Skeleton loader for courses ────────────────────────────────────────────
+function showSkeletonCourses(containerId, count = 3) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = Array(count).fill(`
+        <div class="skeleton-card">
+            <div class="skeleton skeleton-title"></div>
+            <div class="skeleton skeleton-line" style="width:80%"></div>
+            <div class="skeleton skeleton-line" style="width:55%"></div>
+            <div class="skeleton skeleton-bar" style="margin-top:16px"></div>
+        </div>`).join('');
+}
+</script>
 
     <!-- Leave LMS Confirmation Modal -->
 <div id="leaveModal" style="

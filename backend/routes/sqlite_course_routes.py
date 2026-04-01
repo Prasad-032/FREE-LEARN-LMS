@@ -5,6 +5,7 @@ from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from models import get_db_connection
+from routes.sqlite_streak_routes import _update_streak
 
 sqlite_course_bp = Blueprint("sqlite_courses", __name__)
 @sqlite_course_bp.route("/add", methods=["POST"])
@@ -118,6 +119,18 @@ def update_progress():
 
     conn.commit()
     conn.close()
+
+    # Update streak
+    try:
+        conn_s = get_db_connection()
+        c2 = conn_s.cursor()
+        c2.execute("SELECT user_id FROM courses WHERE id = ?", (course_id,))
+        row = c2.fetchone()
+        if row:
+            _update_streak(row["user_id"], conn_s)
+        conn_s.close()
+    except Exception:
+        pass
 
     # Auto-log the activity (never blocks the main response)
     try:

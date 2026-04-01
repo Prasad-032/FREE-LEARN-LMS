@@ -12,6 +12,7 @@ from routes.sqlite_course_routes import sqlite_course_bp
 from routes.sqlite_certificate_routes import sqlite_certificate_bp
 from routes.admin_routes import admin_bp
 from routes.sqlite_activity_routes import sqlite_activity_bp
+from routes.sqlite_streak_routes import sqlite_streak_bp
 
 
 FRONTEND_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'frontend')
@@ -25,6 +26,7 @@ app.register_blueprint(sqlite_course_bp, url_prefix="/courses")
 app.register_blueprint(sqlite_certificate_bp, url_prefix="/certificates")
 app.register_blueprint(admin_bp, url_prefix="/admin")
 app.register_blueprint(sqlite_activity_bp, url_prefix="/activity")
+app.register_blueprint(sqlite_streak_bp, url_prefix="/streaks")
 
 @app.route("/")
 def home():
