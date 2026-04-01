@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sitemap – FreeLearn LMS</title>
+<meta name="description" content="Complete sitemap of FreeLearn LMS — all pages, features and links in one place.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://freelearn-lms.onrender.com/sitemap-page.html">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --indigo:#4318FF;
+  --indigo-dark:#3311cc;
+  --emerald:#10b981;
+  --amber:#f59e0b;
+  --bg-dark:#1e1b4b;
+  --gray:#6b7280;
+  --light:#f3f4f6;
+  --border:#e5e7eb;
+  --dark:#111827;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--dark);background:#fff;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;padding:0 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);box-shadow:0 1px 8px rgba(0,0,0,.05)}
+.nav-logo{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:700;
+  color:var(--indigo);text-decoration:none}
+.nav-logo-box{width:32px;height:32px;background:var(--indigo);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px}
+.nav-right{display:flex;align-items:center;gap:20px}
+.nav-link{color:var(--gray);font-size:14px;font-weight:500;text-decoration:none;transition:color .2s}
+.nav-link:hover{color:var(--indigo)}
+.nav-cta{background:var(--indigo);color:#fff;padding:8px 20px;border-radius:8px;
+  font-size:14px;font-weight:600;text-decoration:none;transition:all .2s}
+.nav-cta:hover{background:var(--indigo-dark)}
+
+/* HERO */
+.page-hero{padding:110px 48px 56px;background:linear-gradient(135deg,var(--bg-dark),#312e81);
+  text-align:center}
+.page-hero-tag{display:inline-block;background:rgba(16,185,129,.15);color:var(--emerald);
+  font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;
+  padding:5px 14px;border-radius:20px;margin-bottom:18px}
+.page-hero-title{font-size:40px;font-weight:800;color:#fff;letter-spacing:-.8px;margin-bottom:12px}
+.page-hero-desc{font-size:16px;color:rgba(255,255,255,.6);max-width:480px;margin:0 auto}
+
+/* CONTENT */
+.content{max-width:960px;margin:0 auto;padding:64px 48px}
+
+/* SECTION */
+.sm-section{margin-bottom:52px}
+.sm-section-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;
+  padding-bottom:14px;border-bottom:2px solid var(--border)}
+.sm-section-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;
+  justify-content:center;font-size:20px;flex-shrink:0}
+.sm-section-title{font-size:18px;font-weight:700;color:var(--dark)}
+.sm-section-desc{font-size:13px;color:var(--gray);margin-top:2px}
+
+/* LINKS GRID */
+.sm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.sm-link{display:flex;align-items:flex-start;gap:12px;padding:16px;
+  background:var(--light);border-radius:12px;text-decoration:none;
+  border:1.5px solid transparent;transition:all .25s}
+.sm-link:hover{border-color:var(--indigo);background:#fff;
+  box-shadow:0 4px 16px rgba(67,24,255,.08);transform:translateY(-2px)}
+.sm-link-icon{font-size:20px;flex-shrink:0;margin-top:1px}
+.sm-link-title{font-size:14px;font-weight:600;color:var(--dark);margin-bottom:3px;
+  display:flex;align-items:center;gap:6px}
+.sm-link-title .ext{font-size:10px;color:var(--gray);font-weight:400}
+.sm-link-desc{font-size:12px;color:var(--gray);line-height:1.5}
+.sm-link-url{font-size:11px;color:var(--indigo);margin-top:5px;font-family:monospace}
+
+/* BADGE */
+.badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px;
+  text-transform:uppercase;letter-spacing:.4px}
+.badge-public{background:#d1fae5;color:#065f46}
+.badge-auth{background:#fef3c7;color:#92400e}
+.badge-admin{background:#fee2e2;color:#991b1b}
+
+/* XML LINK */
+.xml-box{background:var(--light);border-radius:12px;padding:20px 24px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  border:1.5px solid var(--border);margin-top:48px}
+.xml-box-left{display:flex;align-items:center;gap:12px}
+.xml-box-icon{font-size:28px}
+.xml-box-title{font-size:15px;font-weight:700;color:var(--dark)}
+.xml-box-desc{font-size:13px;color:var(--gray);margin-top:2px}
+.xml-btn{background:var(--indigo);color:#fff;padding:9px 20px;border-radius:8px;
+  font-size:13px;font-weight:600;text-decoration:none;transition:all .2s;white-space:nowrap}
+.xml-btn:hover{background:var(--indigo-dark)}
+
+/* FOOTER */
+footer{background:#111827;padding:32px 48px;color:rgba(255,255,255,.4);
+  font-size:13px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-logo{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:15px}
+.footer-logo-box{width:26px;height:26px;background:var(--emerald);border-radius:6px;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#fff}
+.footer-links{display:flex;gap:20px}
+.footer-links a{color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:#fff}
+
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .nav-right .nav-link{display:none}
+  .page-hero{padding:90px 24px 44px}
+  .page-hero-title{font-size:28px}
+  .content{padding:40px 24px}
+  .sm-grid{grid-template-columns:1fr}
+  footer{padding:24px;flex-direction:column;text-align:center}
+  .footer-links{flex-wrap:wrap;justify-content:center}
+  .xml-box{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="landing.html" class="nav-logo">
+    <div class="nav-logo-box">FL</div>
+    FreeLearn LMS
+  </a>
+  <div class="nav-right">
+    <a href="landing.html" class="nav-link">Home</a>
+    <a href="landing.html#what" class="nav-link">Features</a>
+    <a href="index.html" class="nav-link">Login</a>
+    <a href="signup.html" class="nav-cta">Start Tracking →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="page-hero-tag">Sitemap</div>
+  <h1 class="page-hero-title">Every page, in one place</h1>
+  <p class="page-hero-desc">A complete map of all pages and sections across FreeLearn LMS.</p>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- PUBLIC PAGES -->
+  <div class="sm-section">
+    <div class="sm-section-header">
+      <div class="sm-section-icon" style="background:#ede9fe">🌐</div>
+      <div>
+        <div class="sm-section-title">Public Pages</div>
+        <div class="sm-section-desc">Accessible to everyone — no login required</div>
+      </div>
+    </div>
+    <div class="sm-grid">
+      <a href="landing.html" class="sm-link">
+        <div class="sm-link-icon">🏠</div>
+        <div>
+          <div class="sm-link-title">Home <span class="badge badge-public">Public</span></div>
+          <div class="sm-link-desc">Landing page — what FreeLearn LMS is, features, how it works, and sign up CTA.</div>
+          <div class="sm-link-url">/landing.html</div>
+        </div>
+      </a>
+      <a href="about-landing.html" class="sm-link">
+        <div class="sm-link-icon">👥</div>
+        <div>
+          <div class="sm-link-title">About <span class="badge badge-public">Public</span></div>
+          <div class="sm-link-desc">Why we built FreeLearn LMS, the tech stack, our principles, and the team.</div>
+          <div class="sm-link-url">/about-landing.html</div>
+        </div>
+      </a>
+      <a href="documentation.html" class="sm-link">
+        <div class="sm-link-icon">📖</div>
+        <div>
+          <div class="sm-link-title">Documentation <span class="badge badge-public">Public</span></div>
+          <div class="sm-link-desc">User guide — how to use every feature of the platform step by step.</div>
+          <div class="sm-link-url">/documentation.html</div>
+        </div>
+      </a>
+      <a href="support.html" class="sm-link">
+        <div class="sm-link-icon">🛟</div>
+        <div>
+          <div class="sm-link-title">Support <span class="badge badge-public">Public</span></div>
+          <div class="sm-link-desc">Help, FAQs, and contact information for FreeLearn LMS users.</div>
+          <div class="sm-link-url">/support.html</div>
+        </div>
+      </a>
+      <a href="sitemap-page.html" class="sm-link">
+        <div class="sm-link-icon">🗺️</div>
+        <div>
+          <div class="sm-link-title">Sitemap <span class="badge badge-public">Public</span></div>
+          <div class="sm-link-desc">This page — a complete directory of all pages across the platform.</div>
+          <div class="sm-link-url">/sitemap-page.html</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- AUTH PAGES -->
+  <div class="sm-section">
+    <div class="sm-section-header">
+      <div class="sm-section-icon" style="background:#fef3c7">🔑</div>
+      <div>
+        <div class="sm-section-title">Authentication</div>
+        <div class="sm-section-desc">Login and registration pages</div>
+      </div>
+    </div>
+    <div class="sm-grid">
+      <a href="index.html" class="sm-link">
+        <div class="sm-link-icon">🔐</div>
+        <div>
+          <div class="sm-link-title">Login <span class="badge badge-public">Public</span></div>
+          <div class="sm-link-desc">Sign in with email and password. Includes super admin access modal.</div>
+          <div class="sm-link-url">/index.html</div>
+        </div>
+      </a>
+      <a href="signup.html" class="sm-link">
+        <div class="sm-link-icon">📝</div>
+        <div>
+          <div class="sm-link-title">Sign Up <span class="badge badge-public">Public</span></div>
+          <div class="sm-link-desc">Create a free account with name, email and password. No verification needed.</div>
+          <div class="sm-link-url">/signup.html</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- USER DASHBOARD -->
+  <div class="sm-section">
+    <div class="sm-section-header">
+      <div class="sm-section-icon" style="background:#d1fae5">📊</div>
+      <div>
+        <div class="sm-section-title">User Dashboard</div>
+        <div class="sm-section-desc">Requires login — available to all registered users</div>
+      </div>
+    </div>
+    <div class="sm-grid">
+      <a href="dashboard.html" class="sm-link">
+        <div class="sm-link-icon">🏠</div>
+        <div>
+          <div class="sm-link-title">Dashboard Home <span class="badge badge-auth">Login required</span></div>
+          <div class="sm-link-desc">Overview of stats, continue learning card, course grid, and streak counter.</div>
+          <div class="sm-link-url">/dashboard.html</div>
+        </div>
+      </a>
+      <a href="dashboard.html" class="sm-link">
+        <div class="sm-link-icon">📚</div>
+        <div>
+          <div class="sm-link-title">My Courses <span class="badge badge-auth">Login required</span></div>
+          <div class="sm-link-desc">All enrolled courses with progress bars, status badges, and update controls.</div>
+          <div class="sm-link-url">/dashboard.html → My Courses tab</div>
+        </div>
+      </a>
+      <a href="dashboard.html" class="sm-link">
+        <div class="sm-link-icon">🏆</div>
+        <div>
+          <div class="sm-link-title">Certificates Vault <span class="badge badge-auth">Login required</span></div>
+          <div class="sm-link-desc">Upload, view, download and manage PDF certificates from any platform.</div>
+          <div class="sm-link-url">/dashboard.html → Certificates tab</div>
+        </div>
+      </a>
+      <a href="course-viewer.html" class="sm-link">
+        <div class="sm-link-icon">▶️</div>
+        <div>
+          <div class="sm-link-title">Course Viewer <span class="badge badge-auth">Login required</span></div>
+          <div class="sm-link-desc">In-app course viewer with lesson checklist and progress update controls.</div>
+          <div class="sm-link-url">/course-viewer.html</div>
+        </div>
+      </a>
+      <a href="about.html" class="sm-link">
+        <div class="sm-link-icon">ℹ️</div>
+        <div>
+          <div class="sm-link-title">About (In-App) <span class="badge badge-auth">Login required</span></div>
+          <div class="sm-link-desc">Project info, team details, and acknowledgements — accessible from dashboard settings.</div>
+          <div class="sm-link-url">/about.html</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ADMIN -->
+  <div class="sm-section">
+    <div class="sm-section-header">
+      <div class="sm-section-icon" style="background:#fee2e2">👑</div>
+      <div>
+        <div class="sm-section-title">Admin Panel</div>
+        <div class="sm-section-desc">Requires admin or super_admin role</div>
+      </div>
+    </div>
+    <div class="sm-grid">
+      <a href="admin-dashboard.html" class="sm-link">
+        <div class="sm-link-icon">👑</div>
+        <div>
+          <div class="sm-link-title">Admin Dashboard <span class="badge badge-admin">Admin only</span></div>
+          <div class="sm-link-desc">Platform-wide stats — total users, courses, lessons, certificates. User management.</div>
+          <div class="sm-link-url">/admin-dashboard.html</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- API ENDPOINTS -->
+  <div class="sm-section">
+    <div class="sm-section-header">
+      <div class="sm-section-icon" style="background:#e0f2fe">⚙️</div>
+      <div>
+        <div class="sm-section-title">API Endpoints</div>
+        <div class="sm-section-desc">REST API — backend routes served by Flask</div>
+      </div>
+    </div>
+    <div class="sm-grid">
+      <div class="sm-link" style="cursor:default">
+        <div class="sm-link-icon">🔐</div>
+        <div>
+          <div class="sm-link-title">Auth API</div>
+          <div class="sm-link-desc">POST /auth/signup · POST /auth/login</div>
+          <div class="sm-link-url">/auth/*</div>
+        </div>
+      </div>
+      <div class="sm-link" style="cursor:default">
+        <div class="sm-link-icon">📚</div>
+        <div>
+          <div class="sm-link-title">Courses API</div>
+          <div class="sm-link-desc">POST /add · GET /list · POST /update-progress · DELETE /delete</div>
+          <div class="sm-link-url">/courses/*</div>
+        </div>
+      </div>
+      <div class="sm-link" style="cursor:default">
+        <div class="sm-link-icon">🏆</div>
+        <div>
+          <div class="sm-link-title">Certificates API</div>
+          <div class="sm-link-desc">POST /add · GET /list · GET /download · DELETE /delete</div>
+          <div class="sm-link-url">/certificates/*</div>
+        </div>
+      </div>
+      <div class="sm-link" style="cursor:default">
+        <div class="sm-link-icon">👑</div>
+        <div>
+          <div class="sm-link-title">Admin API</div>
+          <div class="sm-link-desc">POST /login · GET /stats · GET /users · GET /courses</div>
+          <div class="sm-link-url">/admin/*</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- XML SITEMAP -->
+  <div class="xml-box">
+    <div class="xml-box-left">
+      <div class="xml-box-icon">🗂️</div>
+      <div>
+        <div class="xml-box-title">XML Sitemap for Search Engines</div>
+        <div class="xml-box-desc">Machine-readable sitemap used by Google, Bing and other search engines.</div>
+      </div>
+    </div>
+    <a href="sitemap.xml" target="_blank" class="xml-btn">View sitemap.xml →</a>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="footer-logo-box">FL</div>
+    FreeLearn LMS
+  </div>
+  <div class="footer-links">
+    <a href="landing.html">Home</a>
+    <a href="about-landing.html">About</a>
+    <a href="signup.html">Sign Up</a>
+    <a href="index.html">Login</a>
+    <a href="https://github.com/Prasad-032/FREE-LEARN-LMS" target="_blank">GitHub</a>
+  </div>
+  <span>© 2026 FreeLearn LMS</span>
+</footer>
+
+</body>
+</html>

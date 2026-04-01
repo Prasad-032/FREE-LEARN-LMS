@@ -7,7 +7,6 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from models import get_db_connection
 
 sqlite_course_bp = Blueprint("sqlite_courses", __name__)
-
 @sqlite_course_bp.route("/add", methods=["POST"])
 def add_course():
     data = request.get_json()
@@ -120,10 +119,47 @@ def update_progress():
     conn.commit()
     conn.close()
 
+    # Auto-log the activity (never blocks the main response)
+    try:
+        duration_seconds = int(data.get("duration_seconds", 0))
+        action = "course_completed" if status == "Completed" else "progress_update"
+        conn2 = get_db_connection()
+        c2 = conn2.cursor()
+        c2.execute("SELECT title, user_id FROM courses WHERE id = ?", (course_id,))
+        cinfo = c2.fetchone()
+        conn2.close()
+        if cinfo:
+            def _fmt(secs):
+                if secs <= 0: return None
+                m = secs // 60
+                if m < 60: return f"{m} minute{'s' if m!=1 else ''}"
+                h = m // 60; rm = m % 60
+                return f"{h} hr {rm} min" if rm else f"{h} hr{'s' if h!=1 else ''}"
+            dur_label = _fmt(duration_seconds)
+            new_lessons = data.get("lessons_completed", 0)
+            if action == "course_completed":
+                desc = f"Completed {cinfo['title']}"
+                if dur_label: desc += f" in {dur_label}"
+            else:
+                if new_lessons and new_lessons > 0:
+                    desc = f"Completed {new_lessons} lesson{'s' if new_lessons!=1 else ''} in {cinfo['title']}"
+                else:
+                    desc = f"Updated progress in {cinfo['title']}"
+                if dur_label: desc += f" ({dur_label})"
+            conn3 = get_db_connection()
+            c3 = conn3.cursor()
+            c3.execute("""
+                INSERT INTO activity_log
+                    (user_id, course_id, course_title, action_type, duration_seconds, description, timestamp)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+            """, (str(cinfo["user_id"]), course_id, cinfo["title"],
+                  action, duration_seconds, desc, datetime.now().isoformat()))
+            conn3.commit()
+            conn3.close()
+    except Exception:
+        pass
+
     return jsonify({"message":"Progress updated successfully"}), 200
-
-
-@sqlite_course_bp.route("/delete/<int:course_id>", methods=["DELETE"])
 def delete_course(course_id):
     conn = get_db_connection()
     cursor = conn.cursor()

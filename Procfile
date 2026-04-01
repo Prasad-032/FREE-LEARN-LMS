@@ -1,1 +1,1 @@
-web: python backend/app_turso.py
+web: python backend/app.py

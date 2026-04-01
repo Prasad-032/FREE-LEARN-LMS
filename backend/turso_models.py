@@ -95,6 +95,16 @@ def create_tables():
             uploaded_at TEXT,
             FOREIGN KEY (user_id) REFERENCES users (id)
         )""",
+        """CREATE TABLE IF NOT EXISTS activity_log (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id TEXT NOT NULL,
+            course_id INTEGER,
+            course_title TEXT,
+            action_type TEXT NOT NULL,
+            duration_seconds INTEGER DEFAULT 0,
+            description TEXT,
+            timestamp TEXT
+        )""",
     ]
 
     execute_many(statements)

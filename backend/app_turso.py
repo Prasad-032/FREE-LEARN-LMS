@@ -9,6 +9,7 @@ from routes.turso_auth_routes import turso_auth_bp
 from routes.turso_course_routes import turso_course_bp
 from routes.turso_certificate_routes import turso_certificate_bp
 from routes.admin_routes import admin_bp
+from routes.turso_activity_routes import turso_activity_bp
 
 FRONTEND_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'frontend')
 
@@ -19,6 +20,7 @@ app.register_blueprint(turso_auth_bp,        url_prefix="/auth")
 app.register_blueprint(turso_course_bp,      url_prefix="/courses")
 app.register_blueprint(turso_certificate_bp, url_prefix="/certificates")
 app.register_blueprint(admin_bp,             url_prefix="/admin")
+app.register_blueprint(turso_activity_bp,    url_prefix="/activity")
 
 @app.route("/")
 def home():

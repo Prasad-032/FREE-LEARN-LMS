@@ -975,7 +975,41 @@
         }
 
         function goBack() {
-            window.location.href = 'dashboard.html';
+            endSessionAndNavigate('dashboard.html');
+        }
+
+        // ── Session management ────────────────────────────────────────────
+        const MIN_SESSION_SECONDS = 10; // ignore sessions shorter than this
+
+        function endSession(callback) {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            if (timerSeconds < MIN_SESSION_SECONDS || !courseData) {
+                if (callback) callback();
+                return;
+            }
+            const userId = localStorage.getItem('user_id');
+            if (!userId) { if (callback) callback(); return; }
+
+            fetch(`${API_BASE_URL}/activity/log`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    user_id: userId,
+                    course_id: courseData.id,
+                    course_title: courseData.title,
+                    action_type: 'study_session',
+                    duration_seconds: timerSeconds
+                })
+            })
+            .then(() => { if (callback) callback(); })
+            .catch(() => { if (callback) callback(); });
+        }
+
+        function endSessionAndNavigate(url) {
+            endSession(() => { window.location.href = url; });
         }
 
         function markComplete() {
@@ -1077,10 +1111,45 @@
         // Load course on page load
         loadCourse();
 
-        // Cleanup on page unload
+        // Cleanup on page unload — silently save session via sendBeacon
         window.addEventListener('beforeunload', () => {
-            if (timerInterval) {
-                clearInterval(timerInterval);
+            if (timerInterval) clearInterval(timerInterval);
+            if (timerSeconds >= MIN_SESSION_SECONDS && courseData) {
+                const userId = localStorage.getItem('user_id');
+                if (userId) {
+                    const payload = JSON.stringify({
+                        user_id: userId,
+                        course_id: courseData.id,
+                        course_title: courseData.title,
+                        action_type: 'study_session',
+                        duration_seconds: timerSeconds
+                    });
+                    // sendBeacon fires even when tab/window closes
+                    navigator.sendBeacon
+                        ? navigator.sendBeacon(`${API_BASE_URL}/activity/log`,
+                            new Blob([payload], { type: 'application/json' }))
+                        : fetch(`${API_BASE_URL}/activity/log`, {
+                            method: 'POST', keepalive: true,
+                            headers: { 'Content-Type': 'application/json' },
+                            body: payload
+                          });
+                }
+            }
+        });
+
+        // Pause timer when user switches tabs, resume when they come back
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                // Tab hidden — pause timer
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                }
+            } else {
+                // Tab visible again — resume timer
+                if (!timerInterval && courseData) {
+                    startTimer();
+                }
             }
         });
 

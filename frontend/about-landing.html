@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About – FreeLearn LMS</title>
+<meta name="description" content="FreeLearn LMS was built by students who were tired of losing track of their free online courses. Learn about the project, the team, and why we built it.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://freelearn-lms.onrender.com/about-landing.html">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --indigo:#4318FF;
+  --indigo-dark:#3311cc;
+  --emerald:#10b981;
+  --amber:#f59e0b;
+  --bg-dark:#1e1b4b;
+  --bg-mid:#312e81;
+  --gray:#6b7280;
+  --light:#f3f4f6;
+  --border:#e5e7eb;
+  --dark:#111827;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--dark);background:#fff;overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;padding:0 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);box-shadow:0 1px 8px rgba(0,0,0,.05)}
+.nav-logo{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:700;
+  color:var(--indigo);text-decoration:none}
+.nav-logo-box{width:32px;height:32px;background:var(--indigo);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px}
+.nav-right{display:flex;align-items:center;gap:24px}
+.nav-link{color:var(--gray);font-size:14px;font-weight:500;text-decoration:none;transition:color .2s}
+.nav-link:hover{color:var(--indigo)}
+.nav-cta{background:var(--indigo);color:#fff;padding:8px 20px;border-radius:8px;
+  font-size:14px;font-weight:600;text-decoration:none;transition:all .2s}
+.nav-cta:hover{background:var(--indigo-dark);box-shadow:0 4px 14px rgba(67,24,255,.3)}
+
+/* ── HERO ── */
+.about-hero{padding:120px 48px 72px;background:linear-gradient(135deg,var(--bg-dark),var(--bg-mid));
+  text-align:center}
+.about-hero-tag{display:inline-block;background:rgba(16,185,129,.15);color:var(--emerald);
+  font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;
+  padding:5px 14px;border-radius:20px;margin-bottom:20px}
+.about-hero-title{font-size:46px;font-weight:800;color:#fff;line-height:1.15;
+  letter-spacing:-1px;margin-bottom:18px;max-width:640px;margin-left:auto;margin-right:auto}
+.about-hero-desc{font-size:17px;color:rgba(255,255,255,.7);line-height:1.75;
+  max-width:520px;margin:0 auto}
+
+/* ── CONTENT ── */
+.content{max-width:800px;margin:0 auto;padding:72px 48px}
+.section{margin-bottom:64px}
+.section-label{font-size:12px;font-weight:700;color:var(--indigo);text-transform:uppercase;
+  letter-spacing:.7px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.section-label::before{content:'';width:20px;height:2px;background:var(--indigo);border-radius:2px}
+.section-title{font-size:28px;font-weight:800;color:var(--dark);line-height:1.25;
+  margin-bottom:16px;letter-spacing:-.4px}
+.section-body{font-size:16px;color:var(--gray);line-height:1.8}
+.section-body p{margin-bottom:14px}
+.section-body p:last-child{margin-bottom:0}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:var(--border);margin:0 0 64px}
+
+/* ── HIGHLIGHT BOX ── */
+.highlight-box{background:var(--light);border-radius:14px;padding:28px 32px;
+  border-left:4px solid var(--indigo);margin:24px 0}
+.highlight-box p{font-size:15px;color:#374151;line-height:1.75;font-style:italic}
+
+/* ── FEATURE LIST ── */
+.feat-list{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.feat-list-item{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;
+  background:var(--light);border-radius:10px}
+.feat-list-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.feat-list-text{font-size:14px;color:#374151;line-height:1.6}
+.feat-list-text strong{color:var(--dark)}
+
+/* ── STACK PILLS ── */
+.stack-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.stack-pill{background:#fff;border:1.5px solid var(--border);border-radius:10px;
+  padding:10px 18px;display:flex;align-items:center;gap:8px;font-size:14px;
+  font-weight:500;color:var(--dark);transition:all .2s}
+.stack-pill:hover{border-color:var(--indigo);color:var(--indigo)}
+.stack-pill span{font-size:18px}
+
+/* ── VALUES ── */
+.values-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.value-card{background:var(--light);border-radius:12px;padding:20px;border:1.5px solid transparent;transition:all .2s}
+.value-card:hover{border-color:var(--indigo);background:#fff}
+.value-icon{font-size:24px;margin-bottom:10px}
+.value-title{font-size:15px;font-weight:700;color:var(--dark);margin-bottom:6px}
+.value-desc{font-size:13px;color:var(--gray);line-height:1.6}
+
+/* ── CTA ── */
+.about-cta{background:var(--light);border-radius:16px;padding:40px;text-align:center;
+  border:1.5px solid var(--border)}
+.about-cta-title{font-size:24px;font-weight:800;color:var(--dark);margin-bottom:10px}
+.about-cta-desc{font-size:15px;color:var(--gray);margin-bottom:24px;line-height:1.65}
+.btn-main{background:var(--indigo);color:#fff;padding:13px 32px;border-radius:9px;
+  font-weight:700;font-size:15px;text-decoration:none;display:inline-block;transition:all .25s}
+.btn-main:hover{background:var(--indigo-dark);transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(67,24,255,.3)}
+.btn-ghost{color:var(--indigo);font-size:14px;font-weight:600;text-decoration:none;
+  margin-left:20px;transition:opacity .2s}
+.btn-ghost:hover{opacity:.7}
+
+/* ── FOOTER ── */
+footer{background:#111827;padding:40px 48px;color:rgba(255,255,255,.4);
+  font-size:13px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-logo{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:15px}
+.footer-logo-box{width:26px;height:26px;background:var(--emerald);border-radius:6px;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#fff}
+.footer-links{display:flex;gap:20px}
+.footer-links a{color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:#fff}
+
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .nav-right .nav-link{display:none}
+  .about-hero{padding:100px 24px 56px}
+  .about-hero-title{font-size:32px}
+  .content{padding:48px 24px}
+  .values-grid{grid-template-columns:1fr}
+  footer{padding:28px 24px;flex-direction:column;text-align:center}
+  .footer-links{flex-wrap:wrap;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="landing.html" class="nav-logo">
+    <div class="nav-logo-box">FL</div>
+    FreeLearn LMS
+  </a>
+  <div class="nav-right">
+    <a href="landing.html#what" class="nav-link">Features</a>
+    <a href="landing.html#how-it-works" class="nav-link">How It Works</a>
+    <a href="index.html" class="nav-link">Login</a>
+    <a href="signup.html" class="nav-cta">Start Tracking →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="about-hero">
+  <div class="about-hero-tag">About the project</div>
+  <h1 class="about-hero-title">Built by learners, for learners.</h1>
+  <p class="about-hero-desc">
+    FreeLearn LMS started as a personal frustration — too many free courses,
+    no good way to track them. So we built the tool we wished existed.
+  </p>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- Why we built it -->
+  <div class="section">
+    <div class="section-label">The origin</div>
+    <h2 class="section-title">Why we built this</h2>
+    <div class="section-body">
+      <p>
+        The internet has more free education than ever. YouTube, Coursera, freeCodeCamp,
+        AWS Learn, Microsoft Learn, Google — thousands of high-quality courses, all free.
+        But having access to courses and actually finishing them are two very different things.
+      </p>
+      <p>
+        We were students juggling multiple free courses across different platforms with no
+        system to track any of it. We'd start a YouTube playlist, forget where we left off.
+        Earn a certificate, lose it in a downloads folder. Begin an AWS course, abandon it
+        two weeks later because we had no visibility into our own progress.
+      </p>
+    </div>
+    <div class="highlight-box">
+      <p>"We didn't have a motivation problem. We had an organization problem. So we built FreeLearn LMS — a simple, free tool that gives structure to self-directed learning without costing anything."</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- What it is -->
+  <div class="section">
+    <div class="section-label">What it is</div>
+    <h2 class="section-title">A Learning Management System built for free courses</h2>
+    <div class="section-body">
+      <p>
+        FreeLearn LMS is a web-based platform where self-learners can add courses from
+        any free platform using a URL, track their progress lesson by lesson, store their
+        completion certificates, and build daily learning habits through a streak system.
+      </p>
+      <p>
+        It does not host any course content. It does not scrape platforms. It does not
+        require any API integrations. If a course has a URL, you can track it here.
+      </p>
+    </div>
+    <div class="feat-list">
+      <div class="feat-list-item">
+        <div class="feat-list-icon">📊</div>
+        <div class="feat-list-text"><strong>Progress tracking</strong> — Add any course, set total lessons, update completed lessons after each session. Status updates automatically.</div>
+      </div>
+      <div class="feat-list-item">
+        <div class="feat-list-icon">🏆</div>
+        <div class="feat-list-text"><strong>Certificate vault</strong> — Upload PDF certificates from any platform. View, download, and organize them in one place.</div>
+      </div>
+      <div class="feat-list-item">
+        <div class="feat-list-icon">🔥</div>
+        <div class="feat-list-text"><strong>Streak tracking</strong> — Every progress update grows your streak. Miss a day and it resets. Simple, honest accountability.</div>
+      </div>
+      <div class="feat-list-item">
+        <div class="feat-list-icon">👑</div>
+        <div class="feat-list-text"><strong>Admin dashboard</strong> — Super admin panel for platform-wide oversight of users, courses, and certificates.</div>
+      </div>
+      <div class="feat-list-item">
+        <div class="feat-list-icon">🔐</div>
+        <div class="feat-list-text"><strong>Secure auth</strong> — PBKDF2-SHA256 password hashing and role-based access control with three permission levels.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Tech stack -->
+  <div class="section">
+    <div class="section-label">How it's built</div>
+    <h2 class="section-title">The tech stack</h2>
+    <div class="section-body">
+      <p>
+        We kept the stack simple and practical. No heavy frameworks, no unnecessary
+        dependencies. The goal was something that works reliably, deploys easily,
+        and can be understood by anyone reading the code.
+      </p>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-pill"><span>🐍</span> Python 3 + Flask</div>
+      <div class="stack-pill"><span>🌐</span> HTML / CSS / Vanilla JS</div>
+      <div class="stack-pill"><span>🗄️</span> Turso DB (libSQL)</div>
+      <div class="stack-pill"><span>💾</span> SQLite (local dev)</div>
+      <div class="stack-pill"><span>☁️</span> Render (hosting)</div>
+      <div class="stack-pill"><span>🔐</span> Werkzeug (auth)</div>
+      <div class="stack-pill"><span>🐙</span> GitHub (version control)</div>
+      <div class="stack-pill"><span>🛠️</span> KIRO IDE</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Values -->
+  <div class="section">
+    <div class="section-label">What we stand for</div>
+    <h2 class="section-title">Our principles</h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">🆓</div>
+        <div class="value-title">Free, always</div>
+        <div class="value-desc">No freemium tiers, no paywalls, no premium features. Every user gets everything from day one.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🔒</div>
+        <div class="value-title">Privacy first</div>
+        <div class="value-desc">We only store what you manually enter. No content scraping, no third-party tracking, no selling data.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🗂️</div>
+        <div class="value-title">Platform independent</div>
+        <div class="value-desc">Works with any course from any website. No API keys, no integrations, no restrictions.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">⚡</div>
+        <div class="value-title">Simple by design</div>
+        <div class="value-desc">No bloat, no unnecessary features. Just the tools that actually help you learn consistently.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CTA -->
+  <div class="about-cta">
+    <div class="about-cta-title">Ready to start tracking?</div>
+    <div class="about-cta-desc">Sign up in under a minute. No credit card, no email verification needed.</div>
+    <a href="signup.html" class="btn-main">Start Tracking Your Courses</a>
+    <a href="landing.html" class="btn-ghost">← Back to home</a>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="footer-logo-box">FL</div>
+    FreeLearn LMS
+  </div>
+  <div class="footer-links">
+    <a href="landing.html">Home</a>
+    <a href="landing.html#what">Features</a>
+    <a href="signup.html">Sign Up</a>
+    <a href="index.html">Login</a>
+    <a href="https://github.com/Prasad-032/FREE-LEARN-LMS" target="_blank">GitHub</a>
+  </div>
+  <span>© 2026 FreeLearn LMS — Free, always.</span>
+</footer>
+
+</body>
+</html>

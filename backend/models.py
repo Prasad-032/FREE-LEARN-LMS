@@ -64,6 +64,20 @@ def create_tables():
         )
     """)
 
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS activity_log (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id TEXT NOT NULL,
+            course_id INTEGER,
+            course_title TEXT,
+            action_type TEXT NOT NULL,
+            duration_seconds INTEGER DEFAULT 0,
+            description TEXT,
+            timestamp TEXT,
+            FOREIGN KEY (course_id) REFERENCES courses (id)
+        )
+    """)
+
 
 
 

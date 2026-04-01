@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreeLearn LMS – Mock Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#f8f9fa;color:#1a1a1a;overflow-x:hidden}
+
+  /* ── PAGE SYSTEM ── */
+  .page{display:none;min-height:100vh;animation:fadeIn .4s ease}
+  .page.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ── NAV BAR (dashboard pages) ── */
+  .topbar{background:#fff;padding:14px 36px;display:flex;justify-content:space-between;align-items:center;
+    box-shadow:0 1px 4px rgba(0,0,0,.06);position:sticky;top:0;z-index:100}
+  .logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;color:#4318FF;cursor:pointer}
+  .logo-box{width:32px;height:32px;background:#4318FF;border-radius:8px;display:flex;align-items:center;
+    justify-content:center;color:#fff;font-weight:700;font-size:14px}
+  .nav-links{display:flex;gap:28px}
+  .nav-link{color:#8f9bba;font-weight:500;font-size:14px;cursor:pointer;padding:6px 0;
+    border-bottom:2px solid transparent;transition:all .2s}
+  .nav-link.active,.nav-link:hover{color:#4318FF;border-bottom-color:#4318FF}
+  .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#667eea,#764ba2);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;cursor:pointer}
+
+  /* ── HERO / HOME PAGE ── */
+  #page-home{background:linear-gradient(135deg,#1e1b4b 0%,#312e81 50%,#4338ca 100%)}
+  .hero{min-height:100vh;display:flex;flex-direction:column}
+  .hero-nav{padding:20px 60px;display:flex;justify-content:space-between;align-items:center}
+  .hero-logo{font-size:22px;font-weight:700;color:#fff;display:flex;align-items:center;gap:10px}
+  .hero-logo-box{width:36px;height:36px;background:#10b981;border-radius:9px;display:flex;
+    align-items:center;justify-content:center;font-weight:700;color:#fff}
+  .hero-nav-links{display:flex;gap:24px}
+  .hero-nav-link{color:rgba(255,255,255,.75);font-size:14px;font-weight:500;cursor:pointer;
+    transition:color .2s}
+  .hero-nav-link:hover{color:#fff}
+  .hero-body{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 60px;gap:60px}
+  .hero-text{max-width:520px}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:6px 16px;
+    color:rgba(255,255,255,.9);font-size:13px;margin-bottom:24px}
+  .hero-title{font-size:52px;font-weight:700;color:#fff;line-height:1.15;margin-bottom:20px}
+  .hero-title span{color:#10b981}
+  .hero-desc{color:rgba(255,255,255,.75);font-size:16px;line-height:1.7;margin-bottom:36px}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn-primary{background:#10b981;color:#fff;border:none;padding:14px 32px;border-radius:10px;
+    font-weight:600;font-size:15px;cursor:pointer;transition:all .25s}
+  .btn-primary:hover{background:#059669;transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,185,129,.4)}
+  .btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4);
+    padding:14px 32px;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer;transition:all .25s}
+  .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+  .hero-visual{display:flex;flex-direction:column;gap:14px;min-width:320px}
+  .mini-card{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);
+    border-radius:14px;padding:18px 22px;color:#fff}
+  .mini-card-label{font-size:11px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+  .mini-card-val{font-size:28px;font-weight:700}
+  .mini-card-sub{font-size:12px;color:rgba(255,255,255,.6);margin-top:4px}
+  .mini-cards-row{display:flex;gap:14px}
+  .mini-cards-row .mini-card{flex:1}
+  .hero-features{display:flex;gap:20px;padding:30px 60px;flex-wrap:wrap;justify-content:center}
+  .feat-pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:30px;
+    padding:10px 22px;color:rgba(255,255,255,.85);font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px}
+</style>
+
+<style>
+  /* ── AUTH PAGES ── */
+  #page-login,#page-signup{
+    background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+    min-height:100vh;display:none;align-items:center;justify-content:center;padding:20px}
+  #page-login.active,#page-signup.active{display:flex}
+  .auth-card{background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.25);
+    overflow:hidden;max-width:860px;width:100%;display:flex;animation:fadeIn .5s ease}
+  .auth-left{flex:1;background:linear-gradient(135deg,#667eea,#764ba2);padding:50px 36px;
+    color:#fff;display:flex;flex-direction:column;justify-content:center}
+  .auth-left h1{font-size:2.2em;font-weight:700;margin-bottom:14px}
+  .auth-left p{font-size:1em;line-height:1.65;opacity:.9}
+  .auth-left .emoji-big{font-size:64px;margin-bottom:20px}
+  .auth-right{flex:1;padding:50px 36px}
+  .auth-right h2{font-size:1.8em;font-weight:700;color:#1a1a1a;margin-bottom:6px}
+  .auth-right .sub{color:#8f9bba;font-size:.9em;margin-bottom:32px}
+  .form-group{margin-bottom:20px}
+  .form-group label{display:block;font-weight:600;color:#1a1a1a;margin-bottom:7px;font-size:14px}
+  .form-group input{width:100%;padding:13px 15px;border:2px solid #e0e0e0;border-radius:10px;
+    font-size:14px;transition:border-color .25s;font-family:inherit}
+  .form-group input:focus{outline:none;border-color:#667eea;box-shadow:0 0 0 3px rgba(102,126,234,.12)}
+  .auth-btn{width:100%;padding:14px;background:linear-gradient(135deg,#667eea,#764ba2);
+    color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;
+    transition:all .25s;margin-top:4px}
+  .auth-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(102,126,234,.4)}
+  .auth-switch{text-align:center;margin-top:18px;color:#8f9bba;font-size:14px}
+  .auth-switch a{color:#667eea;font-weight:600;cursor:pointer;text-decoration:none}
+  .auth-switch a:hover{text-decoration:underline}
+  .msg{margin-top:14px;padding:11px;border-radius:8px;text-align:center;font-size:13px;display:none}
+  .msg.success{background:#efe;color:#2d7a2d;border:1px solid #cfc;display:block}
+  .msg.error{background:#fee;color:#c33;border:1px solid #fcc;display:block}
+
+  /* ── DASHBOARD ── */
+  #page-dashboard{display:none}
+  #page-dashboard.active{display:block}
+  .dash-body{max-width:1300px;margin:0 auto;padding:36px 36px}
+
+  /* stats */
+  .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:36px}
+  .stat-card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .stat-label{font-size:11px;font-weight:600;color:#8f9bba;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+  .stat-val{font-size:30px;font-weight:700;color:#1a1a1a}
+  .stat-icon{font-size:22px;float:right;margin-top:-4px}
+
+  /* continue card */
+  .continue-card{background:#fff;border-radius:16px;padding:28px;margin-bottom:36px;
+    box-shadow:0 2px 8px rgba(0,0,0,.04);display:flex;gap:28px;align-items:center}
+  .thumb{width:260px;height:160px;border-radius:12px;background:linear-gradient(135deg,#1e1b4b,#4338ca);
+    flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:48px}
+  .continue-info{flex:1}
+  .continue-title{font-size:20px;font-weight:700;margin-bottom:8px}
+  .continue-desc{color:#8f9bba;font-size:14px;line-height:1.6;margin-bottom:18px}
+  .prog-header{display:flex;justify-content:space-between;margin-bottom:7px;font-size:13px}
+  .prog-pct{font-weight:600;color:#4318FF}
+  .prog-bar{width:100%;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden;margin-bottom:18px}
+  .prog-fill{height:100%;background:#4318FF;border-radius:4px}
+  .cont-btn{background:#4318FF;color:#fff;border:none;padding:11px 28px;border-radius:9px;
+    font-weight:600;cursor:pointer;transition:all .25s}
+  .cont-btn:hover{background:#3311cc;transform:translateY(-2px)}
+
+  /* course grid */
+  .section-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+  .section-title{font-size:18px;font-weight:700}
+  .add-btn{background:#4318FF;color:#fff;border:none;padding:10px 22px;border-radius:9px;
+    font-weight:600;font-size:13px;cursor:pointer;transition:all .25s}
+  .add-btn:hover{background:#3311cc;transform:translateY(-2px)}
+  .courses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin-bottom:36px}
+  .course-card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 2px 8px rgba(0,0,0,.04);
+    transition:all .25s;border:2px solid transparent;cursor:pointer}
+  .course-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.1);border-color:#4318FF}
+  .cc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+  .cc-icon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;
+    justify-content:center;font-size:22px}
+  .badge{padding:4px 11px;border-radius:11px;font-size:11px;font-weight:600;text-transform:uppercase}
+  .badge-progress{background:#fff3e0;color:#f59e0b}
+  .badge-done{background:#e8f5e9;color:#22c55e}
+  .badge-new{background:#f3e5f5;color:#9c27b0}
+  .cc-title{font-size:16px;font-weight:700;margin-bottom:5px}
+  .cc-platform{font-size:12px;color:#8f9bba;margin-bottom:14px}
+  .cc-prog-hdr{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px}
+  .cc-prog-val{font-weight:600;color:#4318FF}
+  .cc-prog-bar{width:100%;height:6px;background:#f0f0f0;border-radius:3px;overflow:hidden;margin-bottom:14px}
+  .cc-prog-fill{height:100%;border-radius:3px}
+  .cc-actions{display:flex;gap:8px}
+  .cc-btn{flex:1;padding:9px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;
+    border:none;transition:all .2s}
+  .cc-btn.p{background:#4318FF;color:#fff}
+  .cc-btn.p:hover{background:#3311cc}
+  .cc-btn.s{background:#f8f9fa;color:#1a1a1a}
+  .cc-btn.s:hover{background:#e9ecef}
+
+  /* certs */
+  .certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+  .cert-card{background:#fff;border-radius:14px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,.04);
+    text-align:center;position:relative;overflow:hidden;transition:all .25s;cursor:pointer}
+  .cert-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;
+    background:linear-gradient(90deg,#4318FF,#22c55e)}
+  .cert-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+  .cert-icon{width:70px;height:70px;margin:0 auto 16px;background:linear-gradient(135deg,#4318FF,#22c55e);
+    border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px}
+  .cert-title{font-size:16px;font-weight:700;margin-bottom:6px}
+  .cert-domain{font-size:13px;color:#8f9bba;margin-bottom:14px}
+  .cert-date{font-size:12px;color:#b0b8d0;padding-top:14px;border-top:1px solid #f0f0f0}
+  .cert-actions{display:flex;gap:8px;margin-top:14px}
+  .cert-btn{flex:1;padding:8px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;
+    border:none;transition:all .2s}
+  .cert-btn.p{background:#4318FF;color:#fff}
+  .cert-btn.s{background:#f8f9fa;color:#1a1a1a}
+
+  /* tab switcher inside dashboard */
+  .dash-tabs{display:flex;gap:0;background:#fff;border-radius:12px;padding:6px;
+    box-shadow:0 2px 8px rgba(0,0,0,.04);margin-bottom:32px;width:fit-content}
+  .dash-tab{padding:9px 22px;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;
+    color:#8f9bba;transition:all .2s;border:none;background:none}
+  .dash-tab.active{background:#4318FF;color:#fff}
+
+  /* modal */
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;
+    align-items:center;justify-content:center}
+  .modal-overlay.open{display:flex}
+  .modal-box{background:#fff;border-radius:18px;padding:36px;max-width:480px;width:90%;
+    animation:fadeIn .3s ease}
+  .modal-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+  .modal-title{font-size:20px;font-weight:700}
+  .modal-close{background:none;border:none;font-size:24px;color:#8f9bba;cursor:pointer;
+    width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .modal-close:hover{background:#f0f0f0;color:#333}
+  .modal-submit{width:100%;background:#4318FF;color:#fff;border:none;padding:13px;
+    border-radius:10px;font-weight:600;font-size:15px;cursor:pointer;margin-top:8px;transition:all .25s}
+  .modal-submit:hover{background:#3311cc;transform:translateY(-2px)}
+
+  /* toast */
+  .toast{position:fixed;bottom:28px;right:28px;background:#1a1a1a;color:#fff;padding:14px 22px;
+    border-radius:12px;font-size:14px;font-weight:500;z-index:999;transform:translateY(80px);
+    opacity:0;transition:all .35s;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+  .toast.show{transform:translateY(0);opacity:1}
+  .toast.success{background:#10b981}
+  .toast.error{background:#ef4444}
+
+  @media(max-width:768px){
+    .auth-card{flex-direction:column}
+    .auth-left{padding:30px 24px}
+    .stats-row{grid-template-columns:repeat(2,1fr)}
+    .continue-card{flex-direction:column}
+    .thumb{width:100%;height:140px}
+    .hero-body{flex-direction:column;padding:30px 24px;gap:30px}
+    .hero-title{font-size:34px}
+    .hero-nav{padding:16px 24px}
+    .hero-features{padding:20px 24px}
+  }
+</style>
+
+</head>
+<body>
+
+<!-- ══════════════ HOME PAGE ══════════════ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <nav class="hero-nav">
+      <div class="hero-logo">
+        <div class="hero-logo-box">FL</div>
+        FreeLearn LMS
+      </div>
+      <div class="hero-nav-links">
+        <span class="hero-nav-link" onclick="showPage('page-home')">Home</span>
+        <span class="hero-nav-link" onclick="showPage('page-login')">Login</span>
+        <span class="hero-nav-link" onclick="showPage('page-signup')">Sign Up</span>
+        <span class="hero-nav-link" onclick="mockLogin()">Demo Dashboard →</span>
+      </div>
+    </nav>
+
+    <div class="hero-body">
+      <div class="hero-text">
+        <div class="hero-badge">🎓 Free Learning, Organized</div>
+        <h1 class="hero-title">Track Your <span>Learning</span> Journey</h1>
+        <p class="hero-desc">
+          FreeLearn LMS helps self-learners organize, track, and manage courses
+          from YouTube, Google, Microsoft Learn and more — all in one place.
+          No content hosting. Just your progress, your way.
+        </p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('page-signup')">Get Started Free</button>
+          <button class="btn-outline" onclick="mockLogin()">View Demo Dashboard</button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="mini-cards-row">
+          <div class="mini-card">
+            <div class="mini-card-label">Courses Tracked</div>
+            <div class="mini-card-val">12</div>
+            <div class="mini-card-sub">↑ 3 this week</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-label">Completed</div>
+            <div class="mini-card-val">4</div>
+            <div class="mini-card-sub">🏆 Certified</div>
+          </div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-label">Current Streak</div>
+          <div class="mini-card-val">🔥 7 Days</div>
+          <div class="mini-card-sub">Keep it going!</div>
+        </div>
+        <div class="mini-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <span style="font-size:13px;font-weight:600">DSA Basics</span>
+            <span style="font-size:12px;color:rgba(255,255,255,.6)">75%</span>
+          </div>
+          <div style="width:100%;height:7px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden">
+            <div style="width:75%;height:100%;background:#10b981;border-radius:4px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-features">
+      <div class="feat-pill">📚 Course Management</div>
+      <div class="feat-pill">📊 Progress Analytics</div>
+      <div class="feat-pill">🏆 Certificate Vault</div>
+      <div class="feat-pill">🔥 Streak Tracking</div>
+      <div class="feat-pill">👑 Admin Dashboard</div>
+      <div class="feat-pill">🌙 Dark Mode</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ LOGIN PAGE ══════════════ -->
+<div id="page-login" class="page">
+  <div class="auth-card">
+    <div class="auth-left">
+      <div class="emoji-big">📚</div>
+      <h1>FreeLearn LMS</h1>
+      <p>Welcome back! Login to access your personalized learning dashboard and continue your educational journey.</p>
+    </div>
+    <div class="auth-right">
+      <h2>Login</h2>
+      <p class="sub">Enter your credentials to access your account</p>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="login-email" placeholder="you@example.com" value="demo@freelearmlms.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-pass" placeholder="Enter your password" value="demo1234">
+      </div>
+      <button class="auth-btn" onclick="handleLogin()">Login</button>
+      <div id="login-msg" class="msg"></div>
+      <p class="auth-switch">Don't have an account? <a onclick="showPage('page-signup')">Create Account</a></p>
+      <p class="auth-switch" style="margin-top:10px"><a onclick="showPage('page-home')">← Back to Home</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SIGNUP PAGE ══════════════ -->
+<div id="page-signup" class="page">
+  <div class="auth-card">
+    <div class="auth-left">
+      <div class="emoji-big">🚀</div>
+      <h1>Join FreeLearn</h1>
+      <p>Create your free account and start organizing all your online courses in one powerful dashboard.</p>
+    </div>
+    <div class="auth-right">
+      <h2>Create Account</h2>
+      <p class="sub">Start your learning journey today</p>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="signup-name" placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="signup-email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="signup-pass" placeholder="Create a strong password">
+      </div>
+      <button class="auth-btn" onclick="handleSignup()">Create Account</button>
+      <div id="signup-msg" class="msg"></div>
+      <p class="auth-switch">Already have an account? <a onclick="showPage('page-login')">Login</a></p>
+      <p class="auth-switch" style="margin-top:10px"><a onclick="showPage('page-home')">← Back to Home</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ DASHBOARD PAGE ══════════════ -->
+<div id="page-dashboard" class="page">
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="logo" onclick="showPage('page-home')">
+      <div class="logo-box">FL</div>
+      FreeLearn LMS
+    </div>
+    <div class="nav-links">
+      <span class="nav-link active" onclick="switchDashTab('home')">🏠 Home</span>
+      <span class="nav-link" onclick="switchDashTab('courses')">📚 My Courses</span>
+      <span class="nav-link" onclick="switchDashTab('certs')">🏆 Certificates</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <span style="font-size:13px;color:#8f9bba">Hi, <strong id="dash-username">Demo User</strong></span>
+      <div class="avatar" id="dash-avatar">D</div>
+      <button onclick="showPage('page-login')" style="background:none;border:1px solid #e0e0e0;
+        padding:7px 16px;border-radius:8px;font-size:13px;cursor:pointer;color:#8f9bba;
+        transition:all .2s" onmouseover="this.style.borderColor='#ef4444';this.style.color='#ef4444'"
+        onmouseout="this.style.borderColor='#e0e0e0';this.style.color='#8f9bba'">Logout</button>
+    </div>
+  </div>
+
+  <div class="dash-body">
+
+    <!-- ── HOME TAB ── -->
+    <div id="dash-home" class="dash-section">
+      <div style="margin-bottom:28px">
+        <h2 style="font-size:26px;font-weight:700">Good morning, <span id="greet-name">Demo User</span>! 👋</h2>
+        <p style="color:#8f9bba;margin-top:6px">Here's your learning overview for today.</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Total Courses <span class="stat-icon">📚</span></div>
+          <div class="stat-val">5</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Completed <span class="stat-icon">✅</span></div>
+          <div class="stat-val">2</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Certificates <span class="stat-icon">🏆</span></div>
+          <div class="stat-val">2</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Day Streak <span class="stat-icon">🔥</span></div>
+          <div class="stat-val">7</div>
+        </div>
+      </div>
+
+      <!-- Continue Learning -->
+      <div class="continue-card">
+        <div class="thumb">💻</div>
+        <div class="continue-info">
+          <div style="font-size:12px;color:#8f9bba;margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.5px">Continue Learning</div>
+          <div class="continue-title">Basics of Data Structures & Algorithms</div>
+          <div class="continue-desc">Master the fundamentals of DSA — arrays, linked lists, trees, graphs and sorting algorithms with hands-on examples.</div>
+          <div class="prog-header">
+            <span style="font-size:13px;color:#8f9bba">Progress</span>
+            <span class="prog-pct">75% · 15/20 lessons</span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" style="width:75%"></div></div>
+          <button class="cont-btn" onclick="showToast('Opening course...','success')">Continue Learning →</button>
+        </div>
+      </div>
+
+      <!-- Quick course cards -->
+      <div class="section-hdr">
+        <div class="section-title">Your Learning Journey</div>
+        <button class="add-btn" onclick="openAddModal()">+ Add Course</button>
+      </div>
+      <div class="courses-grid" id="home-course-grid"></div>
+    </div>
+
+    <!-- ── COURSES TAB ── -->
+    <div id="dash-courses" class="dash-section" style="display:none">
+      <div class="section-hdr">
+        <div>
+          <h2 style="font-size:26px;font-weight:700">My Courses</h2>
+          <p style="color:#8f9bba;margin-top:4px;font-size:14px">Manage and track all your enrolled courses</p>
+        </div>
+        <button class="add-btn" onclick="openAddModal()">+ Add Course</button>
+      </div>
+      <div class="courses-grid" id="all-course-grid"></div>
+    </div>
+
+    <!-- ── CERTIFICATES TAB ── -->
+    <div id="dash-certs" class="dash-section" style="display:none">
+      <div class="section-hdr">
+        <div>
+          <h2 style="font-size:26px;font-weight:700">Certificates Vault</h2>
+          <p style="color:#8f9bba;margin-top:4px;font-size:14px">Your earned certificates, all in one place</p>
+        </div>
+        <button class="add-btn" onclick="showToast('Upload feature requires backend','error')">📤 Upload Certificate</button>
+      </div>
+      <div class="certs-grid" id="certs-grid"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ ADD COURSE MODAL ══════════════ -->
+<div class="modal-overlay" id="add-modal">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <div class="modal-title">Add New Course</div>
+      <button class="modal-close" onclick="closeAddModal()">×</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label" style="font-size:14px">Course Title *</label>
+      <input class="form-input" id="new-title" placeholder="e.g. React Complete Course" style="font-family:inherit">
+    </div>
+    <div class="form-group">
+      <label class="form-label" style="font-size:14px">Platform *</label>
+      <input class="form-input" id="new-platform" placeholder="e.g. YouTube, Coursera" style="font-family:inherit">
+    </div>
+    <div class="form-group">
+      <label class="form-label" style="font-size:14px">Course URL</label>
+      <input class="form-input" id="new-url" placeholder="https://..." style="font-family:inherit">
+    </div>
+    <div class="form-group">
+      <label class="form-label" style="font-size:14px">Total Lessons *</label>
+      <input class="form-input" id="new-lessons" type="number" placeholder="e.g. 25" style="font-family:inherit">
+    </div>
+    <button class="modal-submit" onclick="addCourse()">Add Course</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── State ──────────────────────────────────────────────────────────────────
+let currentUser = null;
+
+const MOCK_USERS = [
+  { name: 'Demo User', email: 'demo@freelearmlms.com', password: 'demo1234' }
+];
+
+let courses = [
+  { id:1, title:'Basics of DSA', platform:'YouTube', lessons:20, done:15, status:'In Progress', icon:'💻', color:'#4318FF' },
+  { id:2, title:'Python for Beginners', platform:'freeCodeCamp', lessons:18, done:18, status:'Completed', icon:'🐍', color:'#22c55e' },
+  { id:3, title:'AWS Cloud Practitioner', platform:'AWS Learn', lessons:30, done:12, status:'In Progress', icon:'☁️', color:'#f59e0b' },
+  { id:4, title:'UI/UX Design Fundamentals', platform:'Coursera', lessons:15, done:0, status:'Not Started', icon:'🎨', color:'#ec4899' },
+  { id:5, title:'JavaScript ES6+', platform:'YouTube', lessons:22, done:22, status:'Completed', icon:'⚡', color:'#f59e0b' },
+];
+
+const certs = [
+  { title:'Python for Beginners', domain:'Programming', date:'Jan 10, 2026', icon:'🐍' },
+  { title:'JavaScript ES6+', domain:'Web Development', date:'Dec 28, 2025', icon:'⚡' },
+];
+
+// ── Navigation ─────────────────────────────────────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function switchDashTab(tab) {
+  document.querySelectorAll('.dash-section').forEach(s => s.style.display = 'none');
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('dash-' + tab).style.display = 'block';
+  const links = document.querySelectorAll('.nav-link');
+  const map = { home: 0, courses: 1, certs: 2 };
+  if (links[map[tab]]) links[map[tab]].classList.add('active');
+  if (tab === 'courses') renderAllCourses();
+  if (tab === 'certs') renderCerts();
+}
+
+// ── Auth ───────────────────────────────────────────────────────────────────
+function handleLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass  = document.getElementById('login-pass').value;
+  const msg   = document.getElementById('login-msg');
+
+  if (!email || !pass) { showMsg(msg, 'error', 'Please fill in all fields.'); return; }
+
+  // mock auth — accept any non-empty credentials for demo
+  const name = email.split('@')[0].replace(/[._]/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+  currentUser = { name, email };
+  showMsg(msg, 'success', 'Login successful! Redirecting...');
+  setTimeout(() => loadDashboard(), 900);
+}
+
+function handleSignup() {
+  const name  = document.getElementById('signup-name').value.trim();
+  const email = document.getElementById('signup-email').value.trim();
+  const pass  = document.getElementById('signup-pass').value;
+  const msg   = document.getElementById('signup-msg');
+
+  if (!name || !email || !pass) { showMsg(msg, 'error', 'All fields are required.'); return; }
+  if (pass.length < 6) { showMsg(msg, 'error', 'Password must be at least 6 characters.'); return; }
+
+  currentUser = { name, email };
+  showMsg(msg, 'success', 'Account created! Redirecting to dashboard...');
+  setTimeout(() => loadDashboard(), 900);
+}
+
+function mockLogin() {
+  currentUser = { name: 'Demo User', email: 'demo@freelearmlms.com' };
+  loadDashboard();
+}
+
+function loadDashboard() {
+  const n = currentUser ? currentUser.name : 'User';
+  document.getElementById('dash-username').textContent = n;
+  document.getElementById('greet-name').textContent = n;
+  document.getElementById('dash-avatar').textContent = n.charAt(0).toUpperCase();
+  renderHomeCourses();
+  showPage('page-dashboard');
+}
+
+// ── Render ─────────────────────────────────────────────────────────────────
+function pct(c) { return c.lessons ? Math.round(c.done / c.lessons * 100) : 0; }
+
+function badgeClass(s) {
+  if (s === 'Completed') return 'badge-done';
+  if (s === 'In Progress') return 'badge-progress';
+  return 'badge-new';
+}
+
+function courseCardHTML(c) {
+  const p = pct(c);
+  return `
+  <div class="course-card">
+    <div class="cc-top">
+      <div class="cc-icon" style="background:${c.color}22">${c.icon}</div>
+      <span class="badge ${badgeClass(c.status)}">${c.status}</span>
+    </div>
+    <div class="cc-title">${c.title}</div>
+    <div class="cc-platform">📍 ${c.platform}</div>
+    <div class="cc-prog-hdr">
+      <span style="color:#8f9bba;font-size:12px">Progress</span>
+      <span class="cc-prog-val">${p}% · ${c.done}/${c.lessons}</span>
+    </div>
+    <div class="cc-prog-bar">
+      <div class="cc-prog-fill" style="width:${p}%;background:${c.color}"></div>
+    </div>
+    <div class="cc-actions">
+      <button class="cc-btn p" onclick="showToast('Opening ${c.title}...','success')">
+        ${c.status === 'Completed' ? '👁 View' : '▶ Continue'}
+      </button>
+      <button class="cc-btn s" onclick="showToast('Progress updated!','success')">Update</button>
+    </div>
+  </div>`;
+}
+
+function renderHomeCourses() {
+  document.getElementById('home-course-grid').innerHTML = courses.map(courseCardHTML).join('');
+}
+
+function renderAllCourses() {
+  document.getElementById('all-course-grid').innerHTML = courses.map(courseCardHTML).join('');
+}
+
+function renderCerts() {
+  document.getElementById('certs-grid').innerHTML = certs.map(c => `
+  <div class="cert-card">
+    <div class="cert-icon">${c.icon}</div>
+    <div class="cert-title">${c.title}</div>
+    <div class="cert-domain">🏷 ${c.domain}</div>
+    <div class="cert-actions">
+      <button class="cert-btn p" onclick="showToast('Viewing certificate...','success')">👁 View</button>
+      <button class="cert-btn s" onclick="showToast('Downloading PDF...','success')">📥 Download</button>
+    </div>
+    <div class="cert-date">Completed: ${c.date}</div>
+  </div>`).join('');
+}
+
+// ── Add Course Modal ───────────────────────────────────────────────────────
+function openAddModal() {
+  document.getElementById('add-modal').classList.add('open');
+}
+function closeAddModal() {
+  document.getElementById('add-modal').classList.remove('open');
+  ['new-title','new-platform','new-url','new-lessons'].forEach(id => document.getElementById(id).value = '');
+}
+function addCourse() {
+  const title    = document.getElementById('new-title').value.trim();
+  const platform = document.getElementById('new-platform').value.trim();
+  const lessons  = parseInt(document.getElementById('new-lessons').value) || 0;
+  if (!title || !platform || !lessons) { showToast('Please fill all required fields','error'); return; }
+  const icons = ['📘','🎯','🔬','🌐','🛠','📱'];
+  const colors = ['#4318FF','#10b981','#f59e0b','#ec4899','#06b6d4','#8b5cf6'];
+  const idx = courses.length % icons.length;
+  courses.push({ id: Date.now(), title, platform, lessons, done: 0, status: 'Not Started', icon: icons[idx], color: colors[idx] });
+  closeAddModal();
+  renderHomeCourses();
+  renderAllCourses();
+  showToast('Course added successfully!', 'success');
+}
+
+// ── Toast ──────────────────────────────────────────────────────────────────
+function showToast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + type + ' show';
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function showMsg(el, type, text) {
+  el.textContent = text;
+  el.className = 'msg ' + type;
+}
+
+// close modal on overlay click
+document.getElementById('add-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeAddModal();
+});
+</script>
+</body>
+</html>
