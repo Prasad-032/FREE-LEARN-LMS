@@ -459,11 +459,12 @@
             box-shadow: 0 4px 12px rgba(67, 24, 255, 0.4);
             z-index: 99;
             transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-
-        .toggle-sidebar:hover {
-            transform: scale(1.1);
-        }
+        .toggle-sidebar-label { display: none; }
+        .toggle-sidebar:hover { transform: scale(1.1); }
 
         /* Completion Popup */
         .completion-popup {
@@ -668,12 +669,21 @@
             .action-btn[onclick*="toggleFullscreen"] { display: none; }
             .action-btn { padding: 5px 10px; font-size: 11px; }
 
-            /* Toggle sidebar button */
+            /* Toggle sidebar button — pill with label on mobile */
             .toggle-sidebar {
-                width: 40px; height: 40px;
-                font-size: 16px;
-                bottom: 56px; /* above focus bar */
+                width: auto;
+                height: 40px;
+                border-radius: 20px;
+                padding: 0 16px;
+                gap: 6px;
+                bottom: 56px;
                 right: 12px;
+                font-size: 14px;
+            }
+            .toggle-sidebar-label {
+                display: inline;
+                font-size: 13px;
+                font-weight: 600;
             }
 
             /* Completion popup */
@@ -778,7 +788,10 @@
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebarMobile()"></div>
 
     <!-- Toggle Sidebar Button -->
-    <button class="toggle-sidebar" onclick="toggleSidebar()">📝</button>
+    <button class="toggle-sidebar" id="toggleSidebarBtn" onclick="toggleSidebar()">
+        <span id="sidebarBtnIcon">📋</span>
+        <span class="toggle-sidebar-label">Chapters</span>
+    </button>
 
     <!-- Completion Popup -->
     <div class="completion-popup" id="completionPopup">
@@ -1145,6 +1158,7 @@
         function toggleSidebar() {
             const sidebar  = document.getElementById('sidebar');
             const overlay  = document.getElementById('sidebarOverlay');
+            const btnIcon  = document.getElementById('sidebarBtnIcon');
             const isMobile = window.innerWidth <= 768;
 
             if (isMobile) {
@@ -1152,9 +1166,11 @@
                 if (isOpen) {
                     sidebar.classList.remove('mobile-open');
                     overlay.classList.remove('active');
+                    if (btnIcon) btnIcon.textContent = '📋';
                 } else {
                     sidebar.classList.add('mobile-open');
                     overlay.classList.add('active');
+                    if (btnIcon) btnIcon.textContent = '✕';
                 }
             } else {
                 sidebar.classList.toggle('hidden');
@@ -1164,6 +1180,8 @@
         function closeSidebarMobile() {
             document.getElementById('sidebar').classList.remove('mobile-open');
             document.getElementById('sidebarOverlay').classList.remove('active');
+            const btnIcon = document.getElementById('sidebarBtnIcon');
+            if (btnIcon) btnIcon.textContent = '📋';
         }
 
         // Timer
