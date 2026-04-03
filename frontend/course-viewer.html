@@ -585,34 +585,82 @@
 
         /* Responsive */
         @media (max-width: 768px) {
+            /* Sidebar: hidden off-screen by default on mobile */
             .sidebar {
                 position: fixed;
                 right: 0;
-                top: 64px;
-                height: calc(100vh - 64px);
-                z-index: 98;
-                width: 300px;
+                top: 0;
+                height: 100vh;
+                z-index: 200;
+                width: 85%;
+                max-width: 320px;
+                transform: translateX(100%);  /* hidden off-screen */
+                transition: transform 0.3s ease;
+                box-shadow: -4px 0 20px rgba(0,0,0,.4);
             }
-            .completion-content { padding: 40px 30px; margin: 20px; }
-            .completion-title { font-size: 28px; }
-            .completion-stats { flex-direction: column; gap: 16px; }
-            .top-bar { flex-wrap: wrap; gap: 8px; padding: 10px 14px; }
-            .controls { flex-wrap: wrap; gap: 8px; }
-            .progress-info { padding: 6px 10px; }
-            .action-btn { padding: 8px 14px; font-size: 13px; }
-            .course-title { font-size: 15px; }
-            .timer { font-size: 18px; }
-            .focus-controls { padding: 10px 14px; flex-direction: column; gap: 6px; text-align: center; }
+            /* When sidebar is open on mobile */
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+            /* Dim overlay behind sidebar */
+            .sidebar-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,.5);
+                z-index: 199;
+            }
+            .sidebar-overlay.active { display: block; }
+
+            /* Content area takes full width */
+            .content-wrapper { flex-direction: column; height: auto; min-height: calc(100vh - 56px); }
+            .content-area { flex: 1; min-height: 56vw; }
+            .iframe-container { min-height: 56vw; }
+
+            /* Top bar: compact single row */
+            .top-bar {
+                flex-wrap: nowrap;
+                gap: 6px;
+                padding: 8px 12px;
+                min-height: 56px;
+                overflow: hidden;
+            }
+            .course-info { flex: 1; min-width: 0; gap: 8px; }
+            .course-title { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 120px; }
+            .course-platform { display: none; }
+            .back-btn { padding: 6px 10px; font-size: 12px; white-space: nowrap; flex-shrink: 0; }
+            .controls { gap: 6px; flex-shrink: 0; }
+            .progress-info { padding: 5px 8px; }
+            .progress-circle { width: 32px; height: 32px; font-size: 10px; }
+            .progress-text { display: none; }
+            .lesson-counter { font-size: 11px; }
+            /* Hide fullscreen button on mobile */
+            .action-btn[onclick*="Fullscreen"],
+            .action-btn[onclick*="toggleFullscreen"] { display: none; }
+            .action-btn { padding: 7px 12px; font-size: 12px; }
+
+            /* Focus controls */
+            .focus-controls { padding: 8px 12px; flex-direction: row; justify-content: space-between; }
+            .timer { font-size: 16px; gap: 6px; }
+            .timer-icon { font-size: 18px; }
+            .focus-controls > div:last-child { font-size: 12px; }
+
+            /* Toggle sidebar button — more prominent on mobile */
+            .toggle-sidebar { width: 44px; height: 44px; font-size: 18px; bottom: 16px; right: 16px; }
+
+            /* Completion popup */
+            .completion-content { padding: 32px 20px; margin: 16px; }
+            .completion-title { font-size: 24px; }
+            .completion-stats { flex-direction: column; gap: 12px; }
+            .completion-btn { padding: 12px 20px; font-size: 14px; }
+            .completion-actions { flex-direction: column; gap: 10px; }
         }
 
         @media (max-width: 480px) {
-            .back-btn { padding: 6px 10px; font-size: 13px; }
-            .course-title { font-size: 13px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-            .action-btn span { display: none; }
-            .sidebar { width: 100%; }
-            .completion-content { padding: 28px 20px; }
-            .completion-title { font-size: 22px; }
-            .completion-btn { padding: 12px 20px; font-size: 14px; }
+            .course-title { max-width: 80px; }
+            .action-btn { padding: 6px 10px; font-size: 11px; }
+            .sidebar { width: 92%; max-width: 100%; }
+            .top-bar { padding: 6px 10px; }
         }
     </style>
 </head>
@@ -695,6 +743,9 @@
             </div>
         </div>
     </div>
+
+    <!-- Sidebar overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebarMobile()"></div>
 
     <!-- Toggle Sidebar Button -->
     <button class="toggle-sidebar" onclick="toggleSidebar()">📝</button>
@@ -1062,7 +1113,27 @@
         }
 
         function toggleSidebar() {
-            document.getElementById('sidebar').classList.toggle('hidden');
+            const sidebar  = document.getElementById('sidebar');
+            const overlay  = document.getElementById('sidebarOverlay');
+            const isMobile = window.innerWidth <= 768;
+
+            if (isMobile) {
+                const isOpen = sidebar.classList.contains('mobile-open');
+                if (isOpen) {
+                    sidebar.classList.remove('mobile-open');
+                    overlay.classList.remove('active');
+                } else {
+                    sidebar.classList.add('mobile-open');
+                    overlay.classList.add('active');
+                }
+            } else {
+                sidebar.classList.toggle('hidden');
+            }
+        }
+
+        function closeSidebarMobile() {
+            document.getElementById('sidebar').classList.remove('mobile-open');
+            document.getElementById('sidebarOverlay').classList.remove('active');
         }
 
         // Timer
