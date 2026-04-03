@@ -1756,16 +1756,7 @@
         }
 
         @media (max-width: 768px) {
-            .header {
-                flex-direction: column;
-                gap: 15px;
-                padding: 15px;
-                text-align: center;
-            }
-            .nav {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
+            /* Header handled by mobile-bottom-nav block above */
             .continue-card {
                 flex-direction: column;
                 padding: 20px;
@@ -3861,10 +3852,77 @@
     to   { opacity:1; transform: translateY(0) scale(1); }
 }
 
+/* ── Mobile bottom nav bar ── */
+.mobile-bottom-nav {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    /* Hide top nav links on mobile */
+    .nav { display: none !important; }
+
+    /* Slim top header — just logo + user section */
+    .header {
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        padding: 10px 16px !important;
+        gap: 0 !important;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .logo { font-size: 16px; }
+
+    /* Fixed bottom nav */
+    .mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 200;
+        background: #fff;
+        border-top: 1px solid #e9ecef;
+        box-shadow: 0 -2px 12px rgba(0,0,0,.08);
+        height: 60px;
+        align-items: stretch;
+    }
+    .mob-nav-item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        cursor: pointer;
+        color: #8f9bba;
+        font-size: 10px;
+        font-weight: 600;
+        text-decoration: none;
+        border: none;
+        background: none;
+        padding: 6px 0;
+        transition: color .2s;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .mob-nav-item .mob-icon { font-size: 20px; line-height: 1; }
+    .mob-nav-item.active { color: #4318FF; }
+    .mob-nav-item.active .mob-icon {
+        filter: drop-shadow(0 0 4px rgba(67,24,255,.35));
+    }
+
+    /* Push content above bottom nav */
+    .container { padding-bottom: 76px !important; }
+    .secondary-nav { padding: 0 12px; }
+}
+
+@media (max-width: 480px) {
+    .mob-nav-item { font-size: 9px; }
+    .mob-nav-item .mob-icon { font-size: 18px; }
+}
+
 /* ── Header improvement ── */
 .header {
     background: white;
-    padding: 14px 40px;
     width: 100%;
     max-width: 100vw;
     display: flex;
@@ -3987,6 +4045,30 @@ function showSkeletonCourses(containerId, count = 3) {
 }
 </script>
 
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="mobile-bottom-nav" id="mobileBottomNav">
+        <a class="mob-nav-item active" id="mob-home" onclick="switchMainTab('home', event); setMobActive('mob-home')" href="#">
+            <span class="mob-icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a class="mob-nav-item" id="mob-dashboard" onclick="switchMainTab('dashboard', event); setMobActive('mob-dashboard')" href="#">
+            <span class="mob-icon">📊</span>
+            <span>Dashboard</span>
+        </a>
+        <a class="mob-nav-item" id="mob-courses" onclick="switchMainTab('courses', event); setMobActive('mob-courses')" href="#">
+            <span class="mob-icon">📚</span>
+            <span>Courses</span>
+        </a>
+        <a class="mob-nav-item" id="mob-certificates" onclick="switchMainTab('certificates', event); setMobActive('mob-certificates')" href="#">
+            <span class="mob-icon">🎓</span>
+            <span>Certs</span>
+        </a>
+        <a class="mob-nav-item" id="mob-settings" onclick="switchMainTab('settings', event); setMobActive('mob-settings')" href="#">
+            <span class="mob-icon">⚙️</span>
+            <span>Settings</span>
+        </a>
+    </nav>
+
     <!-- Leave LMS Confirmation Modal -->
 <div id="leaveModal" style="
     display:none;position:fixed;inset:0;z-index:9999;
@@ -4074,6 +4156,31 @@ function showSkeletonCourses(containerId, count = 3) {
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') hideLeaveModal();
   });
+})();
+</script>
+
+<script>
+// ── Mobile bottom nav active state sync ──────────────────────────────────
+function setMobActive(id) {
+    document.querySelectorAll('.mob-nav-item').forEach(el => el.classList.remove('active'));
+    const el = document.getElementById(id);
+    if (el) el.classList.add('active');
+}
+
+// Keep mobile nav in sync when switchMainTab is called from other places
+const _origSwitchMainTab = window.switchMainTab;
+// Patch switchMainTab to also update mobile nav
+(function() {
+    const tabToMob = {
+        home: 'mob-home', dashboard: 'mob-dashboard',
+        courses: 'mob-courses', certificates: 'mob-certificates',
+        settings: 'mob-settings'
+    };
+    const orig = switchMainTab;
+    switchMainTab = function(tab, event) {
+        orig(tab, event);
+        if (tabToMob[tab]) setMobActive(tabToMob[tab]);
+    };
 })();
 </script>
 </body>
