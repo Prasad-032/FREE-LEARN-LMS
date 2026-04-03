@@ -547,6 +547,28 @@
                 padding: 12px;
             }
         }
+
+        /* ── Extra responsive fixes ── */
+        @media (max-width: 480px) {
+            body { padding: 8px; }
+            .login-container { border-radius: 12px; }
+            .login-left { padding: 24px 16px; }
+            .login-left h1 { font-size: 1.6em; }
+            .login-right { padding: 24px 16px; }
+            .login-right h2 { font-size: 1.5em; }
+            .login-right .subtitle { font-size: 0.85em; margin-bottom: 24px; }
+            .form-group { margin-bottom: 18px; }
+            .form-group input { padding: 11px 12px; font-size: 0.95em; }
+            .login-btn { padding: 13px; font-size: 0.95em; }
+            .dark-mode-toggle { padding: 7px 14px; font-size: 13px; top: 10px; right: 10px; }
+            .admin-modal-content { padding: 28px 20px; }
+        }
+
+        @media (max-width: 360px) {
+            .login-left h1 { font-size: 1.4em; }
+            .login-right h2 { font-size: 1.3em; }
+            .form-group input { padding: 10px; }
+        }
     </style>
 </head>
 <body>

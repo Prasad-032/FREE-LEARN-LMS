@@ -591,21 +591,28 @@
                 top: 64px;
                 height: calc(100vh - 64px);
                 z-index: 98;
+                width: 300px;
             }
+            .completion-content { padding: 40px 30px; margin: 20px; }
+            .completion-title { font-size: 28px; }
+            .completion-stats { flex-direction: column; gap: 16px; }
+            .top-bar { flex-wrap: wrap; gap: 8px; padding: 10px 14px; }
+            .controls { flex-wrap: wrap; gap: 8px; }
+            .progress-info { padding: 6px 10px; }
+            .action-btn { padding: 8px 14px; font-size: 13px; }
+            .course-title { font-size: 15px; }
+            .timer { font-size: 18px; }
+            .focus-controls { padding: 10px 14px; flex-direction: column; gap: 6px; text-align: center; }
+        }
 
-            .completion-content {
-                padding: 40px 30px;
-                margin: 20px;
-            }
-
-            .completion-title {
-                font-size: 28px;
-            }
-
-            .completion-stats {
-                flex-direction: column;
-                gap: 16px;
-            }
+        @media (max-width: 480px) {
+            .back-btn { padding: 6px 10px; font-size: 13px; }
+            .course-title { font-size: 13px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+            .action-btn span { display: none; }
+            .sidebar { width: 100%; }
+            .completion-content { padding: 28px 20px; }
+            .completion-title { font-size: 22px; }
+            .completion-btn { padding: 12px 20px; font-size: 14px; }
         }
     </style>
 </head>
