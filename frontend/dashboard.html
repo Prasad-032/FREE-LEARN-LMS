@@ -10,6 +10,7 @@
     <meta property="og:description" content="Track your course progress, certificates and learning streak.">
     <meta property="og:site_name" content="FreeLearn LMS">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
     <style>
         * {
             margin: 0;
@@ -1923,6 +1924,10 @@
     </style>
 </head>
 <body>
+    <!-- Skip link -->
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <header role="banner">
     <!-- Header -->
     <div class="header">
         <div class="logo">
@@ -1966,10 +1971,11 @@
             <!-- Avatar → Settings -->
             <div class="user-avatar" id="userAvatar" onclick="switchMainTab('settings', event)" title="Go to Settings">U</div>
         </div>
-    </div>
+        </div>
+    </header>
 
     <!-- Secondary Navigation -->
-    <div class="secondary-nav">
+    <nav class="secondary-nav" aria-label="Dashboard tabs">
         <a href="#" class="secondary-nav-item active" onclick="switchDashboardTab('progress', event)">
             <span>📈</span> Progress
         </a>
@@ -1979,8 +1985,9 @@
         <a href="#" class="secondary-nav-item" onclick="switchDashboardTab('incomplete', event)">
             <span>📋</span> Incomplete Courses
         </a>
-    </div>
+    </nav>
 
+    <main role="main" id="main">
     <!-- Main Content -->
     <div class="container">
         <!-- Home Section (Default View) -->
@@ -2507,6 +2514,7 @@
 
     <!-- API Config -->
     <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
 
     <script>
         // Get user info from localStorage
@@ -4044,9 +4052,11 @@ function showSkeletonCourses(containerId, count = 3) {
         </div>`).join('');
 }
 </script>
+</main>
 
+<footer role="contentinfo">
     <!-- Mobile Bottom Navigation Bar -->
-    <nav class="mobile-bottom-nav" id="mobileBottomNav">
+    <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile navigation">
         <a class="mob-nav-item active" id="mob-home" onclick="switchMainTab('home', event); setMobActive('mob-home')" href="#">
             <span class="mob-icon">🏠</span>
             <span>Home</span>

@@ -13,6 +13,7 @@
 <meta property="og:description" content="Organize, track, and finish your free online courses — all in one place.">
 <meta property="og:url" content="https://freelearn-lms.onrender.com/landing.html">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -282,9 +283,12 @@ footer{background:#111827;padding:48px;color:rgba(255,255,255,.5)}
 
 </head>
 <body>
+    <!-- Skip link -->
+    <a href="#main" class="skip-link">Skip to main content</a>
 
-<!-- ── NAV ── -->
-<nav id="navbar">
+    <header role="banner">
+    <!-- ── NAV ── -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
   <a href="landing.html" class="nav-logo">
     <div class="nav-logo-box">FL</div>
     FreeLearn LMS
@@ -296,12 +300,12 @@ footer{background:#111827;padding:48px;color:rgba(255,255,255,.5)}
     <a href="index.html" class="nav-link">Login</a>
     <a href="signup.html" class="nav-cta">Start Tracking →</a>
   </div>
-  <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+  <button class="hamburger" onclick="toggleMenu()" id="hamburger" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle navigation menu">
     <span></span><span></span><span></span>
-  </div>
+  </button>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu">
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
   <a href="#what" onclick="toggleMenu()">Features</a>
   <a href="#how-it-works" onclick="toggleMenu()">How It Works</a>
   <a href="about-landing.html">About</a>
@@ -309,6 +313,9 @@ footer{background:#111827;padding:48px;color:rgba(255,255,255,.5)}
   <a href="signup.html" style="color:var(--indigo);font-weight:700">Start Tracking →</a>
 </div>
 
+    </header>
+
+    <main role="main" id="main">
 <!-- ══════════════════════════════════════════════════════
      HERO VIDEO BANNER
 ════════════════════════════════════════════════════════ -->
@@ -700,9 +707,10 @@ footer{background:#111827;padding:48px;color:rgba(255,255,255,.5)}
     <div class="cta-note">Already have an account? <a href="index.html" style="color:var(--indigo);font-weight:600">Login here</a></div>
   </div>
 </div>
+</main>
 
 <!-- ── FOOTER ── -->
-<footer>
+<footer role="contentinfo">
   <div class="footer-inner">
     <div>
       <div class="footer-brand">
@@ -736,12 +744,17 @@ footer{background:#111827;padding:48px;color:rgba(255,255,255,.5)}
   </div>
 </footer>
 
+<script src="js/utils.js"></script>
 <script>
   window.addEventListener('scroll', () => {
     document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
   });
   function toggleMenu() {
-    document.getElementById('mobileMenu').classList.toggle('open');
+    const menu = document.getElementById('mobileMenu');
+    const hamburger = document.getElementById('hamburger');
+    const isOpen = menu.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', isOpen);
+    menu.setAttribute('aria-hidden', !isOpen);
   }
   document.addEventListener('click', e => {
     const m = document.getElementById('mobileMenu');

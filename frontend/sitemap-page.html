@@ -8,6 +8,7 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://freelearn-lms.onrender.com/sitemap-page.html">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -119,8 +120,12 @@ footer{background:#111827;padding:32px 48px;color:rgba(255,255,255,.4);
 </head>
 <body>
 
+<!-- Skip link -->
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header role="banner">
 <!-- NAV -->
-<nav>
+<nav role="navigation" aria-label="Main navigation">
   <a href="landing.html" class="nav-logo">
     <div class="nav-logo-box">FL</div>
     FreeLearn LMS
@@ -132,7 +137,9 @@ footer{background:#111827;padding:32px 48px;color:rgba(255,255,255,.4);
     <a href="signup.html" class="nav-cta">Start Tracking →</a>
   </div>
 </nav>
+</header>
 
+<main role="main" id="main">
 <!-- HERO -->
 <div class="page-hero">
   <div class="page-hero-tag">Sitemap</div>
@@ -357,9 +364,10 @@ footer{background:#111827;padding:32px 48px;color:rgba(255,255,255,.4);
   </div>
 
 </div>
+</main>
 
 <!-- FOOTER -->
-<footer>
+<footer role="contentinfo">
   <div class="footer-logo">
     <div class="footer-logo-box">FL</div>
     FreeLearn LMS
@@ -374,5 +382,6 @@ footer{background:#111827;padding:32px 48px;color:rgba(255,255,255,.4);
   <span>© 2026 FreeLearn LMS</span>
 </footer>
 
+<script src="js/utils.js"></script>
 </body>
 </html>

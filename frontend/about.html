@@ -11,6 +11,7 @@
     <meta property="og:title" content="About - FreeLearn LMS">
     <meta property="og:description" content="FreeLearn LMS is a free platform for self-learners to track courses, store certificates and build learning habits.">
     <meta property="og:site_name" content="FreeLearn LMS">
+    <link rel="stylesheet" href="css/style.css">
     <style>
         * {
             margin: 0;
@@ -172,10 +173,17 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <!-- Skip link -->
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <header role="banner">
         <a href="dashboard.html#settings" class="back-btn" onclick="goToSettings(event)">
             <span>←</span> Back to Settings
         </a>
+    </header>
+
+    <main role="main" id="main">
+        <div class="container">
 
         <!-- About This Project -->
         <div class="about-card">
@@ -281,7 +289,10 @@
             </div>
         </div>
     </div>
+    </main>
 
+    <footer role="contentinfo"></footer>
+    <script src="js/utils.js"></script>
     <script>
         function goToSettings(event) {
             event.preventDefault();

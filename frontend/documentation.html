@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Documentation - FreeLearn LMS</title>
+    <link rel="stylesheet" href="css/style.css">
     <style>
         * {
             margin: 0;
@@ -222,10 +223,17 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <!-- Skip link -->
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <header role="banner">
         <a href="dashboard.html#settings" class="back-btn" onclick="goToSettings(event)">
             <span>←</span> Back to Settings
         </a>
+    </header>
+
+    <main role="main" id="main">
+        <div class="container">
 
         <div class="doc-card">
             <div class="doc-header">
@@ -652,7 +660,10 @@
             </div>
         </div>
     </div>
+    </main>
 
+    <footer role="contentinfo"></footer>
+    <script src="js/utils.js"></script>
     <script>
         function goToSettings(event) {
             event.preventDefault();
