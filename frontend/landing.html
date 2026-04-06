@@ -270,6 +270,8 @@ footer{background:#111827;padding:48px;color:rgba(255,255,255,.5)}
   .preview-wrap{padding:40px 24px}
   .mockup-stats{grid-template-columns:repeat(2,1fr)}
   .problem-section,.what-section,.features-section,.honest-section,.cta-section{padding:60px 24px}
+  /* demo video section mobile */
+  #demoVideoSection{padding:48px 24px !important}
   .problem-inner{grid-template-columns:1fr}
   .what-grid{grid-template-columns:1fr}
   .feat-row{grid-template-columns:1fr}
@@ -456,6 +458,87 @@ footer{background:#111827;padding:48px;color:rgba(255,255,255,.5)}
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     DEMO VIDEO — See it in action
+════════════════════════════════════════════════════════ -->
+<div style="background:#fff;padding:80px 48px;border-bottom:1px solid var(--border)">
+  <div style="max-width:900px;margin:0 auto">
+
+    <!-- Label -->
+    <div style="text-align:center;margin-bottom:40px">
+      <div style="display:inline-block;background:rgba(67,24,255,.08);color:var(--indigo);
+        font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;
+        padding:5px 14px;border-radius:20px;margin-bottom:14px">
+        See it in action
+      </div>
+      <h2 style="font-size:32px;font-weight:800;color:var(--dark);letter-spacing:-.5px;
+        margin-bottom:12px;line-height:1.2">
+        Watch how FreeLearn LMS works
+      </h2>
+      <p style="font-size:16px;color:var(--gray);max-width:480px;margin:0 auto;line-height:1.7">
+        A quick walkthrough of the dashboard, course tracking, certificates, and streak system.
+      </p>
+    </div>
+
+    <!-- Video player -->
+    <div style="position:relative;border-radius:18px;overflow:hidden;
+      box-shadow:0 20px 60px rgba(0,0,0,.15);background:#1e1b4b;
+      border:1px solid var(--border)">
+
+      <!-- Aspect ratio wrapper 16:9 -->
+      <div style="position:relative;padding-bottom:56.25%;height:0">
+        <video
+          id="demoVideo"
+          style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover"
+          controls
+          preload="metadata"
+          poster=""
+          aria-label="FreeLearn LMS platform demo walkthrough">
+          <source src="demo.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <!-- Play overlay (shown before user clicks play) -->
+      <div id="videoOverlay" style="
+        position:absolute;inset:0;display:flex;flex-direction:column;
+        align-items:center;justify-content:center;
+        background:linear-gradient(135deg,rgba(30,27,75,.85),rgba(67,56,202,.7));
+        cursor:pointer;transition:opacity .3s"
+        onclick="playDemo()">
+        <div style="width:72px;height:72px;background:rgba(255,255,255,.15);
+          border:2px solid rgba(255,255,255,.4);border-radius:50%;
+          display:flex;align-items:center;justify-content:center;
+          font-size:28px;margin-bottom:16px;
+          transition:transform .2s,background .2s"
+          onmouseover="this.style.background='rgba(255,255,255,.25)';this.style.transform='scale(1.1)'"
+          onmouseout="this.style.background='rgba(255,255,255,.15)';this.style.transform='scale(1)'">
+          ▶
+        </div>
+        <div style="color:#fff;font-size:15px;font-weight:600">Watch the demo</div>
+        <div style="color:rgba(255,255,255,.55);font-size:13px;margin-top:4px">~2 minutes</div>
+      </div>
+    </div>
+
+    <!-- Caption -->
+    <div style="display:flex;justify-content:center;gap:28px;margin-top:24px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:7px;font-size:13px;color:var(--gray)">
+        <span style="color:var(--emerald)">✓</span> Course tracking
+      </div>
+      <div style="display:flex;align-items:center;gap:7px;font-size:13px;color:var(--gray)">
+        <span style="color:var(--emerald)">✓</span> Progress updates
+      </div>
+      <div style="display:flex;align-items:center;gap:7px;font-size:13px;color:var(--gray)">
+        <span style="color:var(--emerald)">✓</span> Certificate vault
+      </div>
+      <div style="display:flex;align-items:center;gap:7px;font-size:13px;color:var(--gray)">
+        <span style="color:var(--emerald)">✓</span> Streak system
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -769,6 +852,15 @@ footer{background:#111827;padding:48px;color:rgba(255,255,255,.5)}
       if (t) t.scrollIntoView({ behavior: 'smooth' });
     });
   });
+
+  // Demo video overlay
+  function playDemo() {
+    const video   = document.getElementById('demoVideo');
+    const overlay = document.getElementById('videoOverlay');
+    if (overlay) overlay.style.opacity = '0';
+    setTimeout(() => { if (overlay) overlay.style.display = 'none'; }, 300);
+    if (video) { video.play(); }
+  }
 </script>
 </body>
 </html>
