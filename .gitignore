@@ -7,8 +7,10 @@ __pycache__/
 venv/
 ENV/
 
-# Database (SQLite - commit to repo for deployment persistence)
-# *.db  ← uncomment this line if you want to exclude the DB from git
+# Database — never commit SQLite DB (contains user data)
+*.db
+database.db
+backend/database.db
 
 # Credentials and sensitive files
 credentials.json
@@ -31,6 +33,17 @@ Thumbs.db
 
 # Windows batch helpers (local dev only)
 *.bat
+
+# PPT/report generation scripts (dev only)
+generate_ppt.py
+generate_demo_ppt.py
+generate_4slide_ppt.py
+generate_report.py
+generate_codedoc.py
+generate_4slide_ppt.py
+seed_admin_turso.py
+FreeLearn_*.pptx
+FreeLearn_*.docx
 
 # Local dev / migration notes (not needed for deployment)
 ADMIN_DASHBOARD_IMPROVEMENTS.md

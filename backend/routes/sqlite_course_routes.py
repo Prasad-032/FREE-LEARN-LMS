@@ -173,6 +173,9 @@ def update_progress():
         pass
 
     return jsonify({"message":"Progress updated successfully"}), 200
+
+
+@sqlite_course_bp.route("/delete/<int:course_id>", methods=["DELETE"])
 def delete_course(course_id):
     conn = get_db_connection()
     cursor = conn.cursor()

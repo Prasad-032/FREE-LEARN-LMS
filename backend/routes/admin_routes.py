@@ -5,6 +5,7 @@ All routes require admin role verification
 from flask import Blueprint, request, jsonify
 import sys, os, traceback
 from functools import wraps
+from werkzeug.security import check_password_hash
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from turso_models import execute
@@ -50,21 +51,34 @@ def admin_login():
     if not email or not password:
         return jsonify({"error": "Email and password required"}), 400
 
+    # Fetch stored password hash (or plain text for legacy admins)
     result = execute(
-        "SELECT id, name, email, role FROM users WHERE email = ? AND password = ? AND role IN ('admin', 'super_admin')",
-        [email, password]
+        "SELECT id, name, email, role, password FROM users WHERE email = ? AND role IN ('admin', 'super_admin')",
+        [email]
     )
 
     if not result.rows:
         return jsonify({"error": "Invalid admin credentials"}), 401
 
     admin = row_to_dict(result.columns, result.rows[0])
+    stored_pw = admin.get("password", "")
+
+    # Support both hashed (new) and plain text (legacy) passwords
+    pw_ok = False
+    if stored_pw.startswith("pbkdf2:") or stored_pw.startswith("scrypt:"):
+        pw_ok = check_password_hash(stored_pw, password)
+    else:
+        pw_ok = (stored_pw == password)  # legacy plain text
+
+    if not pw_ok:
+        return jsonify({"error": "Invalid admin credentials"}), 401
+
     return jsonify({
         "success":  True,
-        "admin_id": admin['id'],
-        "name":     admin['name'],
-        "email":    admin['email'],
-        "role":     admin['role']
+        "admin_id": admin["id"],
+        "name":     admin["name"],
+        "email":    admin["email"],
+        "role":     admin["role"]
     }), 200
 
 

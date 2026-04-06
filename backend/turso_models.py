@@ -6,9 +6,15 @@ import os
 import asyncio
 import libsql_client
 
-# Read from environment variables (set these in Render/Railway)
-TURSO_URL   = os.environ.get("TURSO_DATABASE_URL", "libsql://freelearn-db-prasad-032.aws-ap-south-1.turso.io")
-TURSO_TOKEN = os.environ.get("TURSO_AUTH_TOKEN", "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhIjoicnciLCJpYXQiOjE3NzM4Mjg0OTAsImlkIjoiMDE5ZDAwNjktM2IwMS03MDhiLTg4MTYtMzMxZjkwMDM0YWQ3IiwicmlkIjoiYWZmODI2ZGUtYzg0ZS00ZGJkLWE5ZGItMzQxZDI0YjdiMmJhIn0.WNrr2EOAL2aKsDb3Z0lbeTtGMn04y3KMwadAV0mQPVvE9kFUcD_pqiGetgIXn59QnN_UUHpH4JnZQdXkB4uoBg")
+# Read from environment variables — set these in Render dashboard
+TURSO_URL   = os.environ.get("TURSO_DATABASE_URL", "")
+TURSO_TOKEN = os.environ.get("TURSO_AUTH_TOKEN", "")
+
+if not TURSO_URL or not TURSO_TOKEN:
+    raise RuntimeError(
+        "TURSO_DATABASE_URL and TURSO_AUTH_TOKEN must be set as environment variables. "
+        "Set them in your Render dashboard under Environment."
+    )
 
 # libsql-client requires https:// not libsql://
 _url = TURSO_URL.replace("libsql://", "https://")

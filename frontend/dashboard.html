@@ -2534,15 +2534,12 @@
 
         // Load courses
         function loadCourses() {
-            console.log('Loading courses for user:', userId);
 
             fetch(`${API_BASE_URL}/courses/list/${userId}`)
                 .then(res => {
-                    console.log('Response status:', res.status);
                     return res.json();
                 })
                 .then(courses => {
-                    console.log('Courses loaded:', courses);
                     displayCourses(courses);
                     updateStats(courses);
                 })
@@ -2753,7 +2750,6 @@
                 total_lessons: parseInt(document.getElementById('totalLessons').value)
             };
 
-            console.log('Adding course:', courseData);
 
             fetch(`${API_BASE_URL}/courses/add`, {
                 method: 'POST',
@@ -2763,11 +2759,9 @@
                 body: JSON.stringify(courseData)
             })
             .then(res => {
-                console.log('Add course response status:', res.status);
                 return res.json();
             })
             .then(data => {
-                console.log('Course added:', data);
                 closeAddCourseModal();
                 // Reload courses after a short delay
                 setTimeout(() => {
@@ -2776,7 +2770,7 @@
             })
             .catch(error => {
                 console.error('Error adding course:', error);
-                alert('Error adding course. Make sure backend is running.');
+                showToast('Error adding course. Please try again.', 'error');
             });
         }
 
@@ -2798,7 +2792,6 @@
                     return res.json();
                 })
                 .then(data => {
-                    console.log('Course deleted:', data);
                     // Reload courses to update the display
                     loadCourses();
                     // Also reload the courses section if it's active
@@ -2812,7 +2805,7 @@
                 })
                 .catch(error => {
                     console.error('Error deleting course:', error);
-                    alert('Error deleting course. Please try again.');
+                    showToast('Error deleting course. Please try again.', 'error');
                 });
             }
         }
@@ -3051,8 +3044,8 @@
         // Change year
         function changeYear(direction) {
             currentYear += direction;
-            document.getElementById('selectedYear').textContent = currentYear;
-            // Reload chart with new year data
+            const el = document.getElementById('selectedYear');
+            if (el) el.textContent = currentYear;
             initChart();
         }
 
@@ -3173,7 +3166,6 @@
                 homeSection.classList.remove('hidden');
             }
 
-            console.log('Switched to main tab:', tab);
         }
 
         // Switch dashboard tabs (secondary navigation)
@@ -3209,7 +3201,6 @@
                     break;
             }
 
-            console.log('Switched to dashboard tab:', tab);
         }
 
         // Load incomplete courses
@@ -3371,16 +3362,13 @@
 
         function loadCertificates() {
             const userId = localStorage.getItem('user_id');
-            console.log('Loading certificates for user:', userId);
             if (!userId) return;
 
             fetch(`${API_BASE_URL}/certificates/list/${userId}`)
                 .then(res => {
-                    console.log('Certificates response status:', res.status);
                     return res.json();
                 })
                 .then(certificates => {
-                    console.log('Certificates loaded:', certificates);
                     displayCertificates(certificates);
                 })
                 .catch(error => {
@@ -3391,7 +3379,6 @@
 
         function displayCertificates(certificates) {
             const container = document.getElementById('certificatesGrid');
-            console.log('Displaying certificates, count:', certificates.length);
             
             if (certificates.length === 0) {
                 displayEmptyCertificates();
@@ -3460,7 +3447,6 @@
             const fileInput = document.getElementById('certificateFile');
             const file = fileInput.files[0];
 
-            console.log('Adding certificate:', { userId, name, domain, file: file?.name });
 
             if (!file) {
                 alert('Please select a certificate file');
@@ -3478,18 +3464,16 @@
                 body: formData
             })
             .then(res => {
-                console.log('Add certificate response status:', res.status);
                 return res.json();
             })
             .then(data => {
-                console.log('Certificate added successfully:', data);
                 closeAddCertificateModal();
                 // Reload certificates immediately
                 loadCertificates();
             })
             .catch(error => {
                 console.error('Error adding certificate:', error);
-                alert('Error adding certificate. Make sure backend is running.');
+                showToast('Error adding certificate. Please try again.', 'error');
             });
         }
 
@@ -3615,7 +3599,6 @@
             })
             .then(res => res.json())
             .then(data => {
-                console.log('Certificate deleted:', data);
                 closeViewCertificateModal();
                 setTimeout(() => {
                     loadCertificates();
@@ -3623,7 +3606,7 @@
             })
             .catch(error => {
                 console.error('Error deleting certificate:', error);
-                alert('Error deleting certificate.');
+                showToast('Error deleting certificate.', 'error');
             });
         }
 
