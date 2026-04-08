@@ -185,12 +185,12 @@ Incremental implementation across five phases. Each phase builds on the previous
 - [ ] 8. Checkpoint — Phase 4 complete
   - Ensure all tests pass. Verify search and filter work together in real time with no extra API calls. Ask the user if questions arise.
 
-- [-] 9. Phase 5: Push to GitHub
-  - [-] 9.1 Stage and commit all changes
+- [ ] 9. Phase 5: Push to GitHub
+  - [x] 9.1 Stage and commit all changes
     - Run `git add -A` and `git commit -m "feat: JWT auth, studied today, streak alert, public profile, course search/filter"`
     - _Requirements: all_
 
-  - [ ] 9.2 Push to remote
+  - [x] 9.2 Push to remote
     - Run `git push origin <current-branch>`
     - Confirm push succeeds with no conflicts
 

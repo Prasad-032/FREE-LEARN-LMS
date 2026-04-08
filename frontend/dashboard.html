@@ -9,6 +9,24 @@
     <meta property="og:title" content="Dashboard - FreeLearn LMS">
     <meta property="og:description" content="Track your course progress, certificates and learning streak.">
     <meta property="og:site_name" content="FreeLearn LMS">
+    <!-- Auth guard: hide body immediately to prevent flash, redirect if no valid token -->
+    <script>
+        (function() {
+            function _getToken() { return localStorage.getItem('token'); }
+            function _isValid() {
+                var t = _getToken();
+                if (!t) return false;
+                try {
+                    var p = JSON.parse(atob(t.split('.')[1]));
+                    return p.exp * 1000 > Date.now();
+                } catch(e) { return false; }
+            }
+            if (!_isValid()) {
+                document.write('<style>body{display:none!important}</style>');
+                window.location.replace('index.html');
+            }
+        })();
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <style>
@@ -2579,7 +2597,7 @@
     <script>
         // Get user info from localStorage
         const userId = getUserIdFromToken();
-        if (!userId || !isTokenValid()) { window.location.href = 'index.html'; }
+        if (!userId || !isTokenValid()) { window.location.replace('index.html'); }
         const userName = getUserNameFromToken() || localStorage.getItem('user_name');
         const userEmail = localStorage.getItem('user_email');
 

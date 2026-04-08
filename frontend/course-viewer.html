@@ -4,6 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Course Viewer - FreeLearn LMS</title>
+    <!-- Auth guard: no flash, instant redirect if not logged in -->
+    <script>
+        (function() {
+            function _isValid() {
+                var t = localStorage.getItem('token');
+                if (!t) return false;
+                try {
+                    var p = JSON.parse(atob(t.split('.')[1]));
+                    return p.exp * 1000 > Date.now();
+                } catch(e) { return false; }
+            }
+            if (!_isValid()) {
+                document.write('<style>body{display:none!important}</style>');
+                window.location.replace('index.html');
+            }
+        })();
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <style>
