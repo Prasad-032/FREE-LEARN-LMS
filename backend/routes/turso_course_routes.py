@@ -1,4 +1,4 @@
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, request, jsonify, g
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from turso_models import execute
@@ -10,19 +10,31 @@ turso_course_bp = Blueprint("turso_courses", __name__)
 def row_to_dict(columns, row):
     return dict(zip(columns, row))
 
+def _sanitize(text, max_len=200):
+    if not text or not isinstance(text, str): return None
+    import re
+    text = re.sub(r'<[^>]+>', '', text)  # strip HTML tags
+    return text.strip()[:max_len]
+
 
 @turso_course_bp.route("/add", methods=["POST"])
 @jwt_required
 def add_course():
     data = request.get_json()
     user_id       = data.get("user_id")
-    title         = data.get("title")
-    platform      = data.get("platform")
-    link          = data.get("link")
+    title         = _sanitize(data.get("title"), 200)
+    platform      = _sanitize(data.get("platform"), 100)
+    link          = data.get("link", "").strip()[:500]
     total_lessons = data.get("total_lessons")
 
-    if not all([user_id, title, platform, link, total_lessons]):
+    if not all([user_id, title, platform, link]):
         return jsonify({"message": "All fields are required"}), 400
+    try:
+        total_lessons = int(total_lessons)
+        if total_lessons < 1 or total_lessons > 1000:
+            return jsonify({"message": "Total lessons must be between 1 and 1000"}), 400
+    except (TypeError, ValueError):
+        return jsonify({"message": "Total lessons must be a valid number"}), 400
 
     result = execute(
         "INSERT INTO courses (user_id, title, platform, link, total_lessons, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
@@ -50,11 +62,14 @@ def update_progress():
     if course_id is None or completed_lessons is None:
         return jsonify({"message": "course_id and completed_lessons are required"}), 400
 
-    result = execute("SELECT total_lessons FROM courses WHERE id = ?", [course_id])
-    if not result.rows:
+    # Ownership check
+    owner = execute("SELECT user_id, total_lessons FROM courses WHERE id = ?", [course_id])
+    if not owner.rows:
         return jsonify({"message": "Course not found"}), 404
+    if str(owner.rows[0][0]) != g.user_id:
+        return jsonify({"message": "Forbidden"}), 403
 
-    current_total = total_lessons if total_lessons is not None else result.rows[0][0]
+    current_total = total_lessons if total_lessons is not None else owner.rows[0][1]
 
     if completed_lessons > current_total:
         return jsonify({"message": "Completed lessons cannot exceed total lessons"}), 400
@@ -97,7 +112,6 @@ def update_progress():
                 VALUES (?,?,?,?,?,?,?)
             """, [uid, course_id, title, action, duration_seconds, desc,
                   datetime.now().isoformat()])
-            # Update streak
             from routes.turso_streak_routes import _update_streak_turso
             _update_streak_turso(uid)
     except Exception:
@@ -109,9 +123,12 @@ def update_progress():
 @turso_course_bp.route("/delete/<int:course_id>", methods=["DELETE"])
 @jwt_required
 def delete_course(course_id):
-    result = execute("SELECT id FROM courses WHERE id = ?", [course_id])
+    # Ownership check
+    result = execute("SELECT user_id FROM courses WHERE id = ?", [course_id])
     if not result.rows:
         return jsonify({"message": "Course not found"}), 404
+    if str(result.rows[0][0]) != g.user_id:
+        return jsonify({"message": "Forbidden"}), 403
 
     execute("DELETE FROM courses WHERE id = ?", [course_id])
     return jsonify({"message": "Course deleted successfully"}), 200

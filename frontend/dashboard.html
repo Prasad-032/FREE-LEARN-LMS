@@ -3911,6 +3911,20 @@
     <!-- PDF.js for certificate preview -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
+<script>
+// ── Certificate protection: disable right-click and text selection ────────
+document.addEventListener('DOMContentLoaded', function() {
+    // Disable right-click on certificate canvas and modal
+    ['certCanvas','certPreviewArea','viewCertificateModal'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+    });
+    // Disable drag on canvas
+    var canvas = document.getElementById('certCanvas');
+    if (canvas) canvas.addEventListener('dragstart', function(e) { e.preventDefault(); });
+});
+</script>
+
 <style>
 /* ── Scroll-reveal animations ── */
 .reveal {

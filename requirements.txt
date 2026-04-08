@@ -3,4 +3,5 @@ flask-cors==6.0.2
 Werkzeug==3.1.5
 libsql-client==0.3.1
 aiohttp==3.13.3
+flask-limiter==3.5.0
 PyJWT==2.8.0
