@@ -401,7 +401,8 @@ footer{background:#111827;padding:48px;color:rgba(255,255,255,.5)}
     </div>
     <div class="demo-video-wrap">
       <div class="demo-ratio">
-        <video id="demoVideo" controls preload="metadata"
+        <video id="demoVideo" controls controlsList="nodownload" preload="metadata"
+          oncontextmenu="return false;"
           aria-label="FreeLearn LMS platform demo walkthrough">
           <source src="videos/demo.mp4" type="video/mp4">
           Your browser does not support the video tag.
