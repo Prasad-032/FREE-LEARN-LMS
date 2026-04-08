@@ -3,6 +3,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from turso_models import execute
+from jwt_utils import generate_token
 from datetime import datetime
 
 turso_auth_bp = Blueprint("turso_auth", __name__)
@@ -50,9 +51,10 @@ def login():
     if not check_password_hash(user["password"], password):
         return jsonify({"message": "Invalid credentials"}), 401
 
+    token = generate_token({"id": user["id"], "name": user["name"], "role": user.get("role", "user")})
     return jsonify({
         "message": "Login successful",
-        "user_id": user["id"],
+        "token":   token,
         "name":    user["name"],
         "role":    user.get("role", "user")
     }), 200

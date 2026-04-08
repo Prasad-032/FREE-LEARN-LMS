@@ -7,6 +7,7 @@ from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from turso_models import execute
+from jwt_utils import jwt_required
 
 turso_streak_bp = Blueprint("turso_streak", __name__)
 
@@ -49,6 +50,7 @@ def _update_streak_turso(user_id):
 
 # ── GET streak ────────────────────────────────────────────────────────────────
 @turso_streak_bp.route("/<user_id>", methods=["GET"])
+@jwt_required
 def get_streak(user_id):
     result = execute(
         "SELECT current_streak, longest_streak, last_activity_date FROM streaks WHERE user_id = ?",
@@ -77,4 +79,38 @@ def get_streak(user_id):
     return jsonify({
         "current_streak": 0, "longest_streak": 0,
         "last_activity_date": None, "total_hours": total_hrs
+    }), 200
+
+
+# ── Public endpoint (no auth) ─────────────────────────────────────────────────
+@turso_streak_bp.route("/public/<user_id>", methods=["GET"])
+def public_streak(user_id):
+    """Returns public streak + hours + name — no auth required."""
+    user_res = execute("SELECT name FROM users WHERE id = ?", [str(user_id)])
+    name = user_res.rows[0][0] if user_res.rows else ""
+
+    streak_res = execute(
+        "SELECT current_streak, longest_streak, last_activity_date FROM streaks WHERE user_id = ?",
+        [str(user_id)]
+    )
+    hrs_res = execute(
+        "SELECT COALESCE(SUM(duration_seconds), 0) as total FROM activity_log WHERE user_id = ?",
+        [str(user_id)]
+    )
+
+    total_hrs = round((hrs_res.rows[0][0] if hrs_res.rows else 0) / 3600, 1)
+
+    if streak_res.rows:
+        row = dict(zip(streak_res.columns, streak_res.rows[0]))
+        return jsonify({
+            "name":             name,
+            "current_streak":   row.get("current_streak") or 0,
+            "longest_streak":   row.get("longest_streak") or 0,
+            "last_activity_date": row.get("last_activity_date"),
+            "total_hours":      total_hrs
+        }), 200
+
+    return jsonify({
+        "name": name, "current_streak": 0,
+        "longest_streak": 0, "last_activity_date": None, "total_hours": total_hrs
     }), 200

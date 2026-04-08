@@ -1115,6 +1115,26 @@
             color: #1a1a1a;
         }
 
+        /* Filter buttons */
+        .filter-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1.5px solid #e9ecef;
+            background: #fff;
+            color: #6b7280;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s;
+            font-family: 'Inter', sans-serif;
+        }
+        .filter-btn:hover { border-color: #4318FF; color: #4318FF; }
+        .filter-btn.active-filter {
+            background: #4318FF;
+            color: #fff;
+            border-color: #4318FF;
+        }
+
         .courses-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -2024,6 +2044,28 @@
                 </div>
             </div>
 
+            <!-- Streak Alert -->
+            <div id="streakAlert" style="display:none;background:#fff3e0;border-left:4px solid #f59e0b;
+              border-radius:12px;padding:14px 20px;margin-bottom:20px;font-size:14px;font-weight:600;color:#92400e">
+              🔥 Your streak will break today! Study something to keep it going 🔥
+            </div>
+            <div id="streakMotivation" style="display:none;background:#e8f5e9;border-left:4px solid #10b981;
+              border-radius:12px;padding:14px 20px;margin-bottom:20px;font-size:14px;font-weight:600;color:#065f46">
+              ⭐ Start your streak today! Update a course to begin.
+            </div>
+
+            <!-- Studied Today Quick Action -->
+            <div style="margin-bottom:28px">
+              <button id="studiedTodayBtn" onclick="logStudiedToday()" style="
+                background:#4318FF;color:#fff;border:none;padding:12px 28px;border-radius:10px;
+                font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;
+                display:flex;align-items:center;gap:8px"
+                onmouseover="this.style.background='#3311cc';this.style.transform='translateY(-2px)'"
+                onmouseout="this.style.background='#4318FF';this.style.transform='translateY(0)'">
+                📚 Studied Today
+              </button>
+            </div>
+
             <!-- Continue Learning Section -->
             <div class="section-header">
                 <h2 class="section-title">Continue Learning</h2>
@@ -2198,6 +2240,24 @@
                     <span>➕</span> Add Course
                 </button>
             </div>
+
+            <!-- Search and Filter -->
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:24px">
+                <input id="courseSearch" type="text" placeholder="🔍 Search courses..."
+                  oninput="applyFilters()"
+                  style="flex:1;min-width:200px;padding:10px 16px;border:2px solid #e9ecef;
+                    border-radius:10px;font-size:14px;font-family:'Inter',sans-serif;outline:none;
+                    transition:border-color .2s"
+                  onfocus="this.style.borderColor='#4318FF'"
+                  onblur="this.style.borderColor='#e9ecef'">
+                <div style="display:flex;gap:8px;flex-wrap:wrap" id="filterBtns">
+                  <button class="filter-btn active-filter" data-filter="All" onclick="setFilter('All',this)">All</button>
+                  <button class="filter-btn" data-filter="In Progress" onclick="setFilter('In Progress',this)">In Progress</button>
+                  <button class="filter-btn" data-filter="Completed" onclick="setFilter('Completed',this)">Completed</button>
+                  <button class="filter-btn" data-filter="Not Started" onclick="setFilter('Not Started',this)">Not Started</button>
+                </div>
+            </div>
+
             <div class="courses-grid" id="coursesGrid">
                 <!-- Courses will be loaded here -->
             </div>
@@ -2518,14 +2578,10 @@
 
     <script>
         // Get user info from localStorage
-        const userId = localStorage.getItem('user_id');
-        const userName = localStorage.getItem('user_name');
+        const userId = getUserIdFromToken();
+        if (!userId || !isTokenValid()) { window.location.href = 'index.html'; }
+        const userName = getUserNameFromToken() || localStorage.getItem('user_name');
         const userEmail = localStorage.getItem('user_email');
-
-        // Check if user is logged in
-        if (!userId) {
-            window.location.href = 'index.html';
-        }
 
         // Set user avatar
         if (userName) {
@@ -2535,7 +2591,9 @@
         // Load courses
         function loadCourses() {
 
-            fetch(`${API_BASE_URL}/courses/list/${userId}`)
+            fetch(`${API_BASE_URL}/courses/list/${userId}`, {
+                headers: { 'Content-Type': 'application/json', ...getAuthHeaders() }
+            })
                 .then(res => {
                     return res.json();
                 })
@@ -2692,7 +2750,9 @@
             });
 
             // Real streak + total hours from backend
-            fetch(`${API_BASE_URL}/streaks/${userId}`)
+            fetch(`${API_BASE_URL}/streaks/${userId}`, {
+                headers: { 'Content-Type': 'application/json', ...getAuthHeaders() }
+            })
                 .then(r => r.json())
                 .then(data => {
                     const streak   = data.current_streak || 0;
@@ -2713,11 +2773,14 @@
                     if (shEl) shEl.textContent = totalHrs;
                     const ahEl = document.getElementById('analyticsHours');
                     if (ahEl) ahEl.textContent = totalHrs + ' hrs';
+                    updateStreakAlert(data);
                 })
                 .catch(() => {});
 
             // Today's time from activity feed
-            fetch(`${API_BASE_URL}/activity/today/${userId}`)
+            fetch(`${API_BASE_URL}/activity/today/${userId}`, {
+                headers: { 'Content-Type': 'application/json', ...getAuthHeaders() }
+            })
                 .then(r => r.json())
                 .then(data => {
                     const mins = data.today_minutes || 0;
@@ -2754,7 +2817,8 @@
             fetch(`${API_BASE_URL}/courses/add`, {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    ...getAuthHeaders()
                 },
                 body: JSON.stringify(courseData)
             })
@@ -2783,7 +2847,8 @@
         function deleteCourse(courseId, courseTitle) {
             if (confirm(`Are you sure you want to delete "${courseTitle}"? This action cannot be undone.`)) {
                 fetch(`${API_BASE_URL}/courses/delete/${courseId}`, {
-                    method: 'DELETE'
+                    method: 'DELETE',
+                    headers: { ...getAuthHeaders() }
                 })
                 .then(res => {
                     if (!res.ok) {
@@ -2797,7 +2862,9 @@
                     // Also reload the courses section if it's active
                     const coursesSection = document.getElementById('coursesSection');
                     if (coursesSection && coursesSection.classList.contains('active')) {
-                        fetch(`${API_BASE_URL}/courses/list/${userId}`)
+                        fetch(`${API_BASE_URL}/courses/list/${userId}`, {
+                            headers: { 'Content-Type': 'application/json', ...getAuthHeaders() }
+                        })
                             .then(res => res.json())
                             .then(courses => displayAllCourses(courses))
                             .catch(error => console.error('Error reloading courses:', error));
@@ -3052,10 +3119,12 @@
         // Initialize Streak Chart (7-Day Line Chart)
         function initStreakChart() {
             // Replaced by activity calendar — render 30-day grid from activity_log
-            const userId = localStorage.getItem('user_id');
+            const userId = getUserIdFromToken();
             if (!userId) return;
 
-            fetch(`${API_BASE_URL}/activity/feed/${userId}`)
+            fetch(`${API_BASE_URL}/activity/feed/${userId}`, {
+                headers: { 'Content-Type': 'application/json', ...getAuthHeaders() }
+            })
                 .then(r => r.json())
                 .then(data => renderActivityCalendar(data.grouped || {}))
                 .catch(() => renderActivityCalendar({}));
@@ -3205,10 +3274,12 @@
 
         // Load incomplete courses
         function loadIncompleteCourses() {
-            const userId = localStorage.getItem('user_id');
+            const userId = getUserIdFromToken();
             if (!userId) return;
 
-            fetch(`${API_BASE_URL}/courses/list/${userId}`)
+            fetch(`${API_BASE_URL}/courses/list/${userId}`, {
+                headers: { 'Content-Type': 'application/json', ...getAuthHeaders() }
+            })
                 .then(res => res.json())
                 .then(courses => {
                     const incomplete = courses.filter(c => c.status !== 'Completed');
@@ -3262,14 +3333,49 @@
         }
 
         // Load all courses for Courses tab
+        // ── Course search/filter state ────────────────────────────────────
+        let _allCoursesCache = [];
+        let _activeFilter = 'All';
+
+        function filterCourses(courses, query, status) {
+            return courses.filter(c => {
+                const matchQ = !query || c.title.toLowerCase().includes(query.toLowerCase());
+                const matchS = !status || status === 'All' || c.status === status;
+                return matchQ && matchS;
+            });
+        }
+
+        function applyFilters() {
+            const query    = (document.getElementById('courseSearch') || {}).value || '';
+            const filtered = filterCourses(_allCoursesCache, query, _activeFilter);
+            renderCoursesGrid(filtered);
+        }
+
+        function setFilter(status, btn) {
+            _activeFilter = status;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active-filter'));
+            if (btn) btn.classList.add('active-filter');
+            applyFilters();
+        }
+
         function loadAllCourses() {
-            const userId = localStorage.getItem('user_id');
+            const userId = getUserIdFromToken();
             if (!userId) return;
 
-            fetch(`${API_BASE_URL}/courses/list/${userId}`)
+            fetch(`${API_BASE_URL}/courses/list/${userId}`, {
+                headers: { 'Content-Type': 'application/json', ...getAuthHeaders() }
+            })
                 .then(res => res.json())
                 .then(courses => {
-                    displayAllCourses(courses);
+                    _allCoursesCache = courses;
+                    _activeFilter = 'All';
+                    // reset filter UI
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active-filter'));
+                    const allBtn = document.querySelector('.filter-btn[data-filter="All"]');
+                    if (allBtn) allBtn.classList.add('active-filter');
+                    const searchEl = document.getElementById('courseSearch');
+                    if (searchEl) searchEl.value = '';
+                    renderCoursesGrid(courses);
                 })
                 .catch(error => {
                     console.error('Error loading courses:', error);
@@ -3277,14 +3383,20 @@
         }
 
         function displayAllCourses(courses) {
+            // kept for backward compat — delegates to renderCoursesGrid
+            _allCoursesCache = courses;
+            renderCoursesGrid(courses);
+        }
+
+        function renderCoursesGrid(courses) {
             const container = document.getElementById('coursesGrid');
-            
+
             if (courses.length === 0) {
                 container.innerHTML = `
                     <div style="grid-column: 1 / -1; text-align: center; padding: 80px 20px; color: #8f9bba;">
                         <div style="font-size: 80px; margin-bottom: 24px;">📚</div>
-                        <h2 style="color: #1a1a1a; margin-bottom: 12px; font-size: 28px;">No Courses Yet</h2>
-                        <p style="margin-bottom: 24px; font-size: 16px;">Start your learning journey by adding your first course!</p>
+                        <h2 style="color: #1a1a1a; margin-bottom: 12px; font-size: 28px;">No Courses Found</h2>
+                        <p style="margin-bottom: 24px; font-size: 16px;">Try a different search or filter.</p>
                         <button class="add-course-btn" onclick="openAddCourseModal()">
                             <span>➕</span> Add Your First Course
                         </button>
@@ -3361,10 +3473,12 @@
         let currentCertificateId = null;
 
         function loadCertificates() {
-            const userId = localStorage.getItem('user_id');
+            const userId = getUserIdFromToken();
             if (!userId) return;
 
-            fetch(`${API_BASE_URL}/certificates/list/${userId}`)
+            fetch(`${API_BASE_URL}/certificates/list/${userId}`, {
+                headers: { 'Content-Type': 'application/json', ...getAuthHeaders() }
+            })
                 .then(res => {
                     return res.json();
                 })
@@ -3441,7 +3555,7 @@
         function handleAddCertificate(event) {
             event.preventDefault();
 
-            const userId = localStorage.getItem('user_id');
+            const userId = getUserIdFromToken();
             const name = document.getElementById('certificateName').value;
             const domain = document.getElementById('certificateDomain').value;
             const fileInput = document.getElementById('certificateFile');
@@ -3461,6 +3575,7 @@
 
             fetch(`${API_BASE_URL}/certificates/add`, {
                 method: 'POST',
+                headers: { ...getAuthHeaders() },
                 body: formData
             })
             .then(res => {
@@ -3496,7 +3611,9 @@
             document.getElementById('viewCertificateModal').classList.add('active');
 
             // Fetch PDF bytes from backend and render with PDF.js
-            fetch(`${API_BASE_URL}/certificates/download/${id}`)
+            fetch(`${API_BASE_URL}/certificates/download/${id}`, {
+                headers: { ...getAuthHeaders() }
+            })
                 .then(res => {
                     if (!res.ok) throw new Error('fetch failed');
                     return res.arrayBuffer();
@@ -3653,7 +3770,8 @@
 
         function handleLogout() {
             if (confirm('Are you sure you want to logout?')) {
-                localStorage.clear();
+                localStorage.removeItem('token');
+                localStorage.removeItem('user_id');
                 window.location.href = 'index.html';
             }
         }
@@ -3675,9 +3793,11 @@
         };
 
         function loadActivityFeed() {
-            const userId = localStorage.getItem('user_id');
+            const userId = getUserIdFromToken();
             if (!userId) return;
-            fetch(`${API_BASE_URL}/activity/feed/${userId}`)
+            fetch(`${API_BASE_URL}/activity/feed/${userId}`, {
+                headers: { 'Content-Type': 'application/json', ...getAuthHeaders() }
+            })
                 .then(r => r.json())
                 .then(data => renderActivityFeed(data))
                 .catch(() => {});
@@ -3748,11 +3868,11 @@
 
         // Log a manual study session from the dashboard
         function logStudySession(courseId, courseTitle, durationSeconds) {
-            const userId = localStorage.getItem('user_id');
+            const userId = getUserIdFromToken();
             if (!userId) return;
             fetch(`${API_BASE_URL}/activity/log`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
                 body: JSON.stringify({
                     user_id: userId,
                     course_id: courseId,
@@ -4000,6 +4120,72 @@
     mo.observe(document.body, { childList: true, subtree: true });
 })();
 
+// ── Studied Today quick action ─────────────────────────────────────────────
+async function logStudiedToday() {
+    const btn = document.getElementById('studiedTodayBtn');
+    const uid = getUserIdFromToken();
+    if (!uid) return;
+
+    // Find last in-progress course from allCourses (or courses array)
+    const coursesList = typeof allCourses !== 'undefined' ? allCourses : (window._loadedCourses || []);
+    const inProgress = coursesList.filter(c => c.status === 'In Progress');
+    if (inProgress.length === 0) {
+        showToast('No in-progress course found. Start a course first!', 'error');
+        return;
+    }
+    const course = inProgress[inProgress.length - 1];
+
+    btn.disabled = true;
+    btn.textContent = '⏳ Logging...';
+
+    try {
+        const res = await fetch(`${API_BASE_URL}/activity/log`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+            body: JSON.stringify({
+                action_type: 'study_session',
+                course_id: course.id,
+                course_title: course.title,
+                duration_seconds: 0
+            })
+        });
+        if (res.ok) {
+            showToast(`Study session logged for ${course.title} ✅`, 'success');
+            loadActivityFeed();
+            updateStats(coursesList);
+            // Dismiss streak alert
+            document.getElementById('streakAlert').style.display = 'none';
+            document.getElementById('streakMotivation').style.display = 'none';
+        } else {
+            showToast('Failed to log session. Try again.', 'error');
+        }
+    } catch (e) {
+        showToast('Network error. Try again.', 'error');
+    }
+
+    btn.disabled = false;
+    btn.innerHTML = '📚 Studied Today';
+}
+
+// ── Streak alert visibility ────────────────────────────────────────────────
+function updateStreakAlert(streakData) {
+    const today = new Date().toISOString().split('T')[0];
+    const alertEl = document.getElementById('streakAlert');
+    const motivEl = document.getElementById('streakMotivation');
+    if (!alertEl || !motivEl) return;
+
+    if (streakData.current_streak > 0 && streakData.last_activity_date !== today) {
+        alertEl.style.display = 'block';
+        motivEl.style.display = 'none';
+    } else if (streakData.current_streak === 0) {
+        alertEl.style.display = 'none';
+        motivEl.style.display = 'block';
+    } else {
+        alertEl.style.display = 'none';
+        motivEl.style.display = 'none';
+    }
+}
+
 // ── Toast helper (replaces alert() calls) ─────────────────────────────────
 function showToast(msg, type = 'info', duration = 3000) {
     let container = document.getElementById('toastContainer');
@@ -4125,7 +4311,8 @@ function showSkeletonCourses(containerId, count = 3) {
   }
 
   function doLeave() {
-    localStorage.clear();
+    localStorage.removeItem('token');
+    localStorage.removeItem('user_id');
     window.location.replace('index.html');
   }
 

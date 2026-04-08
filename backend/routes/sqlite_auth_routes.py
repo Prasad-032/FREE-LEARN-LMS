@@ -4,6 +4,7 @@ import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from models import get_db_connection
+from jwt_utils import generate_token
 from datetime import datetime
 
 sqlite_auth_bp = Blueprint("sqlite_auth", __name__)
@@ -55,9 +56,10 @@ def login():
     conn.close()
 
     if user and check_password_hash(user["password"], password):
+        token = generate_token({"id": user["id"], "name": user["name"], "role": user["role"]})
         return jsonify({
-            "message":"Login successful",
-            "user_id": user["id"],
+            "message": "Login successful",
+            "token": token,
             "name": user["name"],
             "role": user["role"]
         }), 200

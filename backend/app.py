@@ -3,6 +3,9 @@ from flask_cors import CORS
 import sys
 import os
 
+if not os.environ.get("JWT_SECRET_KEY"):
+    raise RuntimeError("JWT_SECRET_KEY environment variable is not set. Refusing to start.")
+
 # Add parent directory to path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -31,6 +34,11 @@ app.register_blueprint(sqlite_streak_bp, url_prefix="/streaks")
 @app.route("/")
 def home():
     return send_from_directory(FRONTEND_DIR, 'landing.html')
+
+@app.route("/profile/<user_id>")
+def public_profile(user_id):
+    from flask import redirect
+    return redirect(f"/profile.html?id={user_id}")
 
 @app.route("/<path:path>")
 def serve_frontend(path):

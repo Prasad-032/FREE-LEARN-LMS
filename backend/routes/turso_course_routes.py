@@ -3,6 +3,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from turso_models import execute
 from datetime import datetime
+from jwt_utils import jwt_required
 
 turso_course_bp = Blueprint("turso_courses", __name__)
 
@@ -11,6 +12,7 @@ def row_to_dict(columns, row):
 
 
 @turso_course_bp.route("/add", methods=["POST"])
+@jwt_required
 def add_course():
     data = request.get_json()
     user_id       = data.get("user_id")
@@ -30,6 +32,7 @@ def add_course():
 
 
 @turso_course_bp.route("/list/<user_id>", methods=["GET"])
+@jwt_required
 def list_courses(user_id):
     result = execute("SELECT * FROM courses WHERE user_id = ?", [str(user_id)])
     courses = [row_to_dict(result.columns, row) for row in result.rows]
@@ -37,6 +40,7 @@ def list_courses(user_id):
 
 
 @turso_course_bp.route("/update-progress", methods=["POST"])
+@jwt_required
 def update_progress():
     data              = request.get_json()
     course_id         = data.get("course_id")
@@ -103,6 +107,7 @@ def update_progress():
 
 
 @turso_course_bp.route("/delete/<int:course_id>", methods=["DELETE"])
+@jwt_required
 def delete_course(course_id):
     result = execute("SELECT id FROM courses WHERE id = ?", [course_id])
     if not result.rows:
@@ -110,3 +115,15 @@ def delete_course(course_id):
 
     execute("DELETE FROM courses WHERE id = ?", [course_id])
     return jsonify({"message": "Course deleted successfully"}), 200
+
+
+# ── Public endpoint (no auth) ─────────────────────────────────────────────────
+@turso_course_bp.route("/public/<user_id>", methods=["GET"])
+def public_courses(user_id):
+    """Returns completed courses for a user — no auth required."""
+    result = execute(
+        "SELECT title, platform FROM courses WHERE user_id = ? AND status = 'Completed'",
+        [str(user_id)]
+    )
+    courses = [{"title": r[0], "platform": r[1]} for r in result.rows]
+    return jsonify(courses), 200

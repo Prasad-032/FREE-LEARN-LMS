@@ -7,6 +7,7 @@ from datetime import datetime, date
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from turso_models import execute
+from jwt_utils import jwt_required
 
 turso_activity_bp = Blueprint("turso_activity", __name__)
 
@@ -20,6 +21,7 @@ def _fmt(secs):
 
 
 @turso_activity_bp.route("/log", methods=["POST"])
+@jwt_required
 def log_activity():
     data             = request.get_json()
     user_id          = data.get("user_id")
@@ -56,6 +58,7 @@ def log_activity():
 
 
 @turso_activity_bp.route("/feed/<user_id>", methods=["GET"])
+@jwt_required
 def get_feed(user_id):
     result = execute("""
         SELECT id, course_id, course_title, action_type,
@@ -85,6 +88,7 @@ def get_feed(user_id):
 
 
 @turso_activity_bp.route("/today/<user_id>", methods=["GET"])
+@jwt_required
 def today_summary(user_id):
     today_str = date.today().isoformat()
     result = execute("""

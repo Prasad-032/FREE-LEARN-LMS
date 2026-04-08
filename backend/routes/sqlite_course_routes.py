@@ -6,9 +6,12 @@ from datetime import datetime
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from models import get_db_connection
 from routes.sqlite_streak_routes import _update_streak
+from jwt_utils import jwt_required
 
 sqlite_course_bp = Blueprint("sqlite_courses", __name__)
+
 @sqlite_course_bp.route("/add", methods=["POST"])
+@jwt_required
 def add_course():
     data = request.get_json()
 
@@ -48,6 +51,7 @@ def add_course():
 
 
 @sqlite_course_bp.route("/list/<user_id>", methods=["GET"])
+@jwt_required
 def list_courses(user_id):
     conn = get_db_connection()
     cursor = conn.cursor()
@@ -62,6 +66,7 @@ def list_courses(user_id):
 
 
 @sqlite_course_bp.route("/update-progress", methods=["POST"])
+@jwt_required
 def update_progress():
     data = request.get_json()
 
@@ -176,6 +181,7 @@ def update_progress():
 
 
 @sqlite_course_bp.route("/delete/<int:course_id>", methods=["DELETE"])
+@jwt_required
 def delete_course(course_id):
     conn = get_db_connection()
     cursor = conn.cursor()
@@ -194,3 +200,18 @@ def delete_course(course_id):
     conn.close()
 
     return jsonify({"message": "Course deleted successfully"}), 200
+
+
+# ── Public endpoint (no auth) ─────────────────────────────────────────────────
+@sqlite_course_bp.route("/public/<user_id>", methods=["GET"])
+def public_courses(user_id):
+    """Returns completed courses for a user — no auth required."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT title, platform FROM courses WHERE user_id = ? AND status = 'Completed'",
+        (str(user_id),)
+    )
+    courses = [{"title": r["title"], "platform": r["platform"]} for r in cursor.fetchall()]
+    conn.close()
+    return jsonify(courses), 200

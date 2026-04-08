@@ -9,6 +9,7 @@ from datetime import datetime, date
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from models import get_db_connection
+from jwt_utils import jwt_required
 
 sqlite_activity_bp = Blueprint("sqlite_activity", __name__)
 
@@ -29,6 +30,7 @@ def _fmt_duration(seconds):
 
 # ── Log a session ─────────────────────────────────────────────────────────────
 @sqlite_activity_bp.route("/log", methods=["POST"])
+@jwt_required
 def log_activity():
     """
     Called when:
@@ -98,6 +100,7 @@ def log_activity():
 
 # ── Get activity feed for a user ──────────────────────────────────────────────
 @sqlite_activity_bp.route("/feed/<user_id>", methods=["GET"])
+@jwt_required
 def get_feed(user_id):
     """
     Returns last 30 activity entries grouped by date.
@@ -142,6 +145,7 @@ def get_feed(user_id):
 
 # ── Today's summary ───────────────────────────────────────────────────────────
 @sqlite_activity_bp.route("/today/<user_id>", methods=["GET"])
+@jwt_required
 def today_summary(user_id):
     """Quick summary for the dashboard stat card."""
     today_str = date.today().isoformat()

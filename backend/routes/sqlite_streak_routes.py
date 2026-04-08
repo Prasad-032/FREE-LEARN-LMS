@@ -8,6 +8,7 @@ from datetime import datetime, date, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from models import get_db_connection
+from jwt_utils import jwt_required
 
 sqlite_streak_bp = Blueprint("sqlite_streak", __name__)
 
@@ -59,6 +60,7 @@ def _update_streak(user_id, conn):
 
 # ── GET streak ────────────────────────────────────────────────────────────────
 @sqlite_streak_bp.route("/<user_id>", methods=["GET"])
+@jwt_required
 def get_streak(user_id):
     conn   = get_db_connection()
     cursor = conn.cursor()
@@ -90,4 +92,39 @@ def get_streak(user_id):
     return jsonify({
         "current_streak": 0, "longest_streak": 0,
         "last_activity_date": None, "total_hours": total_hrs
+    }), 200
+
+
+# ── Public endpoint (no auth) ─────────────────────────────────────────────────
+@sqlite_streak_bp.route("/public/<user_id>", methods=["GET"])
+def public_streak(user_id):
+    """Returns public streak + hours + name — no auth required."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT name FROM users WHERE id = ?", (str(user_id),))
+    user_row = cursor.fetchone()
+    name = user_row["name"] if user_row else ""
+
+    cursor.execute(
+        "SELECT current_streak, longest_streak, last_activity_date FROM streaks WHERE user_id = ?",
+        (str(user_id),)
+    )
+    streak_row = cursor.fetchone()
+
+    cursor.execute(
+        "SELECT COALESCE(SUM(duration_seconds), 0) as total FROM activity_log WHERE user_id = ?",
+        (str(user_id),)
+    )
+    hrs_row = cursor.fetchone()
+    conn.close()
+
+    total_hrs = round((hrs_row["total"] if hrs_row else 0) / 3600, 1)
+
+    return jsonify({
+        "name":             name,
+        "current_streak":   streak_row["current_streak"] if streak_row else 0,
+        "longest_streak":   streak_row["longest_streak"] if streak_row else 0,
+        "last_activity_date": streak_row["last_activity_date"] if streak_row else None,
+        "total_hours":      total_hrs
     }), 200

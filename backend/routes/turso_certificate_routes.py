@@ -11,6 +11,7 @@ from werkzeug.utils import secure_filename
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from turso_models import execute
+from jwt_utils import jwt_required
 
 turso_certificate_bp = Blueprint("turso_certificates", __name__)
 
@@ -38,6 +39,7 @@ _ensure_file_data_column()
 
 # ── Upload ────────────────────────────────────────────────────────────────────
 @turso_certificate_bp.route("/add", methods=["POST"])
+@jwt_required
 def add_certificate():
     user_id = request.form.get("user_id")
     name    = request.form.get("name")
@@ -82,6 +84,7 @@ def add_certificate():
 
 # ── List ──────────────────────────────────────────────────────────────────────
 @turso_certificate_bp.route("/list/<user_id>", methods=["GET"])
+@jwt_required
 def list_certificates(user_id):
     # Never return file_data in the list — it's large and not needed here
     result = execute(
@@ -97,6 +100,7 @@ def list_certificates(user_id):
 
 # ── View / Download ───────────────────────────────────────────────────────────
 @turso_certificate_bp.route("/download/<int:certificate_id>", methods=["GET"])
+@jwt_required
 def download_certificate(certificate_id):
     result = execute(
         "SELECT name, file_data FROM certificates WHERE id = ?",
@@ -131,6 +135,7 @@ def download_certificate(certificate_id):
 
 # ── Delete ────────────────────────────────────────────────────────────────────
 @turso_certificate_bp.route("/delete/<int:certificate_id>", methods=["DELETE"])
+@jwt_required
 def delete_certificate(certificate_id):
     result = execute(
         "SELECT id FROM certificates WHERE id = ?",
@@ -141,3 +146,15 @@ def delete_certificate(certificate_id):
 
     execute("DELETE FROM certificates WHERE id = ?", [certificate_id])
     return jsonify({"message": "Certificate deleted successfully"}), 200
+
+
+# ── Public endpoint (no auth) ─────────────────────────────────────────────────
+@turso_certificate_bp.route("/public/<user_id>", methods=["GET"])
+def public_certificates(user_id):
+    """Returns certificate names and domains only — no auth, no file data."""
+    result = execute(
+        "SELECT name, domain FROM certificates WHERE user_id = ? ORDER BY uploaded_at DESC",
+        [str(user_id)]
+    )
+    certs = [{"name": r[0], "domain": r[1]} for r in result.rows]
+    return jsonify(certs), 200

@@ -6,6 +6,7 @@ from werkzeug.utils import secure_filename
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from models import get_db_connection
+from jwt_utils import jwt_required
 
 sqlite_certificate_bp = Blueprint("sqlite_certificates", __name__)
 
@@ -19,6 +20,7 @@ def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
 @sqlite_certificate_bp.route("/add", methods=["POST"])
+@jwt_required
 def add_certificate():
     user_id = request.form.get("user_id")
     name = request.form.get("name")
@@ -72,6 +74,7 @@ def add_certificate():
 
 
 @sqlite_certificate_bp.route("/list/<user_id>", methods=["GET"])
+@jwt_required
 def list_certificates(user_id):
     print(f"[CERTIFICATE LIST] Fetching certificates for user_id={user_id}")
     
@@ -91,6 +94,7 @@ def list_certificates(user_id):
 
 
 @sqlite_certificate_bp.route("/download/<int:certificate_id>", methods=["GET"])
+@jwt_required
 def download_certificate(certificate_id):
     conn = get_db_connection()
     cursor = conn.cursor()
@@ -118,6 +122,7 @@ def download_certificate(certificate_id):
 
 
 @sqlite_certificate_bp.route("/delete/<int:certificate_id>", methods=["DELETE"])
+@jwt_required
 def delete_certificate(certificate_id):
     conn = get_db_connection()
     cursor = conn.cursor()
@@ -147,3 +152,18 @@ def delete_certificate(certificate_id):
             print(f"Error deleting file: {e}")
     
     return jsonify({"message": "Certificate deleted successfully"}), 200
+
+
+# ── Public endpoint (no auth) ─────────────────────────────────────────────────
+@sqlite_certificate_bp.route("/public/<user_id>", methods=["GET"])
+def public_certificates(user_id):
+    """Returns certificate names and domains only — no auth, no file data."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT name, domain FROM certificates WHERE user_id = ? ORDER BY uploaded_at DESC",
+        (str(user_id),)
+    )
+    certs = [{"name": r["name"], "domain": r["domain"]} for r in cursor.fetchall()]
+    conn.close()
+    return jsonify(certs), 200
