@@ -86,11 +86,10 @@ def create_tables():
             created_at TEXT
         )""",
         """CREATE TABLE IF NOT EXISTS streaks (
-            user_id INTEGER PRIMARY KEY,
+            user_id TEXT PRIMARY KEY,
             current_streak INTEGER DEFAULT 0,
             longest_streak INTEGER DEFAULT 0,
-            last_activity_date TEXT,
-            FOREIGN KEY (user_id) REFERENCES users (id)
+            last_activity_date TEXT
         )""",
         """CREATE TABLE IF NOT EXISTS certificates (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -122,4 +121,14 @@ def create_tables():
     ]
 
     execute_many(statements)
+
+    # ── Migration: ensure streaks.user_id is TEXT (Firebase UIDs are strings) ──
+    try:
+        execute("CREATE TABLE IF NOT EXISTS streaks_new (user_id TEXT PRIMARY KEY, current_streak INTEGER DEFAULT 0, longest_streak INTEGER DEFAULT 0, last_activity_date TEXT)")
+        execute("INSERT OR IGNORE INTO streaks_new SELECT CAST(user_id AS TEXT), current_streak, longest_streak, last_activity_date FROM streaks")
+        execute("DROP TABLE IF EXISTS streaks")
+        execute("ALTER TABLE streaks_new RENAME TO streaks")
+    except Exception as e:
+        print(f"Streak migration note: {e}")
+
     print("Turso tables created successfully!")
