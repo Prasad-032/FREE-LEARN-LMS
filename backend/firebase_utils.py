@@ -5,20 +5,25 @@ Set env var: FIREBASE_CREDENTIALS_JSON = contents of your service account JSON
 """
 import os
 import json
-import firebase_admin
-from firebase_admin import credentials, auth as firebase_auth
 from functools import wraps
 from flask import request, jsonify, g
 
 _initialized = False
 
+try:
+    import firebase_admin
+    from firebase_admin import credentials, auth as firebase_auth
+    FIREBASE_AVAILABLE = True
+except ImportError:
+    FIREBASE_AVAILABLE = False
+
 def _init():
     global _initialized
-    if _initialized:
+    if _initialized or not FIREBASE_AVAILABLE:
         return
     cred_json = os.environ.get("FIREBASE_CREDENTIALS_JSON")
     if not cred_json:
-        raise RuntimeError("FIREBASE_CREDENTIALS_JSON environment variable not set.")
+        return
     cred_dict = json.loads(cred_json)
     cred = credentials.Certificate(cred_dict)
     firebase_admin.initialize_app(cred)
