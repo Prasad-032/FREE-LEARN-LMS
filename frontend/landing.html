@@ -67,6 +67,31 @@ nav.scrolled{box-shadow:0 1px 12px rgba(0,0,0,.07)}
     linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
   background-size:60px 60px;z-index:0}
 
+/* Floating education icons */
+.edu-float{position:absolute;z-index:1;opacity:0;animation:edu-rise 12s ease-in-out infinite}
+.edu-float svg{filter:drop-shadow(0 0 8px rgba(255,255,255,.15))}
+@keyframes edu-rise{
+  0%{opacity:0;transform:translateY(20px) rotate(0deg)}
+  10%{opacity:.55}
+  80%{opacity:.45}
+  100%{opacity:0;transform:translateY(-80px) rotate(15deg)}
+}
+.ef1{left:6%;top:20%;animation-delay:0s;animation-duration:11s}
+.ef2{left:14%;top:60%;animation-delay:2s;animation-duration:13s}
+.ef3{left:82%;top:15%;animation-delay:1s;animation-duration:10s}
+.ef4{left:88%;top:55%;animation-delay:3.5s;animation-duration:14s}
+.ef5{left:50%;top:75%;animation-delay:5s;animation-duration:12s}
+.ef6{left:30%;top:10%;animation-delay:4s;animation-duration:9s}
+.ef7{left:70%;top:70%;animation-delay:6s;animation-duration:11s}
+.ef8{left:22%;top:40%;animation-delay:7s;animation-duration:13s}
+
+/* Dot constellation */
+.hero-dots{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-dots::before{content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(255,255,255,.12) 1px,transparent 1px);
+  background-size:40px 40px;animation:dots-drift 20s linear infinite}
+@keyframes dots-drift{0%{background-position:0 0}100%{background-position:40px 40px}}
+
 .hero-content{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:780px}
 .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);
   border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:6px 16px;
@@ -241,6 +266,84 @@ footer{background:#111827;padding:48px;color:rgba(255,255,255,.5)}
   <div class="hero-orb hero-orb-2"></div>
   <div class="hero-orb hero-orb-3"></div>
   <div class="hero-grid"></div>
+  <div class="hero-dots"></div>
+
+  <!-- Floating education icons -->
+  <!-- Book -->
+  <div class="edu-float ef1">
+    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="6" width="24" height="32" rx="3" fill="rgba(99,102,241,0.6)" stroke="rgba(165,180,252,0.7)" stroke-width="1.5"/>
+      <rect x="10" y="6" width="4" height="32" fill="rgba(67,24,255,0.5)"/>
+      <line x1="14" y1="14" x2="26" y2="14" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="14" y1="19" x2="26" y2="19" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="14" y1="24" x2="22" y2="24" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <!-- Graduation cap -->
+  <div class="edu-float ef2">
+    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="24,8 44,18 24,28 4,18" fill="rgba(16,185,129,0.55)" stroke="rgba(110,231,183,0.7)" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M12 22v10c0 4 6 8 12 8s12-4 12-8V22" fill="rgba(16,185,129,0.3)" stroke="rgba(110,231,183,0.6)" stroke-width="1.5"/>
+      <line x1="44" y1="18" x2="44" y2="30" stroke="rgba(110,231,183,0.7)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="44" cy="31" r="2" fill="rgba(110,231,183,0.8)"/>
+    </svg>
+  </div>
+  <!-- Pencil -->
+  <div class="edu-float ef3">
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="17" y="4" width="8" height="28" rx="2" transform="rotate(15 17 4)" fill="rgba(251,191,36,0.55)" stroke="rgba(253,230,138,0.7)" stroke-width="1.5"/>
+      <polygon points="20,34 24,34 22,40" fill="rgba(253,230,138,0.8)"/>
+      <rect x="17" y="4" width="8" height="5" rx="2" transform="rotate(15 17 4)" fill="rgba(239,68,68,0.6)"/>
+    </svg>
+  </div>
+  <!-- Lightbulb -->
+  <div class="edu-float ef4">
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 6C13.4 6 8 11.4 8 18c0 4.2 2.1 7.9 5.3 10.2V32h13.4v-3.8C29.9 25.9 32 22.2 32 18c0-6.6-5.4-12-12-12z" fill="rgba(251,191,36,0.45)" stroke="rgba(253,230,138,0.7)" stroke-width="1.5"/>
+      <rect x="14" y="32" width="12" height="3" rx="1.5" fill="rgba(253,230,138,0.6)"/>
+      <line x1="20" y1="6" x2="20" y2="2" stroke="rgba(253,230,138,0.7)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="32" y1="18" x2="36" y2="18" stroke="rgba(253,230,138,0.7)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="8" y1="18" x2="4" y2="18" stroke="rgba(253,230,138,0.7)" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <!-- Certificate / scroll -->
+  <div class="edu-float ef5">
+    <svg width="46" height="46" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="8" width="34" height="26" rx="3" fill="rgba(139,92,246,0.45)" stroke="rgba(196,181,253,0.7)" stroke-width="1.5"/>
+      <line x1="12" y1="16" x2="34" y2="16" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="12" y1="21" x2="34" y2="21" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="12" y1="26" x2="24" y2="26" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="34" cy="34" r="7" fill="rgba(16,185,129,0.6)" stroke="rgba(110,231,183,0.8)" stroke-width="1.5"/>
+      <polyline points="30,34 33,37 38,31" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>
+  </div>
+  <!-- Atom / science -->
+  <div class="edu-float ef6">
+    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="22" cy="22" rx="18" ry="7" stroke="rgba(99,102,241,0.6)" stroke-width="1.5" fill="none"/>
+      <ellipse cx="22" cy="22" rx="18" ry="7" stroke="rgba(99,102,241,0.6)" stroke-width="1.5" fill="none" transform="rotate(60 22 22)"/>
+      <ellipse cx="22" cy="22" rx="18" ry="7" stroke="rgba(99,102,241,0.6)" stroke-width="1.5" fill="none" transform="rotate(120 22 22)"/>
+      <circle cx="22" cy="22" r="3" fill="rgba(165,180,252,0.8)"/>
+    </svg>
+  </div>
+  <!-- Open book -->
+  <div class="edu-float ef7">
+    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M24 12 C18 10 8 10 6 12 L6 38 C8 36 18 36 24 38" fill="rgba(59,130,246,0.4)" stroke="rgba(147,197,253,0.7)" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M24 12 C30 10 40 10 42 12 L42 38 C40 36 30 36 24 38" fill="rgba(59,130,246,0.4)" stroke="rgba(147,197,253,0.7)" stroke-width="1.5" stroke-linejoin="round"/>
+      <line x1="24" y1="12" x2="24" y2="38" stroke="rgba(147,197,253,0.6)" stroke-width="1.5"/>
+      <line x1="10" y1="18" x2="20" y2="18" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="10" y1="23" x2="20" y2="23" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="28" y1="18" x2="38" y2="18" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="28" y1="23" x2="38" y2="23" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <!-- Star / achievement -->
+  <div class="edu-float ef8">
+    <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="19,3 23,14 35,14 25,21 29,33 19,26 9,33 13,21 3,14 15,14" fill="rgba(251,191,36,0.5)" stroke="rgba(253,230,138,0.75)" stroke-width="1.5" stroke-linejoin="round"/>
+    </svg>
+  </div>
 
   <div class="hero-content">
     <div class="hero-tag"><span></span> Free · Open Source · No Content Hosting</div>
