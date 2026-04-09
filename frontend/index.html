@@ -672,30 +672,11 @@
     </div>
 
     <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
     <script>
-        // Dark Mode Toggle
-        function toggleDarkMode() {
-            document.body.classList.toggle('dark-mode');
-            const isDark = document.body.classList.contains('dark-mode');
-            
-            // Update button text and icon
-            document.getElementById('modeIcon').textContent = isDark ? '☀️' : '🌙';
-            document.getElementById('modeText').textContent = isDark ? 'Light Mode' : 'Dark Mode';
-            
-            // Save preference
-            localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
-        }
-        
-        // Load dark mode preference
-        window.addEventListener('DOMContentLoaded', function() {
-            const darkMode = localStorage.getItem('darkMode');
-            if (darkMode === 'enabled') {
-                document.body.classList.add('dark-mode');
-                document.getElementById('modeIcon').textContent = '☀️';
-                document.getElementById('modeText').textContent = 'Light Mode';
-            }
-        });
-        
+        // Init dark mode from saved preference
+        initDarkMode();
+
         // Admin Modal Functions
         function openAdminModal(event) {
             event.preventDefault();
@@ -827,6 +808,5 @@
 
 </main>
 <footer role="contentinfo"></footer>
-<script src="js/utils.js"></script>
 </body>
 </html>
