@@ -109,14 +109,22 @@ function toggleDarkMode() {
   const body = document.body;
   const isDark = body.classList.toggle('dark-mode');
 
-  // Update all dark mode toggles
+  // Update all dark mode toggles (fixed button style)
   document.querySelectorAll('.dark-mode-toggle').forEach(btn => {
-    const icon = btn.querySelector('#modeIcon');
-    const text = btn.querySelector('#modeText');
-
+    const icon = btn.querySelector('#modeIcon') || btn.querySelector('[id="modeIcon"]');
+    const text = btn.querySelector('#modeText') || btn.querySelector('[id="modeText"]');
     btn.setAttribute('aria-pressed', isDark);
-    if (icon) icon.textContent = isDark ? '\u2600' : '\u263D'; // Sun or Moon
+    if (icon) icon.textContent = isDark ? '\u2600' : '\u263D';
     if (text) text.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+  });
+
+  // Update nav-style toggle (landing page)
+  document.querySelectorAll('.nav-dm-toggle').forEach(btn => {
+    const icon = btn.querySelector('#modeIcon') || btn.querySelector('span:first-child');
+    const text = btn.querySelector('#modeText') || btn.querySelector('span:last-child');
+    btn.setAttribute('aria-pressed', isDark);
+    if (icon) icon.textContent = isDark ? '\u2600' : '\u263D';
+    if (text && text !== icon) text.textContent = isDark ? 'Light' : 'Dark';
   });
 
   // Save preference
@@ -134,13 +142,22 @@ function initDarkMode() {
     document.body.classList.add('dark-mode');
   }
 
-  // Set initial aria-pressed state
+  // Set initial state on fixed toggle buttons
   document.querySelectorAll('.dark-mode-toggle').forEach(btn => {
     btn.setAttribute('aria-pressed', isDark);
     const icon = btn.querySelector('#modeIcon');
     const text = btn.querySelector('#modeText');
     if (icon) icon.textContent = isDark ? '\u2600' : '\u263D';
     if (text) text.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+  });
+
+  // Set initial state on nav-style toggle
+  document.querySelectorAll('.nav-dm-toggle').forEach(btn => {
+    btn.setAttribute('aria-pressed', isDark);
+    const icon = btn.querySelector('#modeIcon') || btn.querySelector('span:first-child');
+    const text = btn.querySelector('#modeText') || btn.querySelector('span:last-child');
+    if (icon) icon.textContent = isDark ? '\u2600' : '\u263D';
+    if (text && text !== icon) text.textContent = isDark ? 'Light' : 'Dark';
   });
 }
 

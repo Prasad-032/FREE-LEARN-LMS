@@ -2073,11 +2073,6 @@
             </div>
             <!-- Avatar → Settings -->
             <div class="user-avatar" id="userAvatar" onclick="switchMainTab('settings', event)" title="Go to Settings">U</div>
-            <!-- Dark mode toggle -->
-            <button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-pressed="false" aria-label="Toggle dark mode" style="position:relative;top:auto;right:auto;">
-              <span id="modeIcon">☽</span>
-              <span id="modeText">Dark</span>
-            </button>
         </div>
         </div>
     </header>
@@ -2667,6 +2662,14 @@
     <script>
         // Init dark mode immediately
         if (typeof initDarkMode === 'function') initDarkMode();
+
+        // Sync theme card with saved preference
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || (Storage.get('darkMode') === 'enabled' ? 'dark' : 'light');
+            document.querySelectorAll('.theme-option').forEach(opt => opt.classList.remove('active'));
+            const activeCard = document.querySelector(`.theme-option[onclick*="${savedTheme}"]`);
+            if (activeCard) activeCard.classList.add('active');
+        });
 
         // Get user info from localStorage
         const userId = getUserIdFromToken();
@@ -3850,13 +3853,15 @@
             // Store theme preference
             localStorage.setItem('theme', theme);
             
-            // Apply theme (you can implement dark mode here)
+            // Apply theme
             if (theme === 'dark') {
-                // document.body.classList.add('dark-mode');
-                alert('Dark mode coming soon!');
+                document.body.classList.add('dark-mode');
+                Storage.set('darkMode', 'enabled');
             } else {
-                // document.body.classList.remove('dark-mode');
+                document.body.classList.remove('dark-mode');
+                Storage.set('darkMode', 'disabled');
             }
+            showToast(theme === 'dark' ? '🌙 Dark mode enabled' : '☀️ Light mode enabled', 'success', 2000);
         }
 
         function handleLogout() {

@@ -315,13 +315,13 @@ textarea:focus-visible,
   background: rgba(255,255,255,0.25);
   transform: translateY(-1px);
 }
-/* On light backgrounds */
-.dm-light .dark-mode-toggle {
+/* On light backgrounds — apply directly to the button */
+.dark-mode-toggle.dm-light {
   background: rgba(0,0,0,0.06);
   border-color: rgba(0,0,0,0.12);
   color: #374151;
 }
-.dm-light .dark-mode-toggle:hover {
+.dark-mode-toggle.dm-light:hover {
   background: rgba(0,0,0,0.1);
 }
 
