@@ -1,27 +1,22 @@
 """
-Turso (libSQL) database connection and table creation.
-Uses libsql-client which connects over HTTP - no Rust/native driver needed.
+Turso (libSQL) database — clean schema with Firebase UID as TEXT user_id.
 """
 import os
 import asyncio
 import libsql_client
 
-# Read from environment variables — set these in Render dashboard
 TURSO_URL   = os.environ.get("TURSO_DATABASE_URL", "")
 TURSO_TOKEN = os.environ.get("TURSO_AUTH_TOKEN", "")
 
 if not TURSO_URL or not TURSO_TOKEN:
     raise RuntimeError(
-        "TURSO_DATABASE_URL and TURSO_AUTH_TOKEN must be set as environment variables. "
-        "Set them in your Render dashboard under Environment."
+        "TURSO_DATABASE_URL and TURSO_AUTH_TOKEN must be set as environment variables."
     )
 
-# libsql-client requires https:// not libsql://
 _url = TURSO_URL.replace("libsql://", "https://")
 
 
 def run_async(coro):
-    """Run an async coroutine synchronously."""
     try:
         loop = asyncio.get_event_loop()
         if loop.is_closed():
@@ -35,19 +30,13 @@ def run_async(coro):
 
 
 def execute(sql, args=None):
-    """Execute a single SQL statement and return results."""
     async def _exec():
         async with libsql_client.create_client(url=_url, auth_token=TURSO_TOKEN) as client:
-            if args:
-                result = await client.execute(sql, args)
-            else:
-                result = await client.execute(sql)
-            return result
+            return await client.execute(sql, args or [])
     return run_async(_exec())
 
 
 def execute_many(statements):
-    """Execute multiple SQL statements in a batch (list of (sql, args) tuples)."""
     async def _exec():
         async with libsql_client.create_client(url=_url, auth_token=TURSO_TOKEN) as client:
             stmts = []
@@ -56,79 +45,77 @@ def execute_many(statements):
                     stmts.append(libsql_client.Statement(item[0], item[1] if len(item) > 1 else []))
                 else:
                     stmts.append(libsql_client.Statement(item))
-            results = await client.batch(stmts)
-            return results
+            return await client.batch(stmts)
     return run_async(_exec())
 
 
 def create_tables():
-    """Create all required tables in Turso if they don't exist."""
-    print("Creating tables in Turso...")
-
-    statements = [
-        """CREATE TABLE IF NOT EXISTS users (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT NOT NULL,
-            email TEXT UNIQUE NOT NULL,
-            password TEXT NOT NULL,
-            role TEXT DEFAULT 'user',
-            created_at TEXT
-        )""",
+    """Create all tables. user_id is TEXT (Firebase UID) everywhere."""
+    print("Creating Turso tables...")
+    execute_many([
+        # Courses — keyed by Firebase UID
         """CREATE TABLE IF NOT EXISTS courses (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_id TEXT,
-            title TEXT,
-            platform TEXT,
-            link TEXT,
-            total_lessons INTEGER,
+            id               INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id          TEXT NOT NULL,
+            title            TEXT,
+            platform         TEXT,
+            link             TEXT,
+            total_lessons    INTEGER DEFAULT 1,
             completed_lessons INTEGER DEFAULT 0,
-            status TEXT,
-            created_at TEXT
+            status           TEXT DEFAULT 'Not Started',
+            created_at       TEXT
         )""",
+        # Streaks — keyed by Firebase UID
         """CREATE TABLE IF NOT EXISTS streaks (
-            user_id TEXT PRIMARY KEY,
-            current_streak INTEGER DEFAULT 0,
-            longest_streak INTEGER DEFAULT 0,
+            user_id          TEXT PRIMARY KEY,
+            current_streak   INTEGER DEFAULT 0,
+            longest_streak   INTEGER DEFAULT 0,
             last_activity_date TEXT
         )""",
+        # Certificates — keyed by Firebase UID
         """CREATE TABLE IF NOT EXISTS certificates (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_id TEXT,
-            name TEXT NOT NULL,
-            domain TEXT NOT NULL,
-            file_path TEXT NOT NULL,
-            file_data TEXT,
-            uploaded_at TEXT,
-            FOREIGN KEY (user_id) REFERENCES users (id)
+            id          INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id     TEXT NOT NULL,
+            name        TEXT NOT NULL,
+            domain      TEXT NOT NULL,
+            file_path   TEXT NOT NULL,
+            file_data   TEXT,
+            uploaded_at TEXT
         )""",
+        # Activity log — keyed by Firebase UID
         """CREATE TABLE IF NOT EXISTS activity_log (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_id TEXT NOT NULL,
-            course_id INTEGER,
-            course_title TEXT,
-            action_type TEXT NOT NULL,
+            id               INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id          TEXT NOT NULL,
+            course_id        INTEGER,
+            course_title     TEXT,
+            action_type      TEXT NOT NULL,
             duration_seconds INTEGER DEFAULT 0,
-            description TEXT,
-            timestamp TEXT
+            description      TEXT,
+            timestamp        TEXT
         )""",
-        """CREATE TABLE IF NOT EXISTS password_reset_tokens (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_id INTEGER NOT NULL,
-            token TEXT UNIQUE NOT NULL,
-            expires_at TEXT NOT NULL,
-            used INTEGER DEFAULT 0
+        # User profiles — optional display name / email cache
+        """CREATE TABLE IF NOT EXISTS user_profiles (
+            uid         TEXT PRIMARY KEY,
+            name        TEXT,
+            email       TEXT,
+            created_at  TEXT
         )""",
-    ]
+    ])
+    print("Turso tables ready.")
 
-    execute_many(statements)
 
-    # ── Migration: ensure streaks.user_id is TEXT (Firebase UIDs are strings) ──
-    try:
-        execute("CREATE TABLE IF NOT EXISTS streaks_new (user_id TEXT PRIMARY KEY, current_streak INTEGER DEFAULT 0, longest_streak INTEGER DEFAULT 0, last_activity_date TEXT)")
-        execute("INSERT OR IGNORE INTO streaks_new SELECT CAST(user_id AS TEXT), current_streak, longest_streak, last_activity_date FROM streaks")
-        execute("DROP TABLE IF EXISTS streaks")
-        execute("ALTER TABLE streaks_new RENAME TO streaks")
-    except Exception as e:
-        print(f"Streak migration note: {e}")
-
-    print("Turso tables created successfully!")
+def reset_tables():
+    """Drop all tables and recreate. USE WITH CAUTION."""
+    print("Dropping all tables...")
+    execute_many([
+        "DROP TABLE IF EXISTS courses",
+        "DROP TABLE IF EXISTS streaks",
+        "DROP TABLE IF EXISTS certificates",
+        "DROP TABLE IF EXISTS activity_log",
+        "DROP TABLE IF EXISTS user_profiles",
+        "DROP TABLE IF EXISTS password_reset_tokens",
+        "DROP TABLE IF EXISTS users",
+        "DROP TABLE IF EXISTS streaks_new",
+    ])
+    create_tables()
+    print("All tables reset.")

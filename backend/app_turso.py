@@ -22,6 +22,9 @@ FRONTEND_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__fi
 app = Flask(__name__, static_folder=FRONTEND_DIR, static_url_path='')
 CORS(app)
 
+# Ensure tables exist on every startup (safe — uses CREATE IF NOT EXISTS)
+create_tables()
+
 # ── Rate limiting ──────────────────────────────────────────────────────────────
 limiter = Limiter(
     get_remote_address,

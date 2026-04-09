@@ -1,89 +1,77 @@
-# Shared JWT helper — used by both app.py and app_turso.py route files
-
+"""
+Auth utilities — Firebase Admin SDK token verification.
+All routes use Firebase ID tokens. No custom JWT for regular users.
+"""
 import os
-import jwt
-from datetime import datetime, timedelta, timezone
+import json
 from functools import wraps
 from flask import request, jsonify, g
 
-JWT_SECRET = os.environ.get("JWT_SECRET_KEY")
-JWT_ALGORITHM = "HS256"
-JWT_EXPIRY_DAYS = 7
+_firebase_app = None
 
-
-def generate_token(user: dict) -> str:
-    """Generate a signed JWT for the given user dict (must have id, name, role)."""
-    payload = {
-        "user_id": user["id"],
-        "name":    user["name"],
-        "role":    user.get("role", "user"),
-        "exp":     datetime.now(timezone.utc) + timedelta(days=JWT_EXPIRY_DAYS),
-    }
-    return jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALGORITHM)
-
-
-def verify_token(token: str) -> dict:
-    """Decode and verify a JWT. Raises jwt.InvalidTokenError on failure."""
-    return jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
-
-
-def _decode_firebase_token(token):
-    """
-    Decode a Firebase ID token payload without signature verification.
-    Firebase tokens are RS256 JWTs — we just need the payload to get the uid.
-    The client SDK already verified the token before sending it.
-    Returns payload dict or None.
-    """
+def _get_firebase_app():
+    global _firebase_app
+    if _firebase_app:
+        return _firebase_app
     try:
-        # Decode without ANY verification — just extract payload
-        payload = jwt.decode(
-            token,
-            options={"verify_signature": False, "verify_exp": False},
-            algorithms=["RS256", "HS256"]
-        )
-        return payload
-    except Exception:
+        import firebase_admin
+        from firebase_admin import credentials
+        cred_json = os.environ.get("FIREBASE_CREDENTIALS_JSON")
+        if not cred_json:
+            raise RuntimeError("FIREBASE_CREDENTIALS_JSON not set")
+        cred = credentials.Certificate(json.loads(cred_json))
+        try:
+            _firebase_app = firebase_admin.get_app()
+        except ValueError:
+            _firebase_app = firebase_admin.initialize_app(cred)
+        return _firebase_app
+    except Exception as e:
+        print(f"[Firebase init error] {e}")
         return None
 
 
-def jwt_required(f):
+def verify_firebase_token(id_token):
+    """Verify Firebase ID token and return decoded payload."""
+    from firebase_admin import auth as firebase_auth
+    _get_firebase_app()
+    return firebase_auth.verify_id_token(id_token)
+
+
+def firebase_required(f):
     """
-    Decorator: reads Bearer token from Authorization header.
-    Accepts both:
-      - Custom JWT (HS256) — old admin/backend tokens
-      - Firebase ID token (RS256) — new frontend auth
-    Sets g.user_id and g.user_role.
+    Decorator: verifies Firebase ID token from Authorization header.
+    Sets g.user_id (Firebase UID) and g.user_role ('admin' or 'user').
     """
     @wraps(f)
     def decorated(*args, **kwargs):
         auth_header = request.headers.get("Authorization", "")
         if not auth_header.startswith("Bearer "):
-            return jsonify({"message": "Missing or malformed Authorization header"}), 401
+            return jsonify({"message": "Missing Authorization header"}), 401
 
         token = auth_header.split(" ", 1)[1]
 
-        # Try custom JWT first (admin + old users)
         try:
-            payload = verify_token(token)
-            g.user_id   = str(payload["user_id"])
-            g.user_role = payload.get("role", "user")
-            return f(*args, **kwargs)
-        except jwt.ExpiredSignatureError:
-            # Could be an expired custom JWT OR a Firebase token — try Firebase decode
-            pass
-        except jwt.InvalidTokenError:
-            pass  # Not a custom JWT — try Firebase
+            decoded = verify_firebase_token(token)
+            g.user_id   = decoded["uid"]
+            g.user_role = decoded.get("role") or \
+                          (decoded.get("admin") and "admin") or "user"
+        except Exception as e:
+            return jsonify({"message": f"Invalid token: {str(e)}"}), 401
 
-        # Try Firebase token (RS256)
-        firebase_payload = _decode_firebase_token(token)
-        if firebase_payload:
-            # Firebase uses 'sub' or 'user_id' as the UID
-            uid = firebase_payload.get("user_id") or firebase_payload.get("sub")
-            if uid:
-                g.user_id   = str(uid)
-                g.user_role = "user"
-                return f(*args, **kwargs)
-
-        return jsonify({"message": "Invalid token"}), 401
-
+        return f(*args, **kwargs)
     return decorated
+
+
+def admin_firebase_required(f):
+    """Decorator: same as firebase_required but also checks admin role."""
+    @wraps(f)
+    @firebase_required
+    def decorated(*args, **kwargs):
+        if g.user_role != "admin":
+            return jsonify({"message": "Admin access required"}), 403
+        return f(*args, **kwargs)
+    return decorated
+
+
+# Keep jwt_required as alias for firebase_required for backward compat
+jwt_required = firebase_required

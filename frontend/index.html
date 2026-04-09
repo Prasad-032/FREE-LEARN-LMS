@@ -638,41 +638,6 @@
                     &nbsp;·&nbsp;
                     <a href="landing.html" style="color:#999;font-size:0.9em">← Back to Home</a>
                 </p>
-
-                <div class="admin-link">
-                    <a href="#" onclick="openAdminModal(event)">
-                        <span>🔐</span> Super Admin Access
-                    </a>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div class="admin-modal" id="adminModal">
-        <div class="admin-modal-content">
-            <div class="admin-modal-header">
-                <h2 class="admin-modal-title">
-                    <span>🔐</span> Super Admin
-                </h2>
-                <button class="admin-close-btn" onclick="closeAdminModal()">×</button>
-            </div>
-            
-            <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
-                <div class="form-group">
-                    <label for="adminEmail">Admin Email</label>
-                    <input type="email" id="adminEmail" placeholder="Enter admin email" required />
-                </div>
-                
-                <div class="form-group">
-                    <label for="adminPassword">Admin Password</label>
-                    <input type="password" id="adminPassword" placeholder="Enter admin password" required />
-                </div>
-                
-                <button type="submit" class="login-btn">
-                    <span style="position: relative; z-index: 1;">Login as Admin</span>
-                </button>
-                
-                <div id="adminMsg" class="message"></div>
             </form>
         </div>
     </div>
@@ -686,60 +651,6 @@
         } from './js/firebase-config.js';
 
         initDarkMode();
-
-        // Admin Modal Functions
-        function openAdminModal(event) {
-            event.preventDefault();
-            document.getElementById('adminModal').classList.add('active');
-        }
-        function closeAdminModal() {
-            document.getElementById('adminModal').classList.remove('active');
-            document.getElementById('adminLoginForm').reset();
-            const m = document.getElementById('adminMsg');
-            m.className = 'message'; m.style.display = 'none';
-        }
-        document.getElementById('adminModal').addEventListener('click', function(e) {
-            if (e.target === this) closeAdminModal();
-        });
-        // Expose to inline onclick
-        window.openAdminModal  = openAdminModal;
-        window.closeAdminModal = closeAdminModal;
-
-        // Admin login still uses backend (admin accounts not in Firebase)
-        window.handleAdminLogin = function(event) {
-            event.preventDefault();
-            const email    = document.getElementById('adminEmail').value;
-            const password = document.getElementById('adminPassword').value;
-            const msg      = document.getElementById('adminMsg');
-            msg.className = 'message'; msg.style.display = 'none';
-
-            fetch(`${API_BASE_URL}/admin/login`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, password })
-            })
-            .then(r => r.json())
-            .then(data => {
-                if (data.success) {
-                    localStorage.setItem('user_id',      data.admin_id);
-                    localStorage.setItem('token',        data.token || '');
-                    localStorage.setItem('user_name',    data.name);
-                    localStorage.setItem('user_email',   data.email);
-                    localStorage.setItem('user_role',    data.role);
-                    localStorage.setItem('auth_provider','admin');
-                    msg.textContent = 'Admin login successful! Redirecting...';
-                    msg.className = 'message success'; msg.style.display = 'block';
-                    setTimeout(() => window.location.href = 'admin-dashboard.html', 1000);
-                } else {
-                    msg.textContent = data.error || 'Invalid admin credentials';
-                    msg.className = 'message error'; msg.style.display = 'block';
-                }
-            })
-            .catch(() => {
-                msg.textContent = 'Error connecting to server.';
-                msg.className = 'message error'; msg.style.display = 'block';
-            });
-        };
 
         // ── Firebase Login ──
         window.handleLogin = async function(event) {
@@ -755,26 +666,41 @@
             try {
                 const cred  = await signInWithEmailAndPassword(auth, email, password);
                 const user  = cred.user;
-                const token = await user.getIdToken();
+                // Force token refresh to get latest custom claims (role)
+                const token = await user.getIdToken(true);
 
-                // Store same keys as before so dashboard works unchanged
+                // Decode token to check role claim
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                const role    = payload.role || 'user';
+
+                // Store auth data
                 localStorage.setItem('token',      token);
                 localStorage.setItem('user_email', user.email);
                 localStorage.setItem('user_name',  user.displayName || user.email.split('@')[0]);
                 localStorage.setItem('user_id',    user.uid);
-                localStorage.setItem('user_role',  'user');
-                localStorage.removeItem('auth_provider');
+                localStorage.setItem('user_role',  role);
+
+                // Upsert profile in Turso (non-blocking)
+                fetch(`${API_BASE_URL}/auth/profile`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ name: user.displayName || user.email.split('@')[0], email: user.email })
+                }).catch(() => {});
 
                 msg.textContent = 'Login successful! Redirecting...';
                 msg.className = 'message success'; msg.style.display = 'block';
-                setTimeout(() => window.location.href = 'dashboard.html', 1000);
+
+                // Redirect based on role
+                setTimeout(() => {
+                    window.location.href = role === 'admin' ? 'admin-dashboard.html' : 'dashboard.html';
+                }, 800);
 
             } catch (err) {
                 const errors = {
-                    'auth/user-not-found':   'No account found with this email.',
-                    'auth/wrong-password':   'Incorrect password.',
-                    'auth/invalid-email':    'Invalid email address.',
-                    'auth/too-many-requests':'Too many attempts. Try again later.',
+                    'auth/user-not-found':    'No account found with this email.',
+                    'auth/wrong-password':    'Incorrect password.',
+                    'auth/invalid-email':     'Invalid email address.',
+                    'auth/too-many-requests': 'Too many attempts. Try again later.',
                     'auth/invalid-credential':'Invalid email or password.'
                 };
                 msg.textContent = errors[err.code] || 'Login failed. Please try again.';
