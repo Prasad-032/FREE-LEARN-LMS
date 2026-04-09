@@ -1038,27 +1038,50 @@
             const iframe = document.getElementById('courseFrame');
             
             loading.innerHTML = `
-                <div style="text-align: center; max-width: 600px; padding: 20px;">
-                    <div style="font-size: 64px; margin-bottom: 20px;">🔒</div>
-                    <h2 style="margin-bottom: 16px; font-size: 24px; color: white;">Content Cannot Be Embedded</h2>
-                    <p style="color: #888; margin-bottom: 24px; line-height: 1.6; font-size: 15px;">
-                        This platform (${courseData.platform}) blocks iframe embedding for security. 
-                        Open it in a new window to continue your learning journey.
+                <div style="text-align:center;max-width:520px;padding:32px 24px;">
+                    <div style="width:72px;height:72px;background:rgba(67,24,255,.15);border:2px solid rgba(67,24,255,.3);
+                        border-radius:50%;display:flex;align-items:center;justify-content:center;
+                        font-size:32px;margin:0 auto 24px;">🔒</div>
+                    <h2 style="font-size:22px;font-weight:700;color:#fff;margin-bottom:10px;">
+                        Can't embed ${courseData.platform}
+                    </h2>
+                    <p style="color:#888;font-size:14px;line-height:1.7;margin-bottom:28px;">
+                        This site blocks embedding for security reasons — it's their policy, not a bug.<br>
+                        Open it externally and use the sidebar here to track chapters, take notes and keep your timer running.
                     </p>
-                    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-                        <button onclick="openInPopup()" style="background: #4318FF; color: white; border: none; padding: 14px 32px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 16px; transition: all 0.3s;">
-                            🚀 Open in Window
+                    <div style="display:flex;flex-direction:column;gap:10px;max-width:320px;margin:0 auto 28px;">
+                        <button onclick="openInPopup()" style="background:#4318FF;color:#fff;border:none;
+                            padding:14px 24px;border-radius:10px;font-weight:700;font-size:15px;
+                            cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+                            transition:background .2s;" onmouseover="this.style.background='#3311cc'" onmouseout="this.style.background='#4318FF'">
+                            <span>🚀</span> Open in Popup Window
                         </button>
-                        <button onclick="openInNewTab()" style="background: #3a3a3a; color: white; border: none; padding: 14px 32px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 16px; transition: all 0.3s;">
-                            🔗 Open in New Tab
-                        </button>
-                        <button onclick="goBack()" style="background: #2a2a2a; color: white; border: none; padding: 14px 32px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 16px; transition: all 0.3s;">
-                            ← Back
+                        <button onclick="openInNewTab()" style="background:#2a2a3e;color:#a5b4fc;border:1.5px solid rgba(99,102,241,.3);
+                            padding:13px 24px;border-radius:10px;font-weight:600;font-size:15px;
+                            cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+                            transition:background .2s;" onmouseover="this.style.background='#1e1e30'" onmouseout="this.style.background='#2a2a3e'">
+                            <span>🔗</span> Open in New Tab
                         </button>
                     </div>
-                    <p style="color: #666; margin-top: 24px; font-size: 13px;">
-                        💡 Tip: Your study timer and notes will still work while you learn!
-                    </p>
+                    <div style="background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);
+                        border-radius:12px;padding:16px 20px;text-align:left;">
+                        <div style="font-size:12px;font-weight:700;color:#10b981;text-transform:uppercase;
+                            letter-spacing:.5px;margin-bottom:10px;">✅ Still works while you study externally</div>
+                        <div style="display:flex;flex-direction:column;gap:6px;">
+                            <div style="font-size:13px;color:#94a3b8;display:flex;align-items:center;gap:8px;">
+                                <span style="color:#10b981">⏱</span> Study timer keeps running
+                            </div>
+                            <div style="font-size:13px;color:#94a3b8;display:flex;align-items:center;gap:8px;">
+                                <span style="color:#10b981">📑</span> Mark chapters complete as you go
+                            </div>
+                            <div style="font-size:13px;color:#94a3b8;display:flex;align-items:center;gap:8px;">
+                                <span style="color:#10b981">📝</span> Take notes in the sidebar
+                            </div>
+                            <div style="font-size:13px;color:#94a3b8;display:flex;align-items:center;gap:8px;">
+                                <span style="color:#10b981">✓</span> Mark complete when done
+                            </div>
+                        </div>
+                    </div>
                 </div>
             `;
             iframe.style.display = 'none';
