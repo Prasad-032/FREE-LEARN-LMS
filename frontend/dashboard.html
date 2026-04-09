@@ -1102,26 +1102,48 @@
         body.dark-mode .secondary-nav{background:#1a1a2e!important;border-color:rgba(255,255,255,.07)!important}
         body.dark-mode .secondary-nav-item{color:#64748b!important}
         body.dark-mode .secondary-nav-item.active{color:#a5b4fc!important;border-color:#a5b4fc!important}
+        /* Page & container backgrounds */
+        body.dark-mode .container{background:transparent!important}
+        body.dark-mode .stats-grid,body.dark-mode .journey-grid,body.dark-mode .courses-section,
+        body.dark-mode .home-section,body.dark-mode .tab-content-section,
+        body.dark-mode .analytics-section,body.dark-mode .settings-content{background:transparent!important}
+        /* Stat cards */
         body.dark-mode .stat-card{background:#1e1e30!important;border-color:rgba(255,255,255,.07)!important}
         body.dark-mode .stat-label{color:#64748b!important}
         body.dark-mode .stat-value{color:#f1f5f9!important}
         body.dark-mode .section-title{color:#f1f5f9!important}
+        /* Continue card */
         body.dark-mode .continue-card{background:#1e1e30!important;border-color:rgba(255,255,255,.07)!important}
         body.dark-mode .course-title{color:#f1f5f9!important}
         body.dark-mode .course-description{color:#94a3b8!important}
+        body.dark-mode .course-thumbnail{background:linear-gradient(135deg,#1a1a2e,#2d2b55)!important}
+        body.dark-mode .progress-text{color:#a5b4fc!important}
+        body.dark-mode .progress-lessons{color:#64748b!important}
+        body.dark-mode .progress-percent{color:#f1f5f9!important}
+        body.dark-mode .progress-bar{background:#2a2a40!important}
+        body.dark-mode .progress-bar-small{background:#2a2a40!important}
+        /* Journey cards */
         body.dark-mode .journey-card{background:#1e1e30!important;border-color:rgba(255,255,255,.07)!important}
+        body.dark-mode .journey-card:hover{border-color:#6366f1!important}
         body.dark-mode .journey-title{color:#f1f5f9!important}
         body.dark-mode .journey-subtitle{color:#64748b!important}
         body.dark-mode .journey-progress{background:#2a2a40!important}
+        body.dark-mode .journey-icon{background:#2a2a40!important}
+        /* Empty states */
         body.dark-mode .empty-state{background:#1e1e30!important;border-color:rgba(255,255,255,.08)!important}
         body.dark-mode .empty-title{color:#f1f5f9!important}
         body.dark-mode .empty-text{color:#64748b!important}
+        /* Modals */
         body.dark-mode .modal-content{background:#1e1e30!important}
         body.dark-mode .modal-title{color:#f1f5f9!important}
+        body.dark-mode .modal-header{border-color:rgba(255,255,255,.07)!important}
+        body.dark-mode .close-btn{color:#64748b!important;background:transparent!important}
+        /* Forms */
         body.dark-mode .form-label{color:#cbd5e1!important}
         body.dark-mode .form-input{background:#2a2a40!important;border-color:rgba(255,255,255,.12)!important;color:#e2e8f0!important}
-        body.dark-mode .form-input:focus{border-color:#6366f1!important}
-        body.dark-mode .close-btn{color:#64748b!important}
+        body.dark-mode .form-input:focus{border-color:#6366f1!important;box-shadow:0 0 0 3px rgba(99,102,241,.2)!important}
+        body.dark-mode .form-input::placeholder{color:#475569!important}
+        /* Charts */
         body.dark-mode .chart-card{background:#1e1e30!important}
         body.dark-mode .chart-title{color:#f1f5f9!important}
         body.dark-mode .chart-subtitle{color:#64748b!important}
@@ -1129,6 +1151,9 @@
         body.dark-mode .analytics-stat-value{color:#f1f5f9!important}
         body.dark-mode .analytics-stat-label{color:#64748b!important}
         body.dark-mode .analytics-stat-change{color:#34d399!important}
+        body.dark-mode .analytics-title{color:#f1f5f9!important}
+        body.dark-mode .analytics-subtitle{color:#64748b!important}
+        /* Analytics table */
         body.dark-mode .incomplete-table{background:#1e1e30!important}
         body.dark-mode .incomplete-table-title{color:#f1f5f9!important}
         body.dark-mode .table-header{background:#1a1a2e!important}
@@ -1137,31 +1162,88 @@
         body.dark-mode .table-row:hover{background:#1a1a2e!important}
         body.dark-mode .course-name{color:#f1f5f9!important}
         body.dark-mode .remaining-cell{color:#64748b!important}
-        body.dark-mode .progress-bar,.progress-bar-small{background:#2a2a40!important}
+        /* Date selectors */
         body.dark-mode .date-selector{background:#1e1e30!important}
         body.dark-mode .date-selector-label{color:#64748b!important}
         body.dark-mode .date-selector-value{color:#f1f5f9!important}
-        body.dark-mode .notif-dropdown{background:#1e1e30!important}
+        body.dark-mode .date-nav-btn{color:#64748b!important}
+        /* Notifications */
+        body.dark-mode .notif-dropdown{background:#1e1e30!important;border:1px solid rgba(255,255,255,.08)!important}
         body.dark-mode .notif-header{color:#f1f5f9!important;border-color:rgba(255,255,255,.07)!important}
         body.dark-mode .notif-item:hover{background:#2a2a40!important}
         body.dark-mode .notif-title{color:#f1f5f9!important}
-        body.dark-mode .notif-desc,.notif-time{color:#64748b!important}
+        body.dark-mode .notif-desc{color:#64748b!important}
+        body.dark-mode .notif-time{color:#64748b!important}
         body.dark-mode .notif-bell:hover{background:#2a2a40!important}
+        body.dark-mode .notif-empty{color:#64748b!important}
+        /* Filter buttons */
         body.dark-mode .filter-btn{background:#1e1e30!important;border-color:rgba(255,255,255,.1)!important;color:#94a3b8!important}
         body.dark-mode .filter-btn:hover{border-color:#6366f1!important;color:#a5b4fc!important}
         body.dark-mode .filter-btn.active-filter{background:#4318FF!important;color:#fff!important;border-color:#4318FF!important}
+        /* Activity */
         body.dark-mode .activity-entry{background:#1e1e30!important}
         body.dark-mode .activity-desc{color:#f1f5f9!important}
         body.dark-mode .activity-meta{color:#64748b!important}
-        body.dark-mode .activity-time-badge{background:#1a1a2e!important}
+        body.dark-mode .activity-time-badge{background:#1a1a2e!important;color:#a5b4fc!important}
         body.dark-mode .activity-day-label{color:#64748b!important}
         body.dark-mode .activity-day-label::after{background:rgba(255,255,255,.07)!important}
-        body.dark-mode .activity-empty{background:#1e1e30!important}
-        body.dark-mode .analytics-title{color:#f1f5f9!important}
-        body.dark-mode .analytics-subtitle{color:#64748b!important}
+        body.dark-mode .activity-empty{background:#1e1e30!important;color:#64748b!important}
+        /* Courses section */
         body.dark-mode .courses-title{color:#f1f5f9!important}
-        body.dark-mode .progress-text{color:#a5b4fc!important}
-        body.dark-mode .progress-lessons{color:#64748b!important}
+        /* Settings cards — the big missing piece */
+        body.dark-mode .settings-card{background:#1e1e30!important;border-color:rgba(255,255,255,.07)!important}
+        body.dark-mode .settings-card.danger-card{background:#1e1e30!important;border-color:rgba(239,68,68,.25)!important}
+        body.dark-mode .settings-card-title{color:#f1f5f9!important}
+        body.dark-mode .settings-card-subtitle{color:#64748b!important}
+        body.dark-mode .settings-toggle-item{border-color:rgba(255,255,255,.06)!important}
+        body.dark-mode .settings-toggle-title{color:#f1f5f9!important}
+        body.dark-mode .settings-toggle-desc{color:#64748b!important}
+        body.dark-mode .settings-section-title{color:#f1f5f9!important}
+        body.dark-mode .settings-links a{color:#94a3b8!important;border-color:rgba(255,255,255,.06)!important}
+        body.dark-mode .settings-links a:hover{background:#2a2a40!important;color:#a5b4fc!important}
+        /* Theme option cards */
+        body.dark-mode .theme-option{border-color:rgba(255,255,255,.1)!important;background:#2a2a40!important}
+        body.dark-mode .theme-option:hover{border-color:#6366f1!important}
+        body.dark-mode .theme-option.active{border-color:#4318FF!important;background:#1a1a3e!important}
+        body.dark-mode .theme-option-label{color:#e2e8f0!important}
+        /* Profile section in settings */
+        body.dark-mode .profile-avatar-section{background:#2a2a40!important}
+        body.dark-mode .profile-name-display{color:#f1f5f9!important}
+        body.dark-mode .profile-email-display{color:#64748b!important}
+        /* Danger zone */
+        body.dark-mode .danger-title{color:#f87171!important}
+        body.dark-mode .danger-desc{color:#94a3b8!important}
+        body.dark-mode .danger-btn{background:#450a0a!important;color:#f87171!important;border-color:rgba(239,68,68,.3)!important}
+        body.dark-mode .danger-btn:hover{background:#ef4444!important;color:#fff!important}
+        /* Certificates section */
+        body.dark-mode .cert-card{background:#1e1e30!important;border-color:rgba(255,255,255,.07)!important}
+        body.dark-mode .cert-name{color:#f1f5f9!important}
+        body.dark-mode .cert-domain{color:#64748b!important}
+        body.dark-mode .cert-date{color:#64748b!important}
+        body.dark-mode .upload-area{background:#1e1e30!important;border-color:rgba(255,255,255,.12)!important}
+        body.dark-mode .upload-area:hover{border-color:#6366f1!important;background:#1a1a3e!important}
+        body.dark-mode .upload-text{color:#94a3b8!important}
+        /* Course cards in courses tab */
+        body.dark-mode .course-card{background:#1e1e30!important;border-color:rgba(255,255,255,.07)!important}
+        body.dark-mode .course-card:hover{border-color:#6366f1!important}
+        body.dark-mode .course-card-title{color:#f1f5f9!important}
+        body.dark-mode .course-card-platform{color:#64748b!important}
+        body.dark-mode .course-card-meta{color:#64748b!important}
+        body.dark-mode .course-status{background:#2a2a40!important}
+        /* Status badges */
+        body.dark-mode .status-badge-completed{background:rgba(16,185,129,.15)!important;color:#34d399!important}
+        body.dark-mode .status-badge-progress{background:rgba(67,24,255,.15)!important;color:#a5b4fc!important}
+        body.dark-mode .status-badge-notstarted{background:#2a2a40!important;color:#64748b!important}
+        /* Streak section */
+        body.dark-mode .streak-card{background:#1e1e30!important}
+        body.dark-mode .streak-value{color:#f97316!important}
+        body.dark-mode .streak-label{color:#64748b!important}
+        /* Select dropdowns */
+        body.dark-mode select{background:#2a2a40!important;border-color:rgba(255,255,255,.12)!important;color:#e2e8f0!important}
+        /* Scrollbar */
+        body.dark-mode ::-webkit-scrollbar-track{background:#1a1a2e!important}
+        body.dark-mode ::-webkit-scrollbar-thumb{background:#2a2a40!important}
+        body.dark-mode ::-webkit-scrollbar-thumb:hover{background:#3a3a55!important}
 
         .home-section.hidden {
             display: none;

@@ -107,6 +107,11 @@ const Storage = {
  */
 function toggleDarkMode() {
   const body = document.body;
+
+  // Add transition class only during toggle (prevents flash on page load)
+  body.classList.add('dark-mode-transitioning');
+  setTimeout(() => body.classList.remove('dark-mode-transitioning'), 300);
+
   const isDark = body.classList.toggle('dark-mode');
 
   // Update all dark mode toggles (fixed button style)

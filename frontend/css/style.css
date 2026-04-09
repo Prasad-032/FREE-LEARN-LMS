@@ -547,7 +547,8 @@ body.dark-mode .section-divider { border-color: rgba(255,255,255,0.07) !importan
 body.dark-mode .update-indicator { background: #1e1e30 !important; }
 body.dark-mode .update-text { color: #e2e8f0 !important; }
 
-/* Smooth transition for all elements */
-body, body * {
-  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+/* Smooth transition for theme toggle only */
+body.dark-mode-transitioning,
+body.dark-mode-transitioning * {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.2s ease !important;
 }
