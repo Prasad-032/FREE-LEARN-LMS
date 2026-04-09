@@ -49,12 +49,25 @@ nav.scrolled{box-shadow:0 1px 12px rgba(0,0,0,.07)}
   padding:12px 0;border-bottom:1px solid #f5f5f5}
 
 /* ── HERO ── */
-.hero-banner{position:relative;width:100%;height:92vh;min-height:560px;max-height:800px;
-  overflow:hidden;display:flex;align-items:center;justify-content:center;padding-top:64px}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.hero-overlay{position:absolute;inset:0;z-index:1;
-  background:linear-gradient(135deg,rgba(30,27,75,.88) 0%,rgba(49,46,129,.75) 50%,rgba(67,56,202,.65) 100%)}
-.hero-content{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:760px}
+.hero-banner{position:relative;width:100%;min-height:92vh;
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+  padding-top:64px;
+  background:linear-gradient(135deg,#0f0c29 0%,#1e1b4b 40%,#302b63 70%,#24243e 100%)}
+
+/* Animated floating orbs */
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;animation:orb-float 8s ease-in-out infinite}
+.hero-orb-1{width:500px;height:500px;background:#4318FF;top:-120px;left:-100px;animation-delay:0s}
+.hero-orb-2{width:400px;height:400px;background:#10b981;bottom:-80px;right:-80px;animation-delay:3s}
+.hero-orb-3{width:300px;height:300px;background:#7c3aed;top:40%;left:60%;animation-delay:5s}
+@keyframes orb-float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-30px) scale(1.08)}}
+
+/* Grid overlay */
+.hero-grid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:60px 60px;z-index:0}
+
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:780px}
 .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);
   border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:6px 16px;
   color:rgba(255,255,255,.9);font-size:13px;font-weight:500;margin-bottom:24px}
@@ -173,7 +186,7 @@ footer{background:#111827;padding:48px;color:rgba(255,255,255,.5)}
   nav{padding:0 20px}
   .nav-right .nav-link{display:none}
   .hamburger{display:flex}
-  .hero-banner{height:70vh;min-height:480px}
+  .hero-banner{min-height:70vh}
   .hero-title{font-size:34px}
   .hero-sub{font-size:15px}
   section{padding:56px 24px}
@@ -223,11 +236,12 @@ footer{background:#111827;padding:48px;color:rgba(255,255,255,.5)}
 
 <!-- ══ 1. HERO ══ -->
 <div class="hero-banner">
-  <video class="hero-video" autoplay muted loop playsinline
-    poster="https://images.pexels.com/photos/4050315/pexels-photo-4050315.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1">
-    <source src="videos/demo.mp4" type="video/mp4">
-  </video>
-  <div class="hero-overlay"></div>
+  <!-- Animated background elements -->
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="hero-grid"></div>
+
   <div class="hero-content">
     <div class="hero-tag"><span></span> Free · Open Source · No Content Hosting</div>
     <h1 class="hero-title">
