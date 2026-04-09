@@ -15,13 +15,15 @@ import {
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey:            "REPLACE_WITH_YOUR_API_KEY",
-  authDomain:        "REPLACE_WITH_YOUR_AUTH_DOMAIN",
-  projectId:         "REPLACE_WITH_YOUR_PROJECT_ID",
-  storageBucket:     "REPLACE_WITH_YOUR_STORAGE_BUCKET",
-  messagingSenderId: "REPLACE_WITH_YOUR_MESSAGING_SENDER_ID",
-  appId:             "REPLACE_WITH_YOUR_APP_ID"
+  apiKey: "AIzaSyDsjFlSFSs8cvhZPcAqQYkHy95IpgcqIf8",
+  authDomain: "freelearn-lms.firebaseapp.com",
+  projectId: "freelearn-lms",
+  storageBucket: "freelearn-lms.firebasestorage.app",
+  messagingSenderId: "70047938266",
+  appId: "1:70047938266:web:80a05f529fca262c30d7e3",
+  measurementId: "G-04BLS52KNV"
 };
 
 const app  = initializeApp(firebaseConfig);
