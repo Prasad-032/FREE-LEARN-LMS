@@ -86,7 +86,7 @@ def get_streak(user_id):
 @turso_streak_bp.route("/public/<user_id>", methods=["GET"])
 def public_streak(user_id):
     """Returns public streak + hours + name — no auth required."""
-    user_res = execute("SELECT name FROM users WHERE id = ?", [str(user_id)])
+    user_res = execute("SELECT name FROM users WHERE id = ? OR email = ?", [str(user_id), str(user_id)])
     name = user_res.rows[0][0] if user_res.rows else ""
 
     streak_res = execute(

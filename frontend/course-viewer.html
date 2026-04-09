@@ -12,10 +12,14 @@
                 if (!t) return false;
                 try {
                     var p = JSON.parse(atob(t.split('.')[1]));
+                    // No exp = valid (some tokens), or check exp
+                    if (!p.exp) return true;
                     return p.exp * 1000 > Date.now();
                 } catch(e) { return false; }
             }
-            if (!_isValid()) {
+            // Also accept if user_id is set (Firebase stores it directly)
+            var hasUserId = !!localStorage.getItem('user_id');
+            if (!_isValid() && !hasUserId) {
                 document.write('<style>body{display:none!important}</style>');
                 window.location.replace('index.html');
             }

@@ -18,10 +18,13 @@
                 if (!t) return false;
                 try {
                     var p = JSON.parse(atob(t.split('.')[1]));
+                    if (!p.exp) return true; // no expiry = valid
                     return p.exp * 1000 > Date.now();
                 } catch(e) { return false; }
             }
-            if (!_isValid()) {
+            // Also accept if user_id is explicitly stored (Firebase login)
+            var hasUserId = !!localStorage.getItem('user_id');
+            if (!_isValid() && !hasUserId) {
                 document.write('<style>body{display:none!important}</style>');
                 window.location.replace('index.html');
             }
@@ -2763,7 +2766,8 @@
         // Get user info from localStorage
         const userId = getUserIdFromToken();
         if (!userId || !isTokenValid()) { window.location.replace('index.html'); }
-        const userName = getUserNameFromToken() || localStorage.getItem('user_name');
+        const userName = getUserNameFromToken() || localStorage.getItem('user_name')
+                      || (localStorage.getItem('user_email') || '').split('@')[0];
         const userEmail = localStorage.getItem('user_email');
 
         // Set user avatar
@@ -3955,8 +3959,13 @@
 
         function handleLogout() {
             if (confirm('Are you sure you want to logout?')) {
-                localStorage.removeItem('token');
-                localStorage.removeItem('user_id');
+                // Sign out from Firebase if available
+                try {
+                    if (typeof auth !== 'undefined' && auth.signOut) {
+                        auth.signOut();
+                    }
+                } catch(e) {}
+                localStorage.clear();
                 window.location.href = 'index.html';
             }
         }
@@ -4510,8 +4519,8 @@ function showSkeletonCourses(containerId, count = 3) {
   }
 
   function doLeave() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user_id');
+    try { if (typeof auth !== 'undefined' && auth.signOut) auth.signOut(); } catch(e) {}
+    localStorage.clear();
     window.location.replace('index.html');
   }
 
