@@ -675,8 +675,12 @@
 
     <script src="js/config.js"></script>
     <script src="js/utils.js"></script>
-    <script>
-        // Init dark mode from saved preference
+    <script type="module">
+        import {
+          auth,
+          signInWithEmailAndPassword
+        } from './js/firebase-config.js';
+
         initDarkMode();
 
         // Admin Modal Functions
@@ -684,128 +688,96 @@
             event.preventDefault();
             document.getElementById('adminModal').classList.add('active');
         }
-
         function closeAdminModal() {
             document.getElementById('adminModal').classList.remove('active');
             document.getElementById('adminLoginForm').reset();
-            const msgElement = document.getElementById('adminMsg');
-            msgElement.className = 'message';
-            msgElement.style.display = 'none';
+            const m = document.getElementById('adminMsg');
+            m.className = 'message'; m.style.display = 'none';
         }
-
-        // Close modal when clicking outside
-        document.getElementById('adminModal').addEventListener('click', function(event) {
-            if (event.target === this) {
-                closeAdminModal();
-            }
+        document.getElementById('adminModal').addEventListener('click', function(e) {
+            if (e.target === this) closeAdminModal();
         });
+        // Expose to inline onclick
+        window.openAdminModal  = openAdminModal;
+        window.closeAdminModal = closeAdminModal;
 
-        // Handle Admin Login
-        function handleAdminLogin(event) {
+        // Admin login still uses backend (admin accounts not in Firebase)
+        window.handleAdminLogin = function(event) {
             event.preventDefault();
-            
-            const email = document.getElementById('adminEmail').value;
+            const email    = document.getElementById('adminEmail').value;
             const password = document.getElementById('adminPassword').value;
-            const msgElement = document.getElementById('adminMsg');
-            
-            // Clear previous messages
-            msgElement.className = 'message';
-            msgElement.style.display = 'none';
-            
-            // Make API request to backend
+            const msg      = document.getElementById('adminMsg');
+            msg.className = 'message'; msg.style.display = 'none';
+
             fetch(`${API_BASE_URL}/admin/login`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, password })
             })
-            .then(res => {
-                if (!res.ok) {
-                    throw new Error(`Invalid admin credentials`);
-                }
-                return res.json();
-            })
+            .then(r => r.json())
             .then(data => {
                 if (data.success) {
-                    // Success
-                    msgElement.textContent = 'Admin login successful! Redirecting...';
-                    msgElement.className = 'message success';
-                    msgElement.style.display = 'block';
-                    
-                    // Store admin info
-                    localStorage.setItem('user_id', data.admin_id);
-                    localStorage.setItem('token', data.token || '');
-                    localStorage.setItem('user_name', data.name);
-                    localStorage.setItem('user_email', data.email);
-                    localStorage.setItem('user_role', data.role);
-                    localStorage.setItem('auth_provider', 'admin');
-                    
-                    // Redirect to admin dashboard after a short delay
-                    setTimeout(() => {
-                        window.location.href = 'admin-dashboard.html';
-                    }, 1000);
+                    localStorage.setItem('user_id',      data.admin_id);
+                    localStorage.setItem('token',        data.token || '');
+                    localStorage.setItem('user_name',    data.name);
+                    localStorage.setItem('user_email',   data.email);
+                    localStorage.setItem('user_role',    data.role);
+                    localStorage.setItem('auth_provider','admin');
+                    msg.textContent = 'Admin login successful! Redirecting...';
+                    msg.className = 'message success'; msg.style.display = 'block';
+                    setTimeout(() => window.location.href = 'admin-dashboard.html', 1000);
                 } else {
-                    // Login failed
-                    msgElement.textContent = data.error || 'Invalid admin credentials';
-                    msgElement.className = 'message error';
-                    msgElement.style.display = 'block';
+                    msg.textContent = data.error || 'Invalid admin credentials';
+                    msg.className = 'message error'; msg.style.display = 'block';
                 }
             })
-            .catch(error => {
-                console.error("Admin login error:", error);
-                msgElement.textContent = error.message || "Error connecting to server.";
-                msgElement.className = "message error";
-                msgElement.style.display = "block";
+            .catch(() => {
+                msg.textContent = 'Error connecting to server.';
+                msg.className = 'message error'; msg.style.display = 'block';
             });
-        }
+        };
 
-        function handleLogin(event) {
+        // ── Firebase Login ──
+        window.handleLogin = async function(event) {
             event.preventDefault();
-            
-            const email = document.getElementById("email").value;
-            const password = document.getElementById("password").value;
-            const msgElement = document.getElementById("msg");
-            
-            // Clear previous messages
-            msgElement.className = "message";
-            msgElement.style.display = "none";
-            
-            fetch(`${API_BASE_URL}/auth/login`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({email, password})
-            })
-            .then(res => {
-                if (!res.ok) {
-                    throw new Error(`HTTP error! status: ${res.status}`);
-                }
-                return res.json();
-            })
-            .then(data => {
-                if (data.token) {
-                    localStorage.removeItem('user_id');
-                    localStorage.setItem('token', data.token);
-                    msgElement.textContent = "Login successful! Redirecting...";
-                    msgElement.className = "message success";
-                    msgElement.style.display = "block";
-                    setTimeout(() => { window.location.href = "dashboard.html"; }, 1000);
-                } else {
-                    // Login failed
-                    msgElement.textContent = data.message || "Login failed";
-                    msgElement.className = "message error";
-                    msgElement.style.display = "block";
-                }
-            })
-            .catch(error => {
-                console.error("Login error:", error);
-                msgElement.textContent = "Error connecting to server. Make sure backend is running.";
-                msgElement.className = "message error";
-                msgElement.style.display = "block";
-            });
-        }
+            const email    = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const msg      = document.getElementById('msg');
+            const btn      = document.querySelector('.login-btn');
+
+            msg.className = 'message'; msg.style.display = 'none';
+            btn.disabled = true; btn.textContent = 'Logging in...';
+
+            try {
+                const cred  = await signInWithEmailAndPassword(auth, email, password);
+                const user  = cred.user;
+                const token = await user.getIdToken();
+
+                // Store same keys as before so dashboard works unchanged
+                localStorage.setItem('token',      token);
+                localStorage.setItem('user_email', user.email);
+                localStorage.setItem('user_name',  user.displayName || user.email.split('@')[0]);
+                localStorage.setItem('user_id',    user.uid);
+                localStorage.setItem('user_role',  'user');
+                localStorage.removeItem('auth_provider');
+
+                msg.textContent = 'Login successful! Redirecting...';
+                msg.className = 'message success'; msg.style.display = 'block';
+                setTimeout(() => window.location.href = 'dashboard.html', 1000);
+
+            } catch (err) {
+                const errors = {
+                    'auth/user-not-found':   'No account found with this email.',
+                    'auth/wrong-password':   'Incorrect password.',
+                    'auth/invalid-email':    'Invalid email address.',
+                    'auth/too-many-requests':'Too many attempts. Try again later.',
+                    'auth/invalid-credential':'Invalid email or password.'
+                };
+                msg.textContent = errors[err.code] || 'Login failed. Please try again.';
+                msg.className = 'message error'; msg.style.display = 'block';
+                btn.disabled = false; btn.textContent = 'Login';
+            }
+        };
     </script>
 
 </main>

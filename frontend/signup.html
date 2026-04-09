@@ -529,60 +529,54 @@
     <footer role="contentinfo">
     <script src="js/config.js"></script>
     <script src="js/utils.js"></script>
-    <script>
-        // Init dark mode from saved preference
+    <script type="module">
+        import {
+          auth,
+          createUserWithEmailAndPassword,
+          updateProfile
+        } from './js/firebase-config.js';
+
         initDarkMode();
 
-        function handleSignup(event) {
+        window.handleSignup = async function(event) {
             event.preventDefault();
-            
-            const name = document.getElementById("name").value;
-            const email = document.getElementById("email").value;
-            const password = document.getElementById("password").value;
-            const msgElement = document.getElementById("msg");
-            
-            // Clear previous messages
-            msgElement.className = "message";
-            msgElement.style.display = "none";
-            
-            fetch(`${API_BASE_URL}/auth/signup`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({name, email, password})
-            })
-            .then(res => {
-                if (!res.ok) {
-                    throw new Error(`HTTP error! status: ${res.status}`);
-                }
-                return res.json();
-            })
-            .then(data => {
-                if (data.message === "User registered successfully") {
-                    // Success
-                    msgElement.textContent = "Account created successfully! Redirecting to login...";
-                    msgElement.className = "message success";
-                    msgElement.style.display = "block";
-                    
-                    // Redirect to login page after a short delay
-                    setTimeout(() => {
-                        window.location.href = "index.html";
-                    }, 2000);
-                } else {
-                    // Signup failed
-                    msgElement.textContent = data.message || "Signup failed";
-                    msgElement.className = "message error";
-                    msgElement.style.display = "block";
-                }
-            })
-            .catch(error => {
-                console.error("Signup error:", error);
-                msgElement.textContent = "Error connecting to server. Make sure backend is running.";
-                msgElement.className = "message error";
-                msgElement.style.display = "block";
-            });
-        }
+            const name     = document.getElementById('name').value.trim();
+            const email    = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const msg      = document.getElementById('msg');
+            const btn      = document.querySelector('.signup-btn');
+
+            msg.className = 'message'; msg.style.display = 'none';
+            btn.disabled = true; btn.textContent = 'Creating account...';
+
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                // Set display name in Firebase
+                await updateProfile(cred.user, { displayName: name });
+
+                // Also register in your backend so courses/streaks work
+                await fetch(`${API_BASE_URL}/auth/signup`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password, firebase_uid: cred.user.uid })
+                });
+
+                msg.textContent = 'Account created! Redirecting to login...';
+                msg.className = 'message success'; msg.style.display = 'block';
+                setTimeout(() => window.location.href = 'index.html', 1500);
+
+            } catch (err) {
+                const errors = {
+                    'auth/email-already-in-use': 'An account with this email already exists.',
+                    'auth/invalid-email':         'Invalid email address.',
+                    'auth/weak-password':         'Password must be at least 6 characters.',
+                };
+                msg.textContent = errors[err.code] || 'Signup failed. Please try again.';
+                msg.className = 'message error'; msg.style.display = 'block';
+                btn.disabled = false; btn.textContent = 'Sign Up';
+            }
+        };
+    </script>
     </footer>
 </body>
 </html>
