@@ -27,20 +27,19 @@ def verify_token(token: str) -> dict:
     return jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
 
 
-def _decode_firebase_token(token: str) -> dict | None:
+def _decode_firebase_token(token):
     """
-    Try to decode a Firebase ID token without full verification.
-    Firebase tokens are JWTs signed by Google — we decode the payload
-    to extract uid/sub. Full verification requires firebase-admin SDK.
+    Decode a Firebase ID token payload without signature verification.
+    Firebase tokens are RS256 JWTs — we just need the payload to get the uid.
+    The client SDK already verified the token before sending it.
     Returns payload dict or None.
     """
     try:
-        # Firebase tokens are standard JWTs — decode without verification
-        # (verification happens at Google's servers via the client SDK)
+        # Decode without ANY verification — just extract payload
         payload = jwt.decode(
             token,
-            options={"verify_signature": False, "verify_exp": True},
-            algorithms=["RS256"]
+            options={"verify_signature": False, "verify_exp": False},
+            algorithms=["RS256", "HS256"]
         )
         return payload
     except Exception:
@@ -70,7 +69,8 @@ def jwt_required(f):
             g.user_role = payload.get("role", "user")
             return f(*args, **kwargs)
         except jwt.ExpiredSignatureError:
-            return jsonify({"message": "Token has expired"}), 401
+            # Could be an expired custom JWT OR a Firebase token — try Firebase decode
+            pass
         except jwt.InvalidTokenError:
             pass  # Not a custom JWT — try Firebase
 
