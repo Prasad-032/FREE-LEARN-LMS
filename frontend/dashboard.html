@@ -4521,6 +4521,8 @@ function showSkeletonCourses(containerId, count = 3) {
   function doLeave() {
     try { if (typeof auth !== 'undefined' && auth.signOut) auth.signOut(); } catch(e) {}
     localStorage.clear();
+    // Replace entire history so back button can't return to dashboard
+    history.replaceState(null, '', 'index.html');
     window.location.replace('index.html');
   }
 

@@ -578,6 +578,25 @@
     </style>
 </head>
 <body>
+    <!-- If already logged in, redirect to dashboard immediately -->
+    <script>
+      (function() {
+        var uid   = localStorage.getItem('user_id');
+        var token = localStorage.getItem('token');
+        if (uid && token) {
+          try {
+            var p = JSON.parse(atob(token.split('.')[1]));
+            if (!p.exp || p.exp * 1000 > Date.now()) {
+              var role = localStorage.getItem('user_role');
+              window.location.replace(role === 'admin' ? 'admin-dashboard.html' : 'dashboard.html');
+            }
+          } catch(e) {}
+        }
+        // Replace current history entry so back from dashboard can't return here
+        history.replaceState(null, '', window.location.href);
+      })();
+    </script>
+
     <!-- Dark Mode Toggle -->
     <button class="dark-mode-toggle" onclick="toggleDarkMode()">
         <span class="icon" id="modeIcon">🌙</span>

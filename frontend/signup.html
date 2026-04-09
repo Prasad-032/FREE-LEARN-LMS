@@ -455,6 +455,23 @@
     </style>
 </head>
 <body>
+    <!-- If already logged in, redirect to dashboard -->
+    <script>
+      (function() {
+        var uid   = localStorage.getItem('user_id');
+        var token = localStorage.getItem('token');
+        if (uid && token) {
+          try {
+            var p = JSON.parse(atob(token.split('.')[1]));
+            if (!p.exp || p.exp * 1000 > Date.now()) {
+              window.location.replace('dashboard.html');
+            }
+          } catch(e) {}
+        }
+        history.replaceState(null, '', window.location.href);
+      })();
+    </script>
+
     <!-- Dark Mode Toggle -->
     <button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-pressed="false" aria-label="Toggle dark mode">
         <span class="icon" id="modeIcon">🌙</span>

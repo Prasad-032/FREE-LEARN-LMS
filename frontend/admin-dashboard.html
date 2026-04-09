@@ -1077,7 +1077,8 @@
             if (confirm('Are you sure you want to logout from Super Admin Panel?')) {
                 if (updateInterval) clearInterval(updateInterval);
                 localStorage.clear();
-                window.location.href = 'index.html';
+                history.replaceState(null, '', 'index.html');
+                window.location.replace('index.html');
             }
         }
 
@@ -1369,8 +1370,26 @@
             }
         });
     </script>
+
+<!-- Back button guard for admin dashboard -->
+<script>
+(function() {
+  history.pushState({ lms: true }, '');
+
+  window.addEventListener('popstate', function(e) {
+    if (!e.state || !e.state.lms) {
+      if (confirm('Are you sure you want to logout?')) {
+        localStorage.clear();
+        history.replaceState(null, '', 'index.html');
+        window.location.replace('index.html');
+      } else {
+        history.pushState({ lms: true }, '');
+      }
+    }
+  });
+})();
+</script>
 </main>
 <footer role="contentinfo"></footer>
-<script src="js/utils.js"></script>
 </body>
 </html>
