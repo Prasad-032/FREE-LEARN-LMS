@@ -128,6 +128,20 @@ def send_reset_email(to_email, reset_link):
 # ── Forgot Password ───────────────────────────────────────────
 @sqlite_auth_bp.route("/forgot-password", methods=["POST"])
 def forgot_password():
+    # Ensure table exists (safe to call multiple times)
+    conn = get_db_connection()
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS password_reset_tokens (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            token TEXT UNIQUE NOT NULL,
+            expires_at TEXT NOT NULL,
+            used INTEGER DEFAULT 0,
+            FOREIGN KEY (user_id) REFERENCES users (id)
+        )
+    """)
+    conn.commit()
+    conn.close()
     data  = request.get_json()
     email = (data.get("email") or "").strip().lower()
 
