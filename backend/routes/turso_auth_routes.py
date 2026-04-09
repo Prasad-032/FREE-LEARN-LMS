@@ -21,23 +21,34 @@ def signup():
     name     = (data.get("name") or "").strip()[:100]
     email    = (data.get("email") or "").strip()[:200].lower()
     password = data.get("password") or ""
+    firebase_uid = (data.get("firebase_uid") or "").strip()
 
-    if not all([name, email, password]):
-        return jsonify({"message": "All fields are required"}), 400
+    if not all([name, email]):
+        return jsonify({"message": "Name and email are required"}), 400
     if not _valid_email(email):
         return jsonify({"message": "Invalid email address"}), 400
-    if len(password) < 6:
-        return jsonify({"message": "Password must be at least 6 characters"}), 400
 
-    result = execute("SELECT id FROM users WHERE email = ?", [email])
-    if result.rows:
-        return jsonify({"message": "Email already exists"}), 400
+    # Check if user already exists (by email or firebase_uid)
+    existing = execute("SELECT id FROM users WHERE email = ?", [email])
+    if existing.rows:
+        # User exists — just return success (idempotent)
+        return jsonify({"message": "User registered successfully", "user_id": existing.rows[0][0]}), 201
 
-    hashed = generate_password_hash(password)
-    result = execute(
-        "INSERT INTO users (name, email, password, role, created_at) VALUES (?, ?, ?, ?, ?)",
-        [name, email, hashed, "user", datetime.now().isoformat()]
-    )
+    # If Firebase UID provided, use it as user_id; otherwise hash password
+    if firebase_uid:
+        # Store Firebase UID as the user identifier
+        result = execute(
+            "INSERT INTO users (name, email, password, role, created_at) VALUES (?, ?, ?, ?, ?)",
+            [name, email, firebase_uid, "user", datetime.now().isoformat()]
+        )
+    else:
+        if len(password) < 6:
+            return jsonify({"message": "Password must be at least 6 characters"}), 400
+        hashed = generate_password_hash(password)
+        result = execute(
+            "INSERT INTO users (name, email, password, role, created_at) VALUES (?, ?, ?, ?, ?)",
+            [name, email, hashed, "user", datetime.now().isoformat()]
+        )
     return jsonify({"message": "User registered successfully", "user_id": result.last_insert_rowid}), 201
 
 

@@ -13,8 +13,18 @@ def row_to_dict(columns, row):
 def _sanitize(text, max_len=200):
     if not text or not isinstance(text, str): return None
     import re
-    text = re.sub(r'<[^>]+>', '', text)  # strip HTML tags
+    text = re.sub(r'<[^>]+>', '', text)
     return text.strip()[:max_len]
+
+def _resolve_user_id(raw_id):
+    """
+    Accept either a numeric DB id or a Firebase UID string.
+    Returns the string user_id to use in queries.
+    Firebase UIDs are stored as the 'password' field during signup,
+    but the actual user_id in courses table is whatever was passed at add time.
+    We just pass through — courses are keyed by whatever user_id was stored.
+    """
+    return str(raw_id) if raw_id else None
 
 
 @turso_course_bp.route("/add", methods=["POST"])
