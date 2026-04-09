@@ -52,51 +52,77 @@ nav.scrolled{box-shadow:0 1px 12px rgba(0,0,0,.07)}
 .hero-banner{position:relative;width:100%;min-height:92vh;
   overflow:hidden;display:flex;align-items:center;justify-content:center;
   padding-top:64px;
-  background:linear-gradient(135deg,#0f0c29 0%,#1e1b4b 40%,#302b63 70%,#24243e 100%)}
+  background:linear-gradient(135deg,#050314 0%,#0d0a2e 30%,#1a1040 60%,#0d1f3c 100%)}
 
-/* Animated floating orbs */
-.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;animation:orb-float 8s ease-in-out infinite}
-.hero-orb-1{width:500px;height:500px;background:#4318FF;top:-120px;left:-100px;animation-delay:0s}
-.hero-orb-2{width:400px;height:400px;background:#10b981;bottom:-80px;right:-80px;animation-delay:3s}
-.hero-orb-3{width:300px;height:300px;background:#7c3aed;top:40%;left:60%;animation-delay:5s}
-@keyframes orb-float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-30px) scale(1.08)}}
+/* Canvas particle network */
+#hero-canvas{position:absolute;inset:0;z-index:0;width:100%;height:100%}
 
-/* Grid overlay */
-.hero-grid{position:absolute;inset:0;
-  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
-  background-size:60px 60px;z-index:0}
+/* Animated orbs - more vibrant */
+.hero-orb{position:absolute;border-radius:50%;filter:blur(90px);animation:orb-float 8s ease-in-out infinite}
+.hero-orb-1{width:600px;height:600px;background:radial-gradient(circle,#4318FF,transparent 70%);opacity:.5;top:-150px;left:-150px;animation-delay:0s}
+.hero-orb-2{width:500px;height:500px;background:radial-gradient(circle,#10b981,transparent 70%);opacity:.4;bottom:-100px;right:-100px;animation-delay:3s}
+.hero-orb-3{width:350px;height:350px;background:radial-gradient(circle,#7c3aed,transparent 70%);opacity:.45;top:30%;left:55%;animation-delay:5s}
+.hero-orb-4{width:250px;height:250px;background:radial-gradient(circle,#0ea5e9,transparent 70%);opacity:.35;top:10%;right:20%;animation-delay:2s}
+@keyframes orb-float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-30px) scale(1.1)}}
 
-/* Floating education icons */
-.edu-float{position:absolute;z-index:1;opacity:0;animation:edu-rise 12s ease-in-out infinite}
-.edu-float svg{filter:drop-shadow(0 0 8px rgba(255,255,255,.15))}
-@keyframes edu-rise{
-  0%{opacity:0;transform:translateY(20px) rotate(0deg)}
-  10%{opacity:.55}
-  80%{opacity:.45}
-  100%{opacity:0;transform:translateY(-80px) rotate(15deg)}
+/* Glowing grid */
+.hero-grid{position:absolute;inset:0;z-index:0;
+  background-image:
+    linear-gradient(rgba(67,24,255,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(67,24,255,.06) 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 40%,transparent 100%)}
+
+/* Floating course cards */
+.hero-cards{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hcard{position:absolute;background:rgba(255,255,255,.06);
+  backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);
+  border-radius:16px;padding:16px 20px;min-width:200px;
+  box-shadow:0 8px 32px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1);
+  animation:card-float 6s ease-in-out infinite}
+.hcard-icon{font-size:22px;margin-bottom:8px}
+.hcard-title{font-size:12px;font-weight:700;color:rgba(255,255,255,.9);margin-bottom:4px}
+.hcard-sub{font-size:11px;color:rgba(255,255,255,.5)}
+.hcard-bar{height:4px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:10px;overflow:hidden}
+.hcard-fill{height:100%;border-radius:2px;animation:bar-grow 3s ease-out forwards}
+.hcard-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:600;
+  padding:3px 8px;border-radius:20px;margin-top:8px}
+
+/* Card positions */
+.hcard-1{top:18%;left:3%;animation-delay:0s;animation-duration:7s}
+.hcard-2{top:55%;left:2%;animation-delay:1.5s;animation-duration:8s}
+.hcard-3{top:18%;right:3%;animation-delay:0.8s;animation-duration:6.5s}
+.hcard-4{top:58%;right:2%;animation-delay:2.5s;animation-duration:7.5s}
+
+@keyframes card-float{
+  0%,100%{transform:translateY(0px) rotate(-1deg)}
+  50%{transform:translateY(-14px) rotate(1deg)}
 }
-.ef1{left:6%;top:20%;animation-delay:0s;animation-duration:11s}
-.ef2{left:14%;top:60%;animation-delay:2s;animation-duration:13s}
-.ef3{left:82%;top:15%;animation-delay:1s;animation-duration:10s}
-.ef4{left:88%;top:55%;animation-delay:3.5s;animation-duration:14s}
-.ef5{left:50%;top:75%;animation-delay:5s;animation-duration:12s}
-.ef6{left:30%;top:10%;animation-delay:4s;animation-duration:9s}
-.ef7{left:70%;top:70%;animation-delay:6s;animation-duration:11s}
-.ef8{left:22%;top:40%;animation-delay:7s;animation-duration:13s}
+@keyframes bar-grow{0%{width:0}100%{width:var(--w)}}
 
-/* Dot constellation */
-.hero-dots{position:absolute;inset:0;z-index:0;overflow:hidden}
-.hero-dots::before{content:'';position:absolute;inset:0;
-  background-image:radial-gradient(circle,rgba(255,255,255,.12) 1px,transparent 1px);
-  background-size:40px 40px;animation:dots-drift 20s linear infinite}
-@keyframes dots-drift{0%{background-position:0 0}100%{background-position:40px 40px}}
+/* Streak / stat badges */
+.hcard-stat{position:absolute;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);
+  border-radius:12px;padding:10px 16px;display:flex;align-items:center;gap:10px;
+  animation:card-float 5s ease-in-out infinite;backdrop-filter:blur(8px)}
+.hcard-stat-num{font-size:22px;font-weight:800;color:#10b981}
+.hcard-stat-label{font-size:11px;color:rgba(255,255,255,.6);line-height:1.4}
+.hstat-1{bottom:22%;left:5%;animation-delay:3s}
+.hstat-2{bottom:28%;right:4%;animation-delay:1s}
 
-.hero-content{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:780px}
-.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);
-  border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:6px 16px;
-  color:rgba(255,255,255,.9);font-size:13px;font-weight:500;margin-bottom:24px}
-.hero-tag span{width:7px;height:7px;background:var(--emerald);border-radius:50%;animation:pulse 2s infinite}
+/* Glow lines */
+.hero-glow-line{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(67,24,255,.6),rgba(16,185,129,.6),transparent);
+  animation:glow-sweep 4s ease-in-out infinite;z-index:0}
+.hgl-1{width:60%;top:35%;left:20%;animation-delay:0s}
+.hgl-2{width:40%;top:65%;left:30%;animation-delay:2s}
+@keyframes glow-sweep{0%,100%{opacity:0;transform:scaleX(0.3)}50%{opacity:1;transform:scaleX(1)}}
+
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:680px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(67,24,255,.2);
+  border:1px solid rgba(99,102,241,.4);border-radius:20px;padding:6px 16px;
+  color:rgba(255,255,255,.9);font-size:13px;font-weight:500;margin-bottom:24px;
+  box-shadow:0 0 20px rgba(67,24,255,.3)}
+.hero-tag span{width:7px;height:7px;background:var(--emerald);border-radius:50%;
+  animation:pulse 2s infinite;box-shadow:0 0 8px #10b981}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
 .hero-title{font-size:58px;font-weight:800;color:#fff;line-height:1.1;letter-spacing:-1.5px;margin-bottom:20px}
 .hero-title .green{color:var(--emerald)}
@@ -223,6 +249,7 @@ footer{background:#111827;padding:48px;color:rgba(255,255,255,.5)}
   footer{padding:36px 24px}
   .footer-inner{flex-direction:column}
   .footer-bottom{flex-direction:column;text-align:center}
+  .hero-cards{display:none}
 }
 @media(max-width:480px){
   .hero-title{font-size:28px}
@@ -261,88 +288,56 @@ footer{background:#111827;padding:48px;color:rgba(255,255,255,.5)}
 
 <!-- ══ 1. HERO ══ -->
 <div class="hero-banner">
-  <!-- Animated background elements -->
+  <canvas id="hero-canvas"></canvas>
   <div class="hero-orb hero-orb-1"></div>
   <div class="hero-orb hero-orb-2"></div>
   <div class="hero-orb hero-orb-3"></div>
+  <div class="hero-orb hero-orb-4"></div>
   <div class="hero-grid"></div>
-  <div class="hero-dots"></div>
+  <div class="hero-glow-line hgl-1"></div>
+  <div class="hero-glow-line hgl-2"></div>
 
-  <!-- Floating education icons -->
-  <!-- Book -->
-  <div class="edu-float ef1">
-    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="6" y="6" width="24" height="32" rx="3" fill="rgba(99,102,241,0.6)" stroke="rgba(165,180,252,0.7)" stroke-width="1.5"/>
-      <rect x="10" y="6" width="4" height="32" fill="rgba(67,24,255,0.5)"/>
-      <line x1="14" y1="14" x2="26" y2="14" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/>
-      <line x1="14" y1="19" x2="26" y2="19" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/>
-      <line x1="14" y1="24" x2="22" y2="24" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/>
-    </svg>
-  </div>
-  <!-- Graduation cap -->
-  <div class="edu-float ef2">
-    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="24,8 44,18 24,28 4,18" fill="rgba(16,185,129,0.55)" stroke="rgba(110,231,183,0.7)" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M12 22v10c0 4 6 8 12 8s12-4 12-8V22" fill="rgba(16,185,129,0.3)" stroke="rgba(110,231,183,0.6)" stroke-width="1.5"/>
-      <line x1="44" y1="18" x2="44" y2="30" stroke="rgba(110,231,183,0.7)" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="44" cy="31" r="2" fill="rgba(110,231,183,0.8)"/>
-    </svg>
-  </div>
-  <!-- Pencil -->
-  <div class="edu-float ef3">
-    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="17" y="4" width="8" height="28" rx="2" transform="rotate(15 17 4)" fill="rgba(251,191,36,0.55)" stroke="rgba(253,230,138,0.7)" stroke-width="1.5"/>
-      <polygon points="20,34 24,34 22,40" fill="rgba(253,230,138,0.8)"/>
-      <rect x="17" y="4" width="8" height="5" rx="2" transform="rotate(15 17 4)" fill="rgba(239,68,68,0.6)"/>
-    </svg>
-  </div>
-  <!-- Lightbulb -->
-  <div class="edu-float ef4">
-    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M20 6C13.4 6 8 11.4 8 18c0 4.2 2.1 7.9 5.3 10.2V32h13.4v-3.8C29.9 25.9 32 22.2 32 18c0-6.6-5.4-12-12-12z" fill="rgba(251,191,36,0.45)" stroke="rgba(253,230,138,0.7)" stroke-width="1.5"/>
-      <rect x="14" y="32" width="12" height="3" rx="1.5" fill="rgba(253,230,138,0.6)"/>
-      <line x1="20" y1="6" x2="20" y2="2" stroke="rgba(253,230,138,0.7)" stroke-width="1.5" stroke-linecap="round"/>
-      <line x1="32" y1="18" x2="36" y2="18" stroke="rgba(253,230,138,0.7)" stroke-width="1.5" stroke-linecap="round"/>
-      <line x1="8" y1="18" x2="4" y2="18" stroke="rgba(253,230,138,0.7)" stroke-width="1.5" stroke-linecap="round"/>
-    </svg>
-  </div>
-  <!-- Certificate / scroll -->
-  <div class="edu-float ef5">
-    <svg width="46" height="46" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="6" y="8" width="34" height="26" rx="3" fill="rgba(139,92,246,0.45)" stroke="rgba(196,181,253,0.7)" stroke-width="1.5"/>
-      <line x1="12" y1="16" x2="34" y2="16" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"/>
-      <line x1="12" y1="21" x2="34" y2="21" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"/>
-      <line x1="12" y1="26" x2="24" y2="26" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"/>
-      <circle cx="34" cy="34" r="7" fill="rgba(16,185,129,0.6)" stroke="rgba(110,231,183,0.8)" stroke-width="1.5"/>
-      <polyline points="30,34 33,37 38,31" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    </svg>
-  </div>
-  <!-- Atom / science -->
-  <div class="edu-float ef6">
-    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <ellipse cx="22" cy="22" rx="18" ry="7" stroke="rgba(99,102,241,0.6)" stroke-width="1.5" fill="none"/>
-      <ellipse cx="22" cy="22" rx="18" ry="7" stroke="rgba(99,102,241,0.6)" stroke-width="1.5" fill="none" transform="rotate(60 22 22)"/>
-      <ellipse cx="22" cy="22" rx="18" ry="7" stroke="rgba(99,102,241,0.6)" stroke-width="1.5" fill="none" transform="rotate(120 22 22)"/>
-      <circle cx="22" cy="22" r="3" fill="rgba(165,180,252,0.8)"/>
-    </svg>
-  </div>
-  <!-- Open book -->
-  <div class="edu-float ef7">
-    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M24 12 C18 10 8 10 6 12 L6 38 C8 36 18 36 24 38" fill="rgba(59,130,246,0.4)" stroke="rgba(147,197,253,0.7)" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M24 12 C30 10 40 10 42 12 L42 38 C40 36 30 36 24 38" fill="rgba(59,130,246,0.4)" stroke="rgba(147,197,253,0.7)" stroke-width="1.5" stroke-linejoin="round"/>
-      <line x1="24" y1="12" x2="24" y2="38" stroke="rgba(147,197,253,0.6)" stroke-width="1.5"/>
-      <line x1="10" y1="18" x2="20" y2="18" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round"/>
-      <line x1="10" y1="23" x2="20" y2="23" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round"/>
-      <line x1="28" y1="18" x2="38" y2="18" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round"/>
-      <line x1="28" y1="23" x2="38" y2="23" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round"/>
-    </svg>
-  </div>
-  <!-- Star / achievement -->
-  <div class="edu-float ef8">
-    <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="19,3 23,14 35,14 25,21 29,33 19,26 9,33 13,21 3,14 15,14" fill="rgba(251,191,36,0.5)" stroke="rgba(253,230,138,0.75)" stroke-width="1.5" stroke-linejoin="round"/>
-    </svg>
+  <!-- Floating course cards -->
+  <div class="hero-cards">
+    <!-- Left top: Python course -->
+    <div class="hcard hcard-1">
+      <div class="hcard-icon">🐍</div>
+      <div class="hcard-title">Python for Everybody</div>
+      <div class="hcard-sub">Coursera · 6 weeks</div>
+      <div class="hcard-bar"><div class="hcard-fill" style="--w:72%;background:linear-gradient(90deg,#4318FF,#7c3aed)"></div></div>
+      <div class="hcard-badge" style="background:rgba(67,24,255,.2);color:#a5b4fc;border:1px solid rgba(99,102,241,.3)">📈 72% complete</div>
+    </div>
+    <!-- Left bottom: streak -->
+    <div class="hcard hcard-2">
+      <div class="hcard-icon">🔥</div>
+      <div class="hcard-title">Learning Streak</div>
+      <div class="hcard-sub">Keep it going!</div>
+      <div style="font-size:28px;font-weight:800;color:#f97316;margin-top:6px">14 days</div>
+    </div>
+    <!-- Right top: AWS -->
+    <div class="hcard hcard-3">
+      <div class="hcard-icon">☁️</div>
+      <div class="hcard-title">AWS Cloud Practitioner</div>
+      <div class="hcard-sub">AWS Skill Builder · Free</div>
+      <div class="hcard-bar"><div class="hcard-fill" style="--w:45%;background:linear-gradient(90deg,#f97316,#fbbf24)"></div></div>
+      <div class="hcard-badge" style="background:rgba(249,115,22,.15);color:#fdba74;border:1px solid rgba(249,115,22,.3)">⚡ 45% complete</div>
+    </div>
+    <!-- Right bottom: certificate -->
+    <div class="hcard hcard-4">
+      <div class="hcard-icon">🏆</div>
+      <div class="hcard-title">Certificate Earned!</div>
+      <div class="hcard-sub">Web Development · fCC</div>
+      <div class="hcard-badge" style="background:rgba(16,185,129,.15);color:#6ee7b7;border:1px solid rgba(16,185,129,.3);margin-top:8px">✅ Stored in vault</div>
+    </div>
+    <!-- Stat badges -->
+    <div class="hcard-stat hstat-1">
+      <div class="hcard-stat-num">2,400+</div>
+      <div class="hcard-stat-label">Learners<br>tracking courses</div>
+    </div>
+    <div class="hcard-stat hstat-2" style="background:rgba(67,24,255,.15);border-color:rgba(99,102,241,.3)">
+      <div class="hcard-stat-num" style="color:#a5b4fc">100%</div>
+      <div class="hcard-stat-label">Free forever<br>No hidden fees</div>
+    </div>
   </div>
 
   <div class="hero-content">
@@ -639,6 +634,102 @@ footer{background:#111827;padding:48px;color:rgba(255,255,255,.5)}
     const line = document.getElementById('stepLine');
     if (line) line.style.display = 'block';
   }
+
+  // ── Hero canvas particle network ──
+  (function(){
+    const canvas = document.getElementById('hero-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [], mouse = {x: -999, y: -999};
+
+    const COLORS = ['#4318FF','#7c3aed','#10b981','#0ea5e9','#a5b4fc','#6ee7b7'];
+    const COUNT = 90;
+
+    function resize(){
+      W = canvas.width = canvas.offsetWidth;
+      H = canvas.height = canvas.offsetHeight;
+    }
+
+    function Particle(){
+      this.x = Math.random() * W;
+      this.y = Math.random() * H;
+      this.vx = (Math.random() - 0.5) * 0.5;
+      this.vy = (Math.random() - 0.5) * 0.5;
+      this.r = Math.random() * 2 + 1;
+      this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      this.alpha = Math.random() * 0.5 + 0.2;
+    }
+
+    function init(){
+      resize();
+      particles = [];
+      for(let i = 0; i < COUNT; i++) particles.push(new Particle());
+    }
+
+    function draw(){
+      ctx.clearRect(0, 0, W, H);
+
+      // Draw connections
+      for(let i = 0; i < particles.length; i++){
+        for(let j = i+1; j < particles.length; j++){
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          if(dist < 130){
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(99,102,241,${0.15 * (1 - dist/130)})`;
+            ctx.lineWidth = 0.8;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+        // Mouse interaction
+        const mdx = particles[i].x - mouse.x;
+        const mdy = particles[i].y - mouse.y;
+        const mdist = Math.sqrt(mdx*mdx + mdy*mdy);
+        if(mdist < 150){
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(16,185,129,${0.3 * (1 - mdist/150)})`;
+          ctx.lineWidth = 1;
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+        }
+      }
+
+      // Draw particles
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // Move
+        p.x += p.vx;
+        p.y += p.vy;
+        if(p.x < 0 || p.x > W) p.vx *= -1;
+        if(p.y < 0 || p.y > H) p.vy *= -1;
+      });
+
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', init);
+    canvas.closest('.hero-banner').addEventListener('mousemove', e => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    });
+    canvas.closest('.hero-banner').addEventListener('mouseleave', () => {
+      mouse.x = -999; mouse.y = -999;
+    });
+
+    init();
+    draw();
+  })();
 </script>
 </body>
 </html>
