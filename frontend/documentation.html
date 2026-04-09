@@ -220,6 +220,24 @@
             .doc-title { font-size: 20px; }
             .back-btn { padding: 8px 14px; font-size: 13px; }
         }
+        /* Dark mode */
+        body.dark-mode{background:#0f0f1a!important;color:#e2e8f0!important}
+        body.dark-mode .doc-card{background:#1e1e30!important;border-color:rgba(255,255,255,.08)!important}
+        body.dark-mode .doc-header{border-color:#4318FF!important}
+        body.dark-mode .doc-title{color:#f1f5f9!important}
+        body.dark-mode .doc-subtitle{color:#94a3b8!important}
+        body.dark-mode .section-title{color:#f1f5f9!important}
+        body.dark-mode .step{background:#1e1e30!important;border-color:#4318FF!important}
+        body.dark-mode .step-title{color:#f1f5f9!important}
+        body.dark-mode .step-content{color:#94a3b8!important}
+        body.dark-mode .tip-box{background:#2a2a1a!important;border-color:#fbbf24!important}
+        body.dark-mode .tip-title,.tip-content{color:#fcd34d!important}
+        body.dark-mode .feature-card{background:#1e1e30!important;border-color:rgba(255,255,255,.08)!important}
+        body.dark-mode .feature-card:hover{border-color:#6366f1!important}
+        body.dark-mode .feature-title{color:#f1f5f9!important}
+        body.dark-mode .feature-desc{color:#94a3b8!important}
+        body.dark-mode .code-block{background:#1a1a2e!important}
+        body.dark-mode .back-btn{background:#1e1e30!important;border-color:rgba(255,255,255,.1)!important;color:#e2e8f0!important}
     </style>
 </head>
 <body>
@@ -231,6 +249,9 @@
             <span>←</span> Back to Settings
         </a>
     </header>
+    <button class="dark-mode-toggle dm-light" onclick="toggleDarkMode()" aria-pressed="false" aria-label="Toggle dark mode">
+      <span id="modeIcon">☽</span><span id="modeText">Dark Mode</span>
+    </button>
 
     <main role="main" id="main">
         <div class="container">
@@ -665,6 +686,7 @@
     <footer role="contentinfo"></footer>
     <script src="js/utils.js"></script>
     <script>
+        if (typeof initDarkMode === 'function') initDarkMode();
         function goToSettings(event) {
             event.preventDefault();
             // Store that we want to open Settings tab

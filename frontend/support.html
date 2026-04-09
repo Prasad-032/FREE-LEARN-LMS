@@ -179,6 +179,16 @@
             .support-title { font-size: 18px; }
             .back-btn { padding: 8px 14px; font-size: 13px; }
         }
+        /* Dark mode */
+        body.dark-mode{background:#0f0f1a!important;color:#e2e8f0!important}
+        body.dark-mode .support-card{background:#1e1e30!important;border-color:rgba(255,255,255,.08)!important}
+        body.dark-mode .support-title{color:#f1f5f9!important;border-color:rgba(255,255,255,.08)!important}
+        body.dark-mode .faq-question{color:#f1f5f9!important}
+        body.dark-mode .faq-answer{color:#94a3b8!important}
+        body.dark-mode .help-desk-title{color:#f1f5f9!important}
+        body.dark-mode .help-desk-section{border-color:rgba(255,255,255,.08)!important}
+        body.dark-mode .email-input{background:#1e1e30!important;border-color:rgba(255,255,255,.1)!important;color:#e2e8f0!important}
+        body.dark-mode .back-btn{background:#1e1e30!important;border-color:rgba(255,255,255,.1)!important;color:#e2e8f0!important}
     </style>
 </head>
 <body>
@@ -190,6 +200,9 @@
             <span>←</span> Back to Settings
         </a>
     </header>
+    <button class="dark-mode-toggle dm-light" onclick="toggleDarkMode()" aria-pressed="false" aria-label="Toggle dark mode">
+      <span id="modeIcon">☽</span><span id="modeText">Dark Mode</span>
+    </button>
 
     <main role="main" id="main">
         <div class="container">
@@ -241,6 +254,7 @@
     <footer role="contentinfo"></footer>
     <script src="js/utils.js"></script>
     <script>
+        if (typeof initDarkMode === 'function') initDarkMode();
         function goToSettings(event) {
             event.preventDefault();
             // Store that we want to open Settings tab

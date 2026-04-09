@@ -256,6 +256,34 @@ footer{background:#111827;padding:48px;color:rgba(255,255,255,.5)}
   .hero-btns{flex-direction:column;align-items:center}
   .btn-main,.btn-ghost{width:100%;text-align:center}
 }
+/* ── Dark mode overrides for landing ── */
+body.dark-mode nav{background:rgba(15,15,26,.97)!important;border-color:rgba(255,255,255,.08)!important}
+body.dark-mode .nav-link{color:#94a3b8!important}
+body.dark-mode .nav-link:hover{color:#a5b4fc!important}
+body.dark-mode .hamburger span{background:#e2e8f0!important}
+body.dark-mode .mobile-menu{background:#1a1a2e!important;border-color:rgba(255,255,255,.08)!important}
+body.dark-mode .mobile-menu a{color:#e2e8f0!important;border-color:rgba(255,255,255,.06)!important}
+body.dark-mode body{background:#0f0f1a!important}
+body.dark-mode #problem{background:#0f0f1a!important;border-color:rgba(255,255,255,.07)!important}
+body.dark-mode #what{background:#13131f!important}
+body.dark-mode #demo{background:#0f0f1a!important;border-color:rgba(255,255,255,.07)!important}
+body.dark-mode #cta{background:#0f0f1a!important;border-color:rgba(255,255,255,.07)!important}
+body.dark-mode .section-title{color:#f1f5f9!important}
+body.dark-mode .section-desc{color:#94a3b8!important}
+body.dark-mode .what-card{background:#1e1e30!important;border-color:rgba(255,255,255,.08)!important}
+body.dark-mode .what-title{color:#f1f5f9!important}
+body.dark-mode .what-desc{color:#94a3b8!important}
+body.dark-mode .what-num{color:#a5b4fc!important}
+body.dark-mode .stag{background:#2a2a40!important;color:#94a3b8!important}
+body.dark-mode .pain-item{background:#1e1e30!important}
+body.dark-mode .pain-text{color:#cbd5e1!important}
+body.dark-mode .cta-title{color:#f1f5f9!important}
+body.dark-mode .cta-desc{color:#94a3b8!important}
+body.dark-mode .demo-video-wrap{border-color:rgba(255,255,255,.08)!important}
+body.dark-mode .demo-cap{color:#94a3b8!important}
+body.dark-mode .tag-indigo{background:rgba(99,102,241,.15)!important;color:#a5b4fc!important}
+body.dark-mode .tag-red{background:rgba(239,68,68,.12)!important}
+body.dark-mode .tag-green{background:rgba(16,185,129,.12)!important}
 </style>
 </head>
 <body>
@@ -277,6 +305,12 @@ footer{background:#111827;padding:48px;color:rgba(255,255,255,.5)}
     <span></span><span></span><span></span>
   </button>
 </nav>
+
+<!-- Dark mode toggle -->
+<button class="dark-mode-toggle dm-light" onclick="toggleDarkMode()" aria-pressed="false" aria-label="Toggle dark mode">
+  <span id="modeIcon">☽</span>
+  <span id="modeText">Dark Mode</span>
+</button>
 
 <div class="mobile-menu" id="mobileMenu">
   <a href="#what" onclick="toggleMenu()">Features</a>
@@ -635,7 +669,9 @@ footer{background:#111827;padding:48px;color:rgba(255,255,255,.5)}
     if (line) line.style.display = 'block';
   }
 
-  // ── Hero canvas particle network ──
+  // Init dark mode
+  if (typeof initDarkMode === 'function') initDarkMode();
+
   (function(){
     const canvas = document.getElementById('hero-canvas');
     if (!canvas) return;
@@ -731,5 +767,6 @@ footer{background:#111827;padding:48px;color:rgba(255,255,255,.5)}
     draw();
   })();
 </script>
+<script src="js/utils.js"></script>
 </body>
 </html>

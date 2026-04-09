@@ -79,6 +79,25 @@ body{font-family:'Inter',sans-serif;background:#f3f4f6;color:#111827;min-height:
   .container{padding:0 16px;margin:24px auto}
   .profile-header{padding:28px 20px}
 }
+/* Dark mode */
+body.dark-mode{background:#0f0f1a!important;color:#e2e8f0!important}
+body.dark-mode .topbar{background:#1a1a2e!important;border-color:rgba(255,255,255,.08)!important}
+body.dark-mode .logo{color:#a5b4fc!important}
+body.dark-mode .stat-card{background:#1e1e30!important;box-shadow:none!important}
+body.dark-mode .stat-val{color:#f1f5f9!important}
+body.dark-mode .stat-label{color:#64748b!important}
+body.dark-mode .section{background:#1e1e30!important;box-shadow:none!important}
+body.dark-mode .section-title{color:#f1f5f9!important}
+body.dark-mode .course-item{border-color:rgba(255,255,255,.06)!important}
+body.dark-mode .course-title{color:#f1f5f9!important}
+body.dark-mode .course-platform{color:#64748b!important}
+body.dark-mode .cert-item{border-color:rgba(255,255,255,.06)!important}
+body.dark-mode .cert-name{color:#f1f5f9!important}
+body.dark-mode .cert-domain{color:#64748b!important}
+body.dark-mode .empty-list{color:#64748b!important}
+body.dark-mode .state-box{background:#1e1e30!important}
+body.dark-mode .state-title{color:#f1f5f9!important}
+body.dark-mode .state-desc{color:#64748b!important}
 </style>
 </head>
 <body>
@@ -88,7 +107,12 @@ body{font-family:'Inter',sans-serif;background:#f3f4f6;color:#111827;min-height:
     <div class="logo-box">FL</div>
     FreeLearn LMS
   </a>
-  <a href="signup.html" class="cta-link">Start Tracking →</a>
+  <div style="display:flex;align-items:center;gap:12px">
+    <a href="signup.html" class="cta-link">Start Tracking →</a>
+    <button class="dark-mode-toggle dm-light" onclick="toggleDarkMode()" aria-pressed="false" aria-label="Toggle dark mode" style="position:relative;top:auto;right:auto;">
+      <span id="modeIcon">☽</span><span id="modeText">Dark</span>
+    </button>
+  </div>
 </div>
 
 <div class="container" id="app">
@@ -99,7 +123,9 @@ body{font-family:'Inter',sans-serif;background:#f3f4f6;color:#111827;min-height:
 </div>
 
 <script src="js/config.js"></script>
+<script src="js/utils.js"></script>
 <script>
+if (typeof initDarkMode === 'function') initDarkMode();
 (async function() {
   const userId = new URLSearchParams(window.location.search).get('id');
   const app    = document.getElementById('app');

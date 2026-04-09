@@ -687,9 +687,43 @@
             font-weight: 600;
         }
 
-        @media (max-width: 768px) {
-            .header {
-                flex-direction: column;
+        /* Dark mode */
+        body.dark-mode{background:#0f0f1a!important;color:#e2e8f0!important}
+        body.dark-mode .container .page-title{color:#f1f5f9!important}
+        body.dark-mode .page-subtitle{color:#64748b!important}
+        body.dark-mode .stat-card{background:#1e1e30!important;box-shadow:none!important}
+        body.dark-mode .stat-label{color:#64748b!important}
+        body.dark-mode .stat-value{color:#f1f5f9!important}
+        body.dark-mode .stat-change{color:#34d399!important}
+        body.dark-mode .section{background:#1e1e30!important;box-shadow:none!important}
+        body.dark-mode .section-title{color:#f1f5f9!important}
+        body.dark-mode .search-box{background:#2a2a40!important;border-color:rgba(255,255,255,.12)!important;color:#e2e8f0!important}
+        body.dark-mode .table thead{background:#1a1a2e!important}
+        body.dark-mode .table th{color:#64748b!important}
+        body.dark-mode .table td{border-color:rgba(255,255,255,.05)!important;color:#e2e8f0!important}
+        body.dark-mode .table tr:hover{background:#1a1a2e!important}
+        body.dark-mode .user-name{color:#f1f5f9!important}
+        body.dark-mode .user-email{color:#64748b!important}
+        body.dark-mode .status-active{background:#064e3b!important;color:#34d399!important}
+        body.dark-mode .status-disabled{background:#450a0a!important;color:#f87171!important}
+        body.dark-mode .modal-content{background:#1e1e30!important}
+        body.dark-mode .modal-header{background:#1e1e30!important;border-color:rgba(255,255,255,.07)!important}
+        body.dark-mode .modal-title{color:#f1f5f9!important}
+        body.dark-mode .close-modal{background:#2a2a40!important;color:#e2e8f0!important}
+        body.dark-mode .stat-mini-card{background:#1a1a2e!important}
+        body.dark-mode .stat-mini-label{color:#64748b!important}
+        body.dark-mode .section-divider{color:#f1f5f9!important;border-color:rgba(255,255,255,.07)!important}
+        body.dark-mode .course-item{background:#1a1a2e!important}
+        body.dark-mode .course-item:hover{background:#2a2a40!important}
+        body.dark-mode .course-item-title{color:#f1f5f9!important}
+        body.dark-mode .course-item-platform{color:#64748b!important}
+        body.dark-mode .certificate-item{background:#1a1a2e!important;border-color:rgba(255,255,255,.07)!important}
+        body.dark-mode .certificate-item-title{color:#f1f5f9!important}
+        body.dark-mode .certificate-item-domain,.certificate-item-date{color:#64748b!important}
+        body.dark-mode .update-indicator{background:#1e1e30!important}
+        body.dark-mode .update-text{color:#e2e8f0!important}
+        body.dark-mode .empty-state{color:#64748b!important}
+        body.dark-mode .progress-bar-mini{background:#2a2a40!important}
                 gap: 15px;
                 padding: 15px;
                 text-align: center;
@@ -727,6 +761,10 @@
                 <button class="logout-btn" onclick="logout()">
                     <span>🚪</span>
                     <span>Logout</span>
+                </button>
+                <button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-pressed="false" aria-label="Toggle dark mode" style="position:relative;top:auto;right:auto;">
+                  <span id="modeIcon">☽</span>
+                  <span id="modeText">Dark</span>
                 </button>
             </div>
         </div>
@@ -834,8 +872,9 @@
 
     <!-- API Config -->
     <script src="js/config.js"></script>
-
+    <script src="js/utils.js"></script>
     <script>
+        if (typeof initDarkMode === 'function') initDarkMode();
         // Check if admin is logged in
         const adminId = localStorage.getItem('user_id');
         const adminRole = localStorage.getItem('user_role');

@@ -1093,10 +1093,75 @@
             transform: translateY(-2px);
         }
 
-        /* Home Section */
-        .home-section {
-            display: block;
-        }
+        /* Dark mode */
+        body.dark-mode{background:#0f0f1a!important;color:#e2e8f0!important}
+        body.dark-mode .header{background:#1a1a2e!important;box-shadow:0 1px 3px rgba(0,0,0,.3)!important}
+        body.dark-mode .logo{color:#a5b4fc!important}
+        body.dark-mode .nav-item{color:#64748b!important}
+        body.dark-mode .nav-item.active,body.dark-mode .nav-item:hover{color:#a5b4fc!important}
+        body.dark-mode .secondary-nav{background:#1a1a2e!important;border-color:rgba(255,255,255,.07)!important}
+        body.dark-mode .secondary-nav-item{color:#64748b!important}
+        body.dark-mode .secondary-nav-item.active{color:#a5b4fc!important;border-color:#a5b4fc!important}
+        body.dark-mode .stat-card{background:#1e1e30!important;border-color:rgba(255,255,255,.07)!important}
+        body.dark-mode .stat-label{color:#64748b!important}
+        body.dark-mode .stat-value{color:#f1f5f9!important}
+        body.dark-mode .section-title{color:#f1f5f9!important}
+        body.dark-mode .continue-card{background:#1e1e30!important;border-color:rgba(255,255,255,.07)!important}
+        body.dark-mode .course-title{color:#f1f5f9!important}
+        body.dark-mode .course-description{color:#94a3b8!important}
+        body.dark-mode .journey-card{background:#1e1e30!important;border-color:rgba(255,255,255,.07)!important}
+        body.dark-mode .journey-title{color:#f1f5f9!important}
+        body.dark-mode .journey-subtitle{color:#64748b!important}
+        body.dark-mode .journey-progress{background:#2a2a40!important}
+        body.dark-mode .empty-state{background:#1e1e30!important;border-color:rgba(255,255,255,.08)!important}
+        body.dark-mode .empty-title{color:#f1f5f9!important}
+        body.dark-mode .empty-text{color:#64748b!important}
+        body.dark-mode .modal-content{background:#1e1e30!important}
+        body.dark-mode .modal-title{color:#f1f5f9!important}
+        body.dark-mode .form-label{color:#cbd5e1!important}
+        body.dark-mode .form-input{background:#2a2a40!important;border-color:rgba(255,255,255,.12)!important;color:#e2e8f0!important}
+        body.dark-mode .form-input:focus{border-color:#6366f1!important}
+        body.dark-mode .close-btn{color:#64748b!important}
+        body.dark-mode .chart-card{background:#1e1e30!important}
+        body.dark-mode .chart-title{color:#f1f5f9!important}
+        body.dark-mode .chart-subtitle{color:#64748b!important}
+        body.dark-mode .analytics-stat-card{background:#1e1e30!important}
+        body.dark-mode .analytics-stat-value{color:#f1f5f9!important}
+        body.dark-mode .analytics-stat-label{color:#64748b!important}
+        body.dark-mode .analytics-stat-change{color:#34d399!important}
+        body.dark-mode .incomplete-table{background:#1e1e30!important}
+        body.dark-mode .incomplete-table-title{color:#f1f5f9!important}
+        body.dark-mode .table-header{background:#1a1a2e!important}
+        body.dark-mode .table-header-cell{color:#64748b!important}
+        body.dark-mode .table-row{border-color:rgba(255,255,255,.05)!important}
+        body.dark-mode .table-row:hover{background:#1a1a2e!important}
+        body.dark-mode .course-name{color:#f1f5f9!important}
+        body.dark-mode .remaining-cell{color:#64748b!important}
+        body.dark-mode .progress-bar,.progress-bar-small{background:#2a2a40!important}
+        body.dark-mode .date-selector{background:#1e1e30!important}
+        body.dark-mode .date-selector-label{color:#64748b!important}
+        body.dark-mode .date-selector-value{color:#f1f5f9!important}
+        body.dark-mode .notif-dropdown{background:#1e1e30!important}
+        body.dark-mode .notif-header{color:#f1f5f9!important;border-color:rgba(255,255,255,.07)!important}
+        body.dark-mode .notif-item:hover{background:#2a2a40!important}
+        body.dark-mode .notif-title{color:#f1f5f9!important}
+        body.dark-mode .notif-desc,.notif-time{color:#64748b!important}
+        body.dark-mode .notif-bell:hover{background:#2a2a40!important}
+        body.dark-mode .filter-btn{background:#1e1e30!important;border-color:rgba(255,255,255,.1)!important;color:#94a3b8!important}
+        body.dark-mode .filter-btn:hover{border-color:#6366f1!important;color:#a5b4fc!important}
+        body.dark-mode .filter-btn.active-filter{background:#4318FF!important;color:#fff!important;border-color:#4318FF!important}
+        body.dark-mode .activity-entry{background:#1e1e30!important}
+        body.dark-mode .activity-desc{color:#f1f5f9!important}
+        body.dark-mode .activity-meta{color:#64748b!important}
+        body.dark-mode .activity-time-badge{background:#1a1a2e!important}
+        body.dark-mode .activity-day-label{color:#64748b!important}
+        body.dark-mode .activity-day-label::after{background:rgba(255,255,255,.07)!important}
+        body.dark-mode .activity-empty{background:#1e1e30!important}
+        body.dark-mode .analytics-title{color:#f1f5f9!important}
+        body.dark-mode .analytics-subtitle{color:#64748b!important}
+        body.dark-mode .courses-title{color:#f1f5f9!important}
+        body.dark-mode .progress-text{color:#a5b4fc!important}
+        body.dark-mode .progress-lessons{color:#64748b!important}
 
         .home-section.hidden {
             display: none;
@@ -2008,6 +2073,11 @@
             </div>
             <!-- Avatar → Settings -->
             <div class="user-avatar" id="userAvatar" onclick="switchMainTab('settings', event)" title="Go to Settings">U</div>
+            <!-- Dark mode toggle -->
+            <button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-pressed="false" aria-label="Toggle dark mode" style="position:relative;top:auto;right:auto;">
+              <span id="modeIcon">☽</span>
+              <span id="modeText">Dark</span>
+            </button>
         </div>
         </div>
     </header>
@@ -2595,6 +2665,9 @@
     <script src="js/utils.js"></script>
 
     <script>
+        // Init dark mode immediately
+        if (typeof initDarkMode === 'function') initDarkMode();
+
         // Get user info from localStorage
         const userId = getUserIdFromToken();
         if (!userId || !isTokenValid()) { window.location.replace('index.html'); }

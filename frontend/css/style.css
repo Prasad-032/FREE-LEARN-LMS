@@ -285,3 +285,269 @@ textarea:focus-visible,
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================
+   Global Dark Mode
+   ========================================== */
+
+/* Dark mode toggle button — shared across all pages */
+.dark-mode-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+.dark-mode-toggle:hover {
+  background: rgba(255,255,255,0.25);
+  transform: translateY(-1px);
+}
+/* On light backgrounds */
+.dm-light .dark-mode-toggle {
+  background: rgba(0,0,0,0.06);
+  border-color: rgba(0,0,0,0.12);
+  color: #374151;
+}
+.dm-light .dark-mode-toggle:hover {
+  background: rgba(0,0,0,0.1);
+}
+
+/* ── Global dark mode overrides ── */
+body.dark-mode {
+  background: #0f0f1a !important;
+  color: #e2e8f0 !important;
+}
+
+/* Nav / header */
+body.dark-mode nav,
+body.dark-mode .header,
+body.dark-mode .topbar {
+  background: rgba(15,15,26,0.97) !important;
+  border-color: rgba(255,255,255,0.08) !important;
+}
+body.dark-mode .nav-link { color: #94a3b8 !important; }
+body.dark-mode .nav-link:hover { color: #a5b4fc !important; }
+body.dark-mode .hamburger span { background: #e2e8f0 !important; }
+body.dark-mode .mobile-menu {
+  background: #1a1a2e !important;
+  border-color: rgba(255,255,255,0.08) !important;
+}
+body.dark-mode .mobile-menu a { color: #e2e8f0 !important; border-color: rgba(255,255,255,0.06) !important; }
+
+/* Cards / sections / containers */
+body.dark-mode .stat-card,
+body.dark-mode .what-card,
+body.dark-mode .section,
+body.dark-mode .modal-content,
+body.dark-mode .continue-card,
+body.dark-mode .journey-card,
+body.dark-mode .chart-card,
+body.dark-mode .analytics-stat-card,
+body.dark-mode .incomplete-table,
+body.dark-mode .notif-dropdown,
+body.dark-mode .doc-card,
+body.dark-mode .support-card,
+body.dark-mode .about-card,
+body.dark-mode .activity-entry,
+body.dark-mode .activity-empty {
+  background: #1e1e30 !important;
+  border-color: rgba(255,255,255,0.07) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Page backgrounds */
+body.dark-mode #problem,
+body.dark-mode #what,
+body.dark-mode #demo,
+body.dark-mode #cta,
+body.dark-mode .container > *,
+body.dark-mode section {
+  background: #0f0f1a !important;
+  border-color: rgba(255,255,255,0.07) !important;
+}
+
+/* Text */
+body.dark-mode .section-title,
+body.dark-mode .stat-value,
+body.dark-mode .course-title,
+body.dark-mode .journey-title,
+body.dark-mode .analytics-title,
+body.dark-mode .analytics-stat-value,
+body.dark-mode .chart-title,
+body.dark-mode .modal-title,
+body.dark-mode .page-title,
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3 {
+  color: #f1f5f9 !important;
+}
+body.dark-mode .section-desc,
+body.dark-mode .stat-label,
+body.dark-mode .course-description,
+body.dark-mode .journey-subtitle,
+body.dark-mode .chart-subtitle,
+body.dark-mode .page-subtitle,
+body.dark-mode p { color: #94a3b8 !important; }
+
+/* Inputs */
+body.dark-mode .form-input,
+body.dark-mode .search-box,
+body.dark-mode .note-input,
+body.dark-mode input[type="text"],
+body.dark-mode input[type="email"],
+body.dark-mode input[type="password"],
+body.dark-mode input[type="number"],
+body.dark-mode select,
+body.dark-mode textarea {
+  background: #2a2a40 !important;
+  border-color: rgba(255,255,255,0.12) !important;
+  color: #e2e8f0 !important;
+}
+body.dark-mode .form-input::placeholder,
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder { color: #64748b !important; }
+body.dark-mode .form-input:focus,
+body.dark-mode input:focus,
+body.dark-mode textarea:focus {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.2) !important;
+}
+body.dark-mode .form-label,
+body.dark-mode label { color: #cbd5e1 !important; }
+
+/* Tables */
+body.dark-mode .table thead { background: #1a1a2e !important; }
+body.dark-mode .table th { color: #64748b !important; }
+body.dark-mode .table td { border-color: rgba(255,255,255,0.05) !important; color: #e2e8f0 !important; }
+body.dark-mode .table tr:hover { background: #1e1e30 !important; }
+body.dark-mode .table-header { background: #1a1a2e !important; }
+body.dark-mode .table-row { border-color: rgba(255,255,255,0.05) !important; }
+body.dark-mode .table-row:hover { background: #1e1e30 !important; }
+
+/* Pain items / cards */
+body.dark-mode .pain-item { background: #1e1e30 !important; }
+body.dark-mode .pain-text { color: #cbd5e1 !important; }
+body.dark-mode .stag { background: #2a2a40 !important; color: #94a3b8 !important; }
+
+/* Notification dropdown */
+body.dark-mode .notif-header { border-color: rgba(255,255,255,0.07) !important; color: #f1f5f9 !important; }
+body.dark-mode .notif-item:hover { background: #2a2a40 !important; }
+body.dark-mode .notif-title { color: #f1f5f9 !important; }
+body.dark-mode .notif-desc, body.dark-mode .notif-time { color: #64748b !important; }
+
+/* Secondary nav */
+body.dark-mode .secondary-nav {
+  background: #1a1a2e !important;
+  border-color: rgba(255,255,255,0.07) !important;
+}
+body.dark-mode .secondary-nav-item { color: #64748b !important; }
+body.dark-mode .secondary-nav-item.active { color: #a5b4fc !important; border-color: #a5b4fc !important; }
+
+/* Filter buttons */
+body.dark-mode .filter-btn {
+  background: #1e1e30 !important;
+  border-color: rgba(255,255,255,0.1) !important;
+  color: #94a3b8 !important;
+}
+body.dark-mode .filter-btn:hover { border-color: #6366f1 !important; color: #a5b4fc !important; }
+body.dark-mode .filter-btn.active-filter { background: #4318FF !important; color: #fff !important; border-color: #4318FF !important; }
+
+/* Journey cards */
+body.dark-mode .journey-card { background: #1e1e30 !important; border-color: rgba(255,255,255,0.07) !important; }
+body.dark-mode .journey-card:hover { border-color: #6366f1 !important; }
+body.dark-mode .journey-progress { background: #2a2a40 !important; }
+
+/* Empty states */
+body.dark-mode .empty-state { background: #1e1e30 !important; border-color: rgba(255,255,255,0.08) !important; }
+body.dark-mode .empty-title { color: #f1f5f9 !important; }
+body.dark-mode .empty-text { color: #64748b !important; }
+
+/* Progress bars */
+body.dark-mode .progress-bar,
+body.dark-mode .progress-bar-small { background: #2a2a40 !important; }
+
+/* Toast dark mode */
+body.dark-mode .toast {
+  background: #1e1e30 !important;
+  border-color: rgba(255,255,255,0.08) !important;
+}
+body.dark-mode .toast-title { color: #f1f5f9 !important; }
+body.dark-mode .toast-message { color: #94a3b8 !important; }
+
+/* Landing page sections */
+body.dark-mode nav { color: #e2e8f0 !important; }
+body.dark-mode .what-card { background: #1e1e30 !important; }
+body.dark-mode .what-title { color: #f1f5f9 !important; }
+body.dark-mode .what-desc { color: #94a3b8 !important; }
+body.dark-mode .cta-title { color: #f1f5f9 !important; }
+body.dark-mode .cta-desc { color: #94a3b8 !important; }
+body.dark-mode .demo-captions .demo-cap { color: #94a3b8 !important; }
+
+/* About / docs / support pages */
+body.dark-mode .step { background: #1e1e30 !important; border-color: #4318FF !important; }
+body.dark-mode .step-title { color: #f1f5f9 !important; }
+body.dark-mode .step-content { color: #94a3b8 !important; }
+body.dark-mode .tip-box { background: #2a2a1a !important; border-color: #fbbf24 !important; }
+body.dark-mode .tip-title, body.dark-mode .tip-content { color: #fcd34d !important; }
+body.dark-mode .feature-card { background: #1e1e30 !important; border-color: rgba(255,255,255,0.08) !important; }
+body.dark-mode .feature-title { color: #f1f5f9 !important; }
+body.dark-mode .feature-desc { color: #94a3b8 !important; }
+body.dark-mode .back-btn {
+  background: #1e1e30 !important;
+  border-color: rgba(255,255,255,0.1) !important;
+  color: #e2e8f0 !important;
+}
+body.dark-mode .acknowledgement-section { background: #2a2a1a !important; border-color: #fbbf24 !important; }
+body.dark-mode .acknowledgement-title, body.dark-mode .acknowledgement-text { color: #fcd34d !important; }
+body.dark-mode .form-section { background: #1a1a2e !important; }
+body.dark-mode .form-title { color: #f1f5f9 !important; }
+body.dark-mode .form-list li, body.dark-mode .project-title-value { color: #94a3b8 !important; }
+body.dark-mode .section-content { color: #94a3b8 !important; }
+body.dark-mode .doc-header { border-color: #4318FF !important; }
+body.dark-mode .doc-title { color: #f1f5f9 !important; }
+body.dark-mode .doc-subtitle { color: #94a3b8 !important; }
+body.dark-mode .code-block { background: #1a1a2e !important; }
+body.dark-mode .faq-question { color: #f1f5f9 !important; }
+body.dark-mode .faq-answer { color: #94a3b8 !important; }
+body.dark-mode .support-title { color: #f1f5f9 !important; }
+body.dark-mode .email-input {
+  background: #1e1e30 !important;
+  border-color: rgba(255,255,255,0.1) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Profile page */
+body.dark-mode .stat-card { background: #1e1e30 !important; }
+body.dark-mode .stat-val { color: #f1f5f9 !important; }
+body.dark-mode .section { background: #1e1e30 !important; }
+body.dark-mode .course-item, body.dark-mode .cert-item { border-color: rgba(255,255,255,0.06) !important; }
+body.dark-mode .course-title-text, body.dark-mode .cert-name { color: #f1f5f9 !important; }
+body.dark-mode .course-platform, body.dark-mode .cert-domain { color: #64748b !important; }
+
+/* Admin dashboard */
+body.dark-mode .stat-change { color: #34d399 !important; }
+body.dark-mode .status-active { background: #064e3b !important; color: #34d399 !important; }
+body.dark-mode .status-disabled { background: #450a0a !important; color: #f87171 !important; }
+body.dark-mode .stat-mini-card { background: #1a1a2e !important; }
+body.dark-mode .stat-mini-label { color: #64748b !important; }
+body.dark-mode .course-item-bg { background: #1a1a2e !important; }
+body.dark-mode .certificate-item { background: #1a1a2e !important; border-color: rgba(255,255,255,0.07) !important; }
+body.dark-mode .section-divider { border-color: rgba(255,255,255,0.07) !important; color: #f1f5f9 !important; }
+body.dark-mode .update-indicator { background: #1e1e30 !important; }
+body.dark-mode .update-text { color: #e2e8f0 !important; }
+
+/* Smooth transition for all elements */
+body, body * {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
