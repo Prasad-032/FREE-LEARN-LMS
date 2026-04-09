@@ -324,9 +324,120 @@ body.dark-mode [style*="border: 1px solid var(--border)"]{border-color:rgba(255,
 body.dark-mode [style*="color:var(--dark);margin-bottom:8px"]{color:#f1f5f9!important}
 body.dark-mode [style*="color:var(--gray);line-height"]{color:#94a3b8!important}
 /* Footer stays dark — already dark bg */
+
+/* ── Splash Screen ── */
+#splash{
+  position:fixed;inset:0;z-index:99999;
+  background:#050314;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity .6s ease, transform .6s ease;
+}
+#splash.hide{opacity:0;transform:scale(1.04);pointer-events:none}
+
+.splash-logo{
+  display:flex;align-items:center;gap:14px;
+  opacity:0;transform:translateY(30px);
+  animation:splash-rise .7s cubic-bezier(.22,1,.36,1) .2s forwards;
+}
+.splash-logo-box{
+  width:56px;height:56px;background:#4318FF;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:800;font-size:22px;
+  box-shadow:0 0 40px rgba(67,24,255,.6);
+  animation:splash-pulse 2s ease-in-out infinite;
+}
+@keyframes splash-pulse{
+  0%,100%{box-shadow:0 0 30px rgba(67,24,255,.5)}
+  50%{box-shadow:0 0 60px rgba(67,24,255,.9),0 0 100px rgba(67,24,255,.3)}
+}
+.splash-logo-text{
+  font-size:28px;font-weight:800;color:#fff;letter-spacing:-.5px;
+}
+.splash-logo-text span{color:#10b981}
+
+.splash-tagline{
+  margin-top:16px;font-size:15px;color:rgba(255,255,255,.5);
+  opacity:0;animation:splash-rise .7s cubic-bezier(.22,1,.36,1) .45s forwards;
+}
+
+.splash-bar-wrap{
+  margin-top:48px;width:200px;height:3px;
+  background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;
+  opacity:0;animation:splash-rise .5s ease .65s forwards;
+}
+.splash-bar{
+  height:100%;width:0;border-radius:2px;
+  background:linear-gradient(90deg,#4318FF,#10b981);
+  animation:splash-load 1.4s cubic-bezier(.4,0,.2,1) .8s forwards;
+}
+@keyframes splash-load{0%{width:0}100%{width:100%}}
+
+.splash-dots{
+  display:flex;gap:8px;margin-top:24px;
+  opacity:0;animation:splash-rise .5s ease .7s forwards;
+}
+.splash-dot{
+  width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2);
+  animation:splash-dot-pulse 1.2s ease-in-out infinite;
+}
+.splash-dot:nth-child(2){animation-delay:.2s}
+.splash-dot:nth-child(3){animation-delay:.4s}
+@keyframes splash-dot-pulse{
+  0%,100%{background:rgba(255,255,255,.2);transform:scale(1)}
+  50%{background:#4318FF;transform:scale(1.4)}
+}
+
+/* Particles in splash */
+.splash-particle{
+  position:absolute;border-radius:50%;
+  animation:splash-float linear infinite;
+  pointer-events:none;
+}
+@keyframes splash-float{
+  0%{transform:translateY(100vh) scale(0);opacity:0}
+  10%{opacity:1}
+  90%{opacity:.6}
+  100%{transform:translateY(-20vh) scale(1.2);opacity:0}
+}
+
+@keyframes splash-rise{
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Page content fades in after splash */
+#page-content{opacity:0;transition:opacity .8s ease}
+#page-content.visible{opacity:1}
 </style>
 </head>
 <body>
+
+<!-- ══ SPLASH SCREEN ══ -->
+<div id="splash">
+  <!-- Floating particles -->
+  <div class="splash-particle" style="width:8px;height:8px;background:#4318FF;left:15%;animation-duration:6s;animation-delay:0s"></div>
+  <div class="splash-particle" style="width:5px;height:5px;background:#10b981;left:30%;animation-duration:8s;animation-delay:.5s"></div>
+  <div class="splash-particle" style="width:10px;height:10px;background:#7c3aed;left:55%;animation-duration:7s;animation-delay:1s"></div>
+  <div class="splash-particle" style="width:6px;height:6px;background:#0ea5e9;left:70%;animation-duration:9s;animation-delay:.2s"></div>
+  <div class="splash-particle" style="width:4px;height:4px;background:#10b981;left:85%;animation-duration:6.5s;animation-delay:.8s"></div>
+  <div class="splash-particle" style="width:7px;height:7px;background:#4318FF;left:45%;animation-duration:7.5s;animation-delay:1.5s"></div>
+
+  <div class="splash-logo">
+    <div class="splash-logo-box">FL</div>
+    <div class="splash-logo-text">Free<span>Learn</span> LMS</div>
+  </div>
+  <div class="splash-tagline">Track · Learn · Achieve</div>
+  <div class="splash-bar-wrap">
+    <div class="splash-bar"></div>
+  </div>
+  <div class="splash-dots">
+    <div class="splash-dot"></div>
+    <div class="splash-dot"></div>
+    <div class="splash-dot"></div>
+  </div>
+</div>
+
+<!-- ══ PAGE CONTENT ══ -->
+<div id="page-content">
 
 <!-- NAV -->
 <nav id="navbar">
@@ -673,6 +784,8 @@ body.dark-mode [style*="color:var(--gray);line-height"]{color:#94a3b8!important}
   </div>
 </footer>
 
+</div><!-- /#page-content -->
+
 <script>
   window.addEventListener('scroll', () => {
     document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
@@ -807,5 +920,35 @@ body.dark-mode [style*="color:var(--gray);line-height"]{color:#94a3b8!important}
   })();
 </script>
 <script src="js/utils.js"></script>
+<script>
+  // ── Splash screen controller ──
+  (function() {
+    const splash  = document.getElementById('splash');
+    const content = document.getElementById('page-content');
+
+    // Total splash duration: bar animation ends at ~2.2s, add small buffer
+    const SPLASH_DURATION = 2400;
+
+    function hideSplash() {
+      splash.classList.add('hide');
+      // After fade-out transition completes, remove from DOM and show content
+      setTimeout(() => {
+        splash.style.display = 'none';
+        content.classList.add('visible');
+      }, 650);
+    }
+
+    // Hide splash after duration
+    setTimeout(hideSplash, SPLASH_DURATION);
+
+    // Also hide immediately if user has visited before (skip on repeat visits)
+    if (sessionStorage.getItem('splashShown')) {
+      splash.style.display = 'none';
+      content.style.opacity = '1';
+    } else {
+      sessionStorage.setItem('splashShown', '1');
+    }
+  })();
+</script>
 </body>
 </html>
