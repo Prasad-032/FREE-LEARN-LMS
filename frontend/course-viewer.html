@@ -724,6 +724,251 @@
             .top-bar { height: 44px; min-height: 44px; max-height: 44px; }
             .content-wrapper { height: calc(100vh - 44px); }
         }
+
+        /* ── Focus Mode ─────────────────────────────────────────────────── */
+        .focus-mode-btn { background: #0d9488; }
+        .focus-mode-btn:hover { background: #0f766e !important; }
+
+        /* Overlay */
+        #focusOverlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #0a0a14;
+            z-index: 2000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+        }
+        #focusOverlay.active { display: flex; }
+
+        /* Top strip */
+        .fo-topbar {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.03);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .fo-course-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #a5b4fc;
+            max-width: 60%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .fo-exit-btn {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #e2e8f0;
+            padding: 7px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .fo-exit-btn:hover { background: rgba(255,255,255,0.15); }
+
+        /* Central content */
+        .fo-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        /* Mode tabs */
+        .fo-mode-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 32px;
+        }
+        .fo-tab {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #94a3b8;
+            padding: 7px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .fo-tab.active {
+            background: #4318FF;
+            border-color: #4318FF;
+            color: white;
+        }
+        .fo-tab:hover:not(.active) { background: rgba(255,255,255,0.1); color: #e2e8f0; }
+
+        /* Ring timer */
+        .fo-ring-wrap {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin-bottom: 28px;
+        }
+        .fo-ring-svg {
+            transform: rotate(-90deg);
+            width: 220px;
+            height: 220px;
+        }
+        .fo-ring-bg { fill: none; stroke: rgba(255,255,255,0.07); stroke-width: 10; }
+        .fo-ring-fill {
+            fill: none;
+            stroke: #4318FF;
+            stroke-width: 10;
+            stroke-linecap: round;
+            stroke-dasharray: 628;
+            stroke-dashoffset: 0;
+            transition: stroke-dashoffset 1s linear, stroke 0.4s;
+        }
+        .fo-ring-fill.warning { stroke: #f59e0b; }
+        .fo-ring-fill.break   { stroke: #10b981; }
+        .fo-ring-center {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .fo-time-display {
+            font-size: 52px;
+            font-weight: 800;
+            color: #f1f5f9;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+        .fo-phase-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748b;
+            margin-top: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Controls */
+        .fo-controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+        .fo-btn {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #e2e8f0;
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .fo-btn:hover { background: rgba(255,255,255,0.15); }
+        .fo-btn.primary { background: #4318FF; border-color: #4318FF; }
+        .fo-btn.primary:hover { background: #3311cc; }
+        .fo-btn.break-btn { background: #0d9488; border-color: #0d9488; }
+        .fo-btn.break-btn:hover { background: #0f766e; }
+
+        /* Stats row */
+        .fo-stats {
+            display: flex;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+        .fo-stat {
+            text-align: center;
+        }
+        .fo-stat-val {
+            font-size: 26px;
+            font-weight: 800;
+            color: #f1f5f9;
+        }
+        .fo-stat-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        /* Motivational quote */
+        .fo-quote {
+            font-size: 14px;
+            color: #475569;
+            font-style: italic;
+            text-align: center;
+            max-width: 380px;
+            line-height: 1.6;
+            min-height: 44px;
+        }
+
+        /* Distraction warning toast */
+        .fo-warning {
+            position: absolute;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #7c2d12;
+            border: 1px solid #ea580c;
+            color: #fed7aa;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            animation: foWarnIn 0.3s ease;
+            white-space: nowrap;
+        }
+        .fo-warning.show { display: flex; }
+        @keyframes foWarnIn {
+            from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+            to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        /* Session complete banner */
+        .fo-complete {
+            position: absolute;
+            inset: 0;
+            background: rgba(10,10,20,0.92);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            z-index: 10;
+        }
+        .fo-complete.show { display: flex; }
+        .fo-complete-icon { font-size: 64px; animation: bounce 0.8s ease; }
+        .fo-complete-title { font-size: 28px; font-weight: 800; color: #f1f5f9; }
+        .fo-complete-sub { font-size: 15px; color: #94a3b8; }
+        @keyframes bounce {
+            0%,100% { transform: scale(1); }
+            50%      { transform: scale(1.2); }
+        }
+
+        @media (max-width: 600px) {
+            .fo-time-display { font-size: 38px; }
+            .fo-ring-wrap { width: 170px; height: 170px; }
+            .fo-ring-svg { width: 170px; height: 170px; }
+            .fo-stats { gap: 20px; }
+            .fo-stat-val { font-size: 20px; }
+        }
     </style>
 </head>
 <body>
@@ -756,6 +1001,9 @@
             <button class="action-btn" onclick="toggleFullscreen()">
                 <span>⛶</span> Fullscreen
             </button>
+            <button class="action-btn focus-mode-btn" id="focusModeBtn" onclick="enterFocusMode()" title="Enter distraction-free focus mode">
+                <span>🎯</span> Focus Mode
+            </button>
             <button class="action-btn secondary dark-mode-toggle" onclick="toggleDarkMode()" aria-pressed="false" aria-label="Toggle dark mode" style="position:relative;top:auto;right:auto;border:none;">
               <span id="modeIcon">☽</span>
             </button>
@@ -783,6 +1031,9 @@
                 <div style="color: #888; font-size: 14px;">
                     Stay focused! You're doing great 🎯
                 </div>
+                <button class="action-btn focus-mode-btn" onclick="enterFocusMode()" style="padding:6px 14px;font-size:13px;" title="Enter distraction-free focus mode">
+                    🎯 Focus Mode
+                </button>
             </div>
         </div>
 
@@ -1320,15 +1571,20 @@
         });
 
         // Pause timer when user switches tabs, resume when they come back
+        // Skip if Focus Mode is active — it has its own visibilitychange handler
         document.addEventListener('visibilitychange', () => {
+            if (document.getElementById('focusOverlay') &&
+                document.getElementById('focusOverlay').classList.contains('active')) {
+                return; // Focus Mode handles this
+            }
             if (document.hidden) {
-                // Tab hidden — pause timer
+                // Tab hidden — pause session timer
                 if (timerInterval) {
                     clearInterval(timerInterval);
                     timerInterval = null;
                 }
             } else {
-                // Tab visible again — resume timer
+                // Tab visible again — resume session timer
                 if (!timerInterval && courseData) {
                     startTimer();
                 }
@@ -1840,6 +2096,334 @@
                 alert('Error updating progress. Please try again.');
             });
         }
+    </script>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         FOCUS MODE OVERLAY
+    ════════════════════════════════════════════════════════════════ -->
+    <div id="focusOverlay" role="dialog" aria-modal="true" aria-label="Focus Mode">
+
+        <!-- Top bar -->
+        <div class="fo-topbar">
+            <div class="fo-course-name" id="foCourseNameLabel">Focus Session</div>
+            <button class="fo-exit-btn" onclick="exitFocusMode()">✕ Exit Focus Mode</button>
+        </div>
+
+        <!-- Distraction warning -->
+        <div class="fo-warning" id="foWarning">⚠️ <span id="foWarningText">Stay on track!</span></div>
+
+        <!-- Central content -->
+        <div class="fo-center">
+
+            <!-- Mode tabs -->
+            <div class="fo-mode-tabs">
+                <button class="fo-tab active" id="tabPomodoro" onclick="setFocusMode('pomodoro')">🍅 Pomodoro (25 min)</button>
+                <button class="fo-tab" id="tabShort"    onclick="setFocusMode('short')">⚡ Short (15 min)</button>
+                <button class="fo-tab" id="tabFree"     onclick="setFocusMode('free')">∞ Free Focus</button>
+            </div>
+
+            <!-- Ring timer -->
+            <div class="fo-ring-wrap">
+                <svg class="fo-ring-svg" viewBox="0 0 220 220">
+                    <circle class="fo-ring-bg"   cx="110" cy="110" r="100"/>
+                    <circle class="fo-ring-fill" cx="110" cy="110" r="100" id="foRingFill"/>
+                </svg>
+                <div class="fo-ring-center">
+                    <div class="fo-time-display" id="foTimeDisplay">25:00</div>
+                    <div class="fo-phase-label"  id="foPhaseLabel">Focus</div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="fo-controls">
+                <button class="fo-btn primary" id="foStartBtn" onclick="toggleFocusTimer()">▶ Start</button>
+                <button class="fo-btn"         id="foResetBtn" onclick="resetFocusTimer()">↺ Reset</button>
+                <button class="fo-btn break-btn" id="foBreakBtn" onclick="startBreak()">☕ Break</button>
+            </div>
+
+            <!-- Stats -->
+            <div class="fo-stats">
+                <div class="fo-stat">
+                    <div class="fo-stat-val" id="foSessionsCount">0</div>
+                    <div class="fo-stat-label">Sessions</div>
+                </div>
+                <div class="fo-stat">
+                    <div class="fo-stat-val" id="foTotalFocusTime">0m</div>
+                    <div class="fo-stat-label">Total Focus</div>
+                </div>
+                <div class="fo-stat">
+                    <div class="fo-stat-val" id="foBreaksCount">0</div>
+                    <div class="fo-stat-label">Breaks</div>
+                </div>
+            </div>
+
+            <!-- Quote -->
+            <div class="fo-quote" id="foQuote">"The secret of getting ahead is getting started."</div>
+        </div>
+
+        <!-- Session complete banner -->
+        <div class="fo-complete" id="foComplete">
+            <div class="fo-complete-icon">🎉</div>
+            <div class="fo-complete-title" id="foCompleteTitle">Session Complete!</div>
+            <div class="fo-complete-sub"   id="foCompleteSub">Great work. Take a short break.</div>
+            <div style="display:flex;gap:12px;margin-top:8px;">
+                <button class="fo-btn primary" onclick="startBreak()">☕ Take a Break</button>
+                <button class="fo-btn"         onclick="resetFocusTimer(); document.getElementById('foComplete').classList.remove('show')">▶ New Session</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // ═══════════════════════════════════════════════════════════════
+    //  FOCUS MODE — all logic self-contained
+    // ═══════════════════════════════════════════════════════════════
+
+    const FOCUS_MODES = {
+        pomodoro: { label: '🍅 Pomodoro (25 min)', focusSecs: 25 * 60, breakSecs: 5 * 60 },
+        short:    { label: '⚡ Short (15 min)',     focusSecs: 15 * 60, breakSecs: 3 * 60 },
+        free:     { label: '∞ Free Focus',          focusSecs: null,    breakSecs: 5 * 60 },
+    };
+
+    const QUOTES = [
+        '"The secret of getting ahead is getting started." — Mark Twain',
+        '"Focus on being productive instead of busy." — Tim Ferriss',
+        '"It\'s not that I\'m so smart, it\'s just that I stay with problems longer." — Einstein',
+        '"Concentrate all your thoughts upon the work at hand." — Alexander Graham Bell',
+        '"You don\'t have to be great to start, but you have to start to be great." — Zig Ziglar',
+        '"Deep work is the ability to focus without distraction on a cognitively demanding task." — Cal Newport',
+        '"The successful warrior is the average man, with laser-like focus." — Bruce Lee',
+        '"Where focus goes, energy flows." — Tony Robbins',
+        '"One reason so few of us achieve what we truly want is that we never direct our focus." — Tony Robbins',
+        '"Lack of direction, not lack of time, is the problem." — Zig Ziglar',
+    ];
+
+    let foMode        = 'pomodoro';
+    let foRunning     = false;
+    let foInterval    = null;
+    let foSecsLeft    = FOCUS_MODES.pomodoro.focusSecs;
+    let foTotalSecs   = FOCUS_MODES.pomodoro.focusSecs;
+    let foIsBreak     = false;
+    let foSessions    = 0;
+    let foBreaks      = 0;
+    let foTotalFocus  = 0;   // seconds of completed focus
+    let foWarnTimer   = null;
+    let foTabHidden   = false;
+
+    // ── Enter / Exit ──────────────────────────────────────────────
+    function enterFocusMode() {
+        const overlay = document.getElementById('focusOverlay');
+        overlay.classList.add('active');
+        // Set course name label
+        const title = document.getElementById('courseTitle');
+        if (title) document.getElementById('foCourseNameLabel').textContent = title.textContent;
+        // Rotate quote
+        document.getElementById('foQuote').textContent = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+        // Trap focus inside overlay
+        overlay.focus && overlay.focus();
+        // Listen for tab-switch distractions
+        document.addEventListener('visibilitychange', foVisibilityHandler);
+    }
+
+    function exitFocusMode() {
+        // Stop timer if running
+        if (foRunning) pauseFocusTimer();
+        document.getElementById('focusOverlay').classList.remove('active');
+        document.removeEventListener('visibilitychange', foVisibilityHandler);
+    }
+
+    // ── Mode selection ────────────────────────────────────────────
+    function setFocusMode(mode) {
+        if (foRunning) return; // don't switch mid-session
+        foMode = mode;
+        foIsBreak = false;
+        document.querySelectorAll('.fo-tab').forEach(t => t.classList.remove('active'));
+        document.getElementById('tab' + mode.charAt(0).toUpperCase() + mode.slice(1)).classList.add('active');
+        const cfg = FOCUS_MODES[mode];
+        foSecsLeft  = cfg.focusSecs ?? 0;
+        foTotalSecs = cfg.focusSecs ?? 0;
+        updateFoDisplay();
+        document.getElementById('foPhaseLabel').textContent = mode === 'free' ? 'Free Focus' : 'Focus';
+        document.getElementById('foComplete').classList.remove('show');
+    }
+
+    // ── Timer controls ────────────────────────────────────────────
+    function toggleFocusTimer() {
+        foRunning ? pauseFocusTimer() : startFocusTimer();
+    }
+
+    function startFocusTimer() {
+        if (foMode === 'free' && foSecsLeft === 0) {
+            // Free mode counts UP
+            foSecsLeft = 0;
+        }
+        foRunning = true;
+        document.getElementById('foStartBtn').textContent = '⏸ Pause';
+        document.getElementById('foPhaseLabel').textContent = foIsBreak ? 'Break' : 'Focus';
+
+        foInterval = setInterval(() => {
+            if (foMode === 'free') {
+                // Count up
+                foSecsLeft++;
+                foTotalSecs = foSecsLeft;
+                updateFoDisplay();
+                updateFoStats();
+            } else {
+                foSecsLeft--;
+                if (foSecsLeft <= 0) {
+                    foSecsLeft = 0;
+                    updateFoDisplay();
+                    onFoTimerEnd();
+                    return;
+                }
+                updateFoDisplay();
+            }
+        }, 1000);
+    }
+
+    function pauseFocusTimer() {
+        foRunning = false;
+        clearInterval(foInterval);
+        foInterval = null;
+        document.getElementById('foStartBtn').textContent = '▶ Resume';
+    }
+
+    function resetFocusTimer() {
+        pauseFocusTimer();
+        foIsBreak = false;
+        const cfg = FOCUS_MODES[foMode];
+        foSecsLeft  = cfg.focusSecs ?? 0;
+        foTotalSecs = cfg.focusSecs ?? 0;
+        document.getElementById('foStartBtn').textContent = '▶ Start';
+        document.getElementById('foPhaseLabel').textContent = foMode === 'free' ? 'Free Focus' : 'Focus';
+        updateFoDisplay();
+    }
+
+    function startBreak() {
+        pauseFocusTimer();
+        foIsBreak   = true;
+        foBreaks++;
+        const cfg   = FOCUS_MODES[foMode === 'free' ? 'pomodoro' : foMode];
+        foSecsLeft  = cfg.breakSecs;
+        foTotalSecs = cfg.breakSecs;
+        document.getElementById('foComplete').classList.remove('show');
+        document.getElementById('foPhaseLabel').textContent = 'Break ☕';
+        document.getElementById('foStartBtn').textContent = '▶ Start Break';
+        document.getElementById('foBreaksCount').textContent = foBreaks;
+        updateFoDisplay();
+        // Rotate quote
+        document.getElementById('foQuote').textContent = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+        // Auto-start break timer
+        startFocusTimer();
+    }
+
+    function onFoTimerEnd() {
+        pauseFocusTimer();
+        if (!foIsBreak) {
+            // Focus session complete
+            foSessions++;
+            foTotalFocus += FOCUS_MODES[foMode === 'free' ? 'pomodoro' : foMode].focusSecs;
+            document.getElementById('foSessionsCount').textContent = foSessions;
+            updateFoStats();
+            document.getElementById('foCompleteTitle').textContent = `Session ${foSessions} Complete! 🎉`;
+            document.getElementById('foCompleteSub').textContent   = 'Excellent focus. You earned a break.';
+            document.getElementById('foComplete').classList.add('show');
+            // Play a subtle audio cue (beep) if supported
+            playBeep();
+        } else {
+            // Break over
+            foIsBreak = false;
+            document.getElementById('foCompleteTitle').textContent = 'Break Over!';
+            document.getElementById('foCompleteSub').textContent   = 'Ready for another focus session?';
+            document.getElementById('foComplete').classList.add('show');
+            playBeep();
+        }
+    }
+
+    // ── Display update ────────────────────────────────────────────
+    function updateFoDisplay() {
+        const m = Math.floor(Math.abs(foSecsLeft) / 60);
+        const s = Math.abs(foSecsLeft) % 60;
+        document.getElementById('foTimeDisplay').textContent =
+            `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+
+        // Ring progress
+        const ring = document.getElementById('foRingFill');
+        const circumference = 628; // 2π × 100
+        let ratio = foTotalSecs > 0 ? foSecsLeft / foTotalSecs : 0;
+        if (foMode === 'free') ratio = 0; // always full ring in free mode
+        ring.style.strokeDashoffset = circumference * ratio;
+
+        // Colour: green for break, amber for last 20%, purple otherwise
+        ring.classList.remove('warning', 'break');
+        if (foIsBreak) {
+            ring.classList.add('break');
+        } else if (foTotalSecs > 0 && foSecsLeft / foTotalSecs < 0.2) {
+            ring.classList.add('warning');
+        }
+    }
+
+    function updateFoStats() {
+        const totalMins = Math.floor(foTotalFocus / 60) +
+                          (foMode === 'free' ? Math.floor(foSecsLeft / 60) : 0);
+        document.getElementById('foTotalFocusTime').textContent = totalMins + 'm';
+    }
+
+    // ── Distraction detection ─────────────────────────────────────
+    function foVisibilityHandler() {
+        if (!foRunning) return;
+        if (document.hidden) {
+            foTabHidden = true;
+            showFoWarning('⚠️ You left the tab! Stay focused.');
+            // Pause timer while away
+            pauseFocusTimer();
+        } else if (foTabHidden) {
+            foTabHidden = false;
+            showFoWarning('👋 Welcome back! Resuming your session.');
+            setTimeout(() => {
+                hideFoWarning();
+                startFocusTimer();
+            }, 2000);
+        }
+    }
+
+    function showFoWarning(msg) {
+        const w = document.getElementById('foWarning');
+        document.getElementById('foWarningText').textContent = msg;
+        w.classList.add('show');
+        clearTimeout(foWarnTimer);
+        foWarnTimer = setTimeout(hideFoWarning, 4000);
+    }
+
+    function hideFoWarning() {
+        document.getElementById('foWarning').classList.remove('show');
+    }
+
+    // ── Audio beep (Web Audio API) ────────────────────────────────
+    function playBeep() {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.type = 'sine';
+            osc.frequency.value = 880;
+            gain.gain.setValueAtTime(0.3, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
+            osc.start(ctx.currentTime);
+            osc.stop(ctx.currentTime + 0.8);
+        } catch(e) { /* silent if audio not available */ }
+    }
+
+    // Close overlay on Escape
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && document.getElementById('focusOverlay').classList.contains('active')) {
+            exitFocusMode();
+        }
+    });
+
+    // Init display
+    updateFoDisplay();
     </script>
 </body>
 </html>
