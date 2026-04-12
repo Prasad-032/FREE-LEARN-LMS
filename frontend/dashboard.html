@@ -2019,6 +2019,7 @@
                 flex-shrink: 0;
             }
             .user-section { gap: 10px; }
+            #profileLink { display: none; }
 
             /* Container */
             .container { padding: 16px; }
@@ -2163,6 +2164,15 @@
                     </div>
                 </div>
             </div>
+            <!-- Public Profile Link -->
+            <a id="profileLink" href="#" target="_blank" title="View your public profile"
+               style="background:none;border:1.5px solid #4318FF;color:#4318FF;padding:6px 14px;
+                      border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;
+                      display:flex;align-items:center;gap:6px;transition:all 0.2s;white-space:nowrap;"
+               onmouseover="this.style.background='#4318FF';this.style.color='white'"
+               onmouseout="this.style.background='none';this.style.color='#4318FF'">
+               🔗 My Profile
+            </a>
             <!-- Avatar → Settings -->
             <div class="user-avatar" id="userAvatar" onclick="switchMainTab('settings', event)" title="Go to Settings">U</div>
         </div>
@@ -2773,6 +2783,12 @@
         // Set user avatar
         if (userName) {
             document.getElementById('userAvatar').textContent = userName.charAt(0).toUpperCase();
+        }
+
+        // Set public profile link
+        const profileLink = document.getElementById('profileLink');
+        if (profileLink && userId) {
+            profileLink.href = `/profile.html?id=${userId}`;
         }
 
         // Load courses
