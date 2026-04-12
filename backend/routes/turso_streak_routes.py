@@ -86,8 +86,14 @@ def get_streak(user_id):
 @turso_streak_bp.route("/public/<user_id>", methods=["GET"])
 def public_streak(user_id):
     """Returns public streak + hours + name — no auth required."""
-    user_res = execute("SELECT name FROM users WHERE id = ? OR email = ?", [str(user_id), str(user_id)])
-    name = user_res.rows[0][0] if user_res.rows else ""
+    # user_profiles is the correct Turso table (Firebase UID as uid)
+    try:
+        user_res = execute(
+            "SELECT name FROM user_profiles WHERE uid = ?", [str(user_id)]
+        )
+        name = user_res.rows[0][0] if user_res.rows else ""
+    except Exception:
+        name = ""
 
     streak_res = execute(
         "SELECT current_streak, longest_streak, last_activity_date FROM streaks WHERE user_id = ?",
@@ -103,11 +109,11 @@ def public_streak(user_id):
     if streak_res.rows:
         row = dict(zip(streak_res.columns, streak_res.rows[0]))
         return jsonify({
-            "name":             name,
-            "current_streak":   row.get("current_streak") or 0,
-            "longest_streak":   row.get("longest_streak") or 0,
+            "name":               name,
+            "current_streak":     row.get("current_streak") or 0,
+            "longest_streak":     row.get("longest_streak") or 0,
             "last_activity_date": row.get("last_activity_date"),
-            "total_hours":      total_hrs
+            "total_hours":        total_hrs
         }), 200
 
     return jsonify({
