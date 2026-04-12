@@ -102,9 +102,30 @@ def public_streak(user_id):
     conn = get_db_connection()
     cursor = conn.cursor()
 
-    cursor.execute("SELECT name FROM users WHERE id = ?", (str(user_id),))
+    # Try SQLite users table first (integer id match)
+    cursor.execute("SELECT name FROM users WHERE id = ? OR id = CAST(? AS INTEGER)",
+                   (str(user_id), str(user_id)))
     user_row = cursor.fetchone()
     name = user_row["name"] if user_row else ""
+
+    # If not found in SQLite (Firebase UID used), try Turso user_profiles
+    if not name:
+        try:
+            from turso_models import execute as turso_exec
+            result = turso_exec(
+                "SELECT name FROM user_profiles WHERE uid = ?", [str(user_id)]
+            )
+            if result.rows:
+                name = result.rows[0][0] or ""
+        except Exception:
+            pass
+
+    # If still no name, use stored user_name from localStorage via courses table
+    if not name:
+        cursor.execute(
+            "SELECT user_id FROM courses WHERE user_id = ? LIMIT 1", (str(user_id),)
+        )
+        # name stays empty — profile will show "Learner" as fallback
 
     cursor.execute(
         "SELECT current_streak, longest_streak, last_activity_date FROM streaks WHERE user_id = ?",
@@ -122,9 +143,9 @@ def public_streak(user_id):
     total_hrs = round((hrs_row["total"] if hrs_row else 0) / 3600, 1)
 
     return jsonify({
-        "name":             name,
-        "current_streak":   streak_row["current_streak"] if streak_row else 0,
-        "longest_streak":   streak_row["longest_streak"] if streak_row else 0,
+        "name":               name,
+        "current_streak":     streak_row["current_streak"] if streak_row else 0,
+        "longest_streak":     streak_row["longest_streak"] if streak_row else 0,
         "last_activity_date": streak_row["last_activity_date"] if streak_row else None,
-        "total_hours":      total_hrs
+        "total_hours":        total_hrs
     }), 200
